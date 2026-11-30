@@ -1,5 +1,5 @@
-<sigdosi-page-header badge="SEGURIDAD Y ACCESO" title="Detalle de usuario">
-  <button hlmBtn class="group">
+<sigdosi-page-header badge="USUARIOS" [title]="title()">
+  <button hlmBtn class="group" (click)="openDialog()">
     <ng-icon name="lucidePencil" class="group-hover:fill-current" />
     Editar
   </button>
@@ -33,9 +33,9 @@
         </div>
         <hlm-item-content class="min-w-0">
           <hlm-item-title>Correo electrónico</hlm-item-title>
-          <hlm-item-description class="overflow-x-auto whitespace-nowrap">
-            {{ user().email }}
-          </hlm-item-description>
+          <ng-scrollbar hlm orientation="horizontal" appearance="compact">
+            <p hlmItemDescription>{{ user().email }}</p>
+          </ng-scrollbar>
         </hlm-item-content>
         <hlm-item-actions>
           <button hlmBtn variant="ghost" (click)="copyToClipboard(user().email)">
@@ -101,9 +101,9 @@
         </div>
         <hlm-item-content>
           <hlm-item-title>Rol</hlm-item-title>
-          <hlm-item-description class="overflow-x-auto whitespace-nowrap">{{
-            user().role.name
-          }}</hlm-item-description>
+          <ng-scrollbar hlm hlmItemDescription orientation="horizontal" appearance="compact">
+            {{ user().role.name }}
+          </ng-scrollbar>
         </hlm-item-content>
         <hlm-item-actions>
           <sigdosi-permission-selector [readonly]="true" [tooltip]="true" />

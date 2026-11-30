@@ -5,6 +5,7 @@ import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmDialogService } from '@spartan-ng/helm/dialog';
 import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
 import { RoleDialog } from '../../../../components/role-dialog/role-dialog';
+import { ManageRoleContext, Role } from '../../../../types/role-types';
 
 @Component({
   imports: [HlmDropdownMenuImports, HlmButtonImports, NgIcon],
@@ -14,27 +15,26 @@ import { RoleDialog } from '../../../../components/role-dialog/role-dialog';
   providers: [provideIcons({ lucideEllipsis, lucidePencil, lucideTrash })],
 })
 export class RolesOptionsCell {
-  public readonly id = input.required<string>();
+  public readonly role = input.required<Role>();
 
   private readonly dialog = inject(HlmDialogService);
 
   protected openUpdateDialog() {
-    this.dialog.open(RoleDialog, {
+    this.dialog.open<void, ManageRoleContext>(RoleDialog, {
       context: {
-        action: 'edit',
-        roleId: this.id(),
+        action: 'update',
+        role: this.role(),
       },
       showCloseButton: false,
     });
   }
 
   protected openDeleteDialog() {
-    this.dialog.open(RoleDialog, {
+    this.dialog.open<void, ManageRoleContext>(RoleDialog, {
       context: {
         action: 'delete',
-        roleId: this.id(),
+        role: this.role(),
       },
-      contentClass: 'sm:max-w-sm',
       showCloseButton: false,
     });
   }

@@ -37,6 +37,23 @@ export interface PermissionActionOption {
   label: string;
 }
 
+interface CreatePermissionContext {
+  action: 'create';
+}
+
+interface UpdatePermissionContext {
+  action: 'update';
+  permission: Permission;
+}
+
+interface DeletePermissionContext {
+  action: 'delete';
+  permission: Permission;
+}
+
+export type ManagePermissionContext =
+  CreatePermissionContext | UpdatePermissionContext | DeletePermissionContext;
+
 export const PERMISSION_ACTION_OPTIONS: PermissionActionOption[] = (
   Object.entries(PERMISSION_ACTION_LABELS) as [PermissionAction, string][]
 ).map(([value, label]) => ({

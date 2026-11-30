@@ -5,6 +5,7 @@ import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmDialogService } from '@spartan-ng/helm/dialog';
 import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
 import { PermissionDialog } from '../../../../components/permission-dialog/permission-dialog';
+import { ManagePermissionContext, Permission } from '../../../../types/permission-types';
 
 @Component({
   imports: [HlmDropdownMenuImports, HlmButtonImports, NgIcon],
@@ -14,15 +15,15 @@ import { PermissionDialog } from '../../../../components/permission-dialog/permi
   providers: [provideIcons({ lucideEllipsis, lucidePencil, lucideTrash })],
 })
 export class PermissionsOptionsCell {
-  public readonly id = input.required<string>();
+  public readonly permission = input.required<Permission>();
 
   private readonly dialog = inject(HlmDialogService);
 
   protected openUpdateDialog() {
-    this.dialog.open(PermissionDialog, {
+    this.dialog.open<void, ManagePermissionContext>(PermissionDialog, {
       context: {
-        action: 'edit',
-        permissionId: this.id(),
+        action: 'update',
+        permission: this.permission(),
       },
       showCloseButton: false,
     });
@@ -32,7 +33,7 @@ export class PermissionsOptionsCell {
     this.dialog.open(PermissionDialog, {
       context: {
         action: 'delete',
-        permissionId: this.id(),
+        permission: this.permission(),
       },
       contentClass: 'sm:max-w-sm',
       showCloseButton: false,

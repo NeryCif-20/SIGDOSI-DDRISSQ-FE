@@ -16,12 +16,12 @@ import {
 } from '@tanstack/angular-table';
 import { TableSortIndicator } from '../../../../../../shared/components/table-sort-indicator/table-sort-indicator';
 import { HlmTableImports } from '@spartan-ng/helm/table';
-import { CuiPipe } from '../../../../../../shared/pipes/cui-pipe';
-import { PhoneNumberPipe } from '../../../../../../shared/pipes/phone-number-pipe';
 import { UserAvatar } from '../../../../components/user-avatar/user-avatar';
 import { FullNamePipe } from '../../../../pipes/full-name-pipe';
 import { UsersOptionsCell } from '../users-options-cell/users-options-cell';
 import { UserStatusBadge } from '../../../../components/user-status-badge/user-status-badge';
+import { CuiPipe } from '../../../../pipes/cui-pipe';
+import { PhoneNumberPipe } from '../../../../../../shared/pipes/phone-number-pipe';
 
 const fullNamePipe = new FullNamePipe();
 const cuiPipe = new CuiPipe();

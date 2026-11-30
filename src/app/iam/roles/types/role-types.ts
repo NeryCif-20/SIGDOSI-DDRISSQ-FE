@@ -19,6 +19,22 @@ export interface RoleQueryParams extends Pageable {
   permissions?: string[];
 }
 
+interface CreateRoleContext {
+  action: 'create';
+}
+
+interface UpdateRoleContext {
+  action: 'update';
+  role: Role;
+}
+
+interface DeleteRoleContext {
+  action: 'delete';
+  role: Role;
+}
+
+export type ManageRoleContext = CreateRoleContext | UpdateRoleContext | DeleteRoleContext;
+
 export const ROLE_SORT_VALUES = ['name,asc', 'name,desc'] as const;
 
 export type RoleSortValue = (typeof ROLE_SORT_VALUES)[number];

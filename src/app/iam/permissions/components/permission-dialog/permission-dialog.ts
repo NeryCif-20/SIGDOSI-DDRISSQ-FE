@@ -1,14 +1,14 @@
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { BrnDialogRef, injectBrnDialogContext } from '@spartan-ng/brain/dialog';
 import { PermissionApiService } from '../../services/permission-api-service';
 import {
+  ManagePermissionContext,
   PERMISSION_ACTION_LABELS,
   PERMISSION_ACTION_OPTIONS,
   PermissionAction,
   PermissionData,
 } from '../../types/permission-types';
-import { firstValueFrom, of } from 'rxjs';
-import { form, minLength, required, FormRoot, FormField } from '@angular/forms/signals';
+import { form, required, FormRoot, FormField } from '@angular/forms/signals';
 import { toast } from '@spartan-ng/brain/sonner';
 import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -16,15 +16,11 @@ import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { HlmComboboxImports } from '@spartan-ng/helm/combobox';
 import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
-import { injectMutation, injectQuery, QueryClient } from '@tanstack/angular-query';
+import { injectMutation, QueryClient } from '@tanstack/angular-query';
 import { permissionKeys } from '../../queries/permission-keys';
+import { firstValueFrom, map } from 'rxjs';
 
-interface PermissionDialogContext {
-  action: 'create' | 'edit' | 'delete';
-  permissionId?: string;
-}
-
-const INITIAL_STATE: PermissionData = {
+const DEFAULT_DATA: PermissionData = {
   module: '',
   action: null,
 };
@@ -48,62 +44,41 @@ const INITIAL_STATE: PermissionData = {
   },
 })
 export class PermissionDialog {
-  private readonly context = injectBrnDialogContext<PermissionDialogContext>();
-  private readonly dialogRef = inject(BrnDialogRef);
+  private readonly context = injectBrnDialogContext<ManagePermissionContext>();
+  private readonly dialogRef = inject<BrnDialogRef<void>>(BrnDialogRef);
   private readonly permissionApiService = inject(PermissionApiService);
   private readonly queryClient = inject(QueryClient);
 
-  private readonly permissionId = signal(this.context.permissionId);
-  private readonly _action = signal(this.context.action);
-
   protected readonly options = PERMISSION_ACTION_OPTIONS;
 
-  private readonly query = injectQuery(() => {
-    const id = this.permissionId();
-    const action = this._action();
+  protected readonly manageMutation = injectMutation(() => {
+    const context = this.context;
     return {
-      queryKey: id ? permissionKeys.detail(id) : permissionKeys.details(),
-      queryFn: () =>
-        firstValueFrom(
-          action === 'create' ? of(INITIAL_STATE) : this.permissionApiService.get(id!),
-        ),
-      placeholderData: (previous) => previous ?? INITIAL_STATE,
-    };
-  });
-
-  protected readonly saveMutation = injectMutation(() => {
-    const action = this._action();
-    return {
-      mutationFn: (data: PermissionData) =>
-        firstValueFrom(
-          action === 'create'
-            ? this.permissionApiService.create(data)
-            : this.permissionApiService.update(this.permissionId()!, data),
-        ),
+      mutationFn: (data?: PermissionData) => {
+        if (data === undefined && context.action === 'delete') {
+          return firstValueFrom(this.permissionApiService.delete(context.permission.id));
+        }
+        return firstValueFrom(
+          (context.action === 'create'
+            ? this.permissionApiService.create(data!)
+            : this.permissionApiService.update(context.permission.id, data!)
+          ).pipe(map(() => void 0)),
+        );
+      },
       onSuccess: () => {
         this.queryClient.invalidateQueries({
           queryKey: permissionKeys.all,
         });
         this.dialogRef.close();
-        toast.success(`Permiso ${action === 'create' ? 'creado' : 'actualizado'} correctamente`);
+        toast.success(`Permiso ${this.resolveManagedText()} correctamente`);
       },
     };
   });
-  protected readonly deleteMutation = injectMutation(() => ({
-    mutationFn: () => firstValueFrom(this.permissionApiService.delete(this.permissionId()!)),
-    onSuccess: () => {
-      this.queryClient.invalidateQueries({
-        queryKey: permissionKeys.all,
-      });
-      this.dialogRef.close();
-      toast.success('Permiso eliminado correctamente');
-    },
-  }));
 
-  private readonly permissionModel = linkedSignal<PermissionData>(() => this.query.data()!);
+  private readonly permissionModel = signal<PermissionData>(this.resolvePermission());
 
   protected readonly header = computed(() => {
-    switch (this._action()) {
+    switch (this.context.action) {
       case 'delete':
         return {
           title: '¿Estás seguro?',
@@ -123,29 +98,42 @@ export class PermissionDialog {
     }
   });
 
-  protected readonly action = this._action.asReadonly();
+  protected readonly action = this.context.action;
 
-  protected readonly isBusy = computed(() =>
-    this._action() === 'delete'
-      ? this.deleteMutation.isPending() || this.deleteMutation.isSuccess()
-      : this.saveMutation.isPending() || this.saveMutation.isSuccess(),
+  protected readonly isBusy = computed(
+    () => this.manageMutation.isPending() || this.manageMutation.isSuccess(),
   );
 
   protected readonly permissionForm = form(
     this.permissionModel,
     (path) => {
       required(path.module, { message: 'El módulo es obligatorio' });
-      minLength(path.module, 1, { message: 'El módulo debe tener al menos un carácter' });
       required(path.action, { message: 'La acción es obligatoria' });
     },
     {
       submission: {
         action: async (form) => {
-          await this.saveMutation.mutateAsync(form().value());
+          await this.manageMutation.mutateAsync(form().value());
         },
       },
     },
   );
+
+  private resolvePermission() {
+    const context = this.context;
+    return context.action === 'create' ? { ...DEFAULT_DATA } : context.permission;
+  }
+
+  private resolveManagedText() {
+    switch (this.context.action) {
+      case 'create':
+        return 'creado';
+      case 'update':
+        return 'actualizado';
+      default:
+        return 'eliminado';
+    }
+  }
 
   protected getActionLabel(action: PermissionAction) {
     return PERMISSION_ACTION_LABELS[action];

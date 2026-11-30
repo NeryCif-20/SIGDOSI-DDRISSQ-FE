@@ -7,12 +7,11 @@ import { RoleApiService } from '../../services/role-api-service';
 import { createEmptyPage } from '../../../../shared/utils/pagination-util';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { injectQuery } from '@tanstack/angular-query';
-import { firstValueFrom } from 'rxjs';
-import { roleKeys } from '../../utils/role-util';
 import { Page } from '../../../../shared/types/pagination-types';
 import { Permission } from '../../../permissions/types/permission-types';
 import { stringParam, arrayParam, intParam } from '../../../../shared/utils/query-param-codecs';
 import { ROLE_SORT_VALUES, RoleSortValue } from '../../types/role-types';
+import { injectRoleQueries } from '../../queries/inject-role-queries';
 
 const PAGE_SIZES = [1, 20, 50, 100];
 
@@ -29,6 +28,7 @@ export default class RolesPage {
 
   protected readonly pageSizes = PAGE_SIZES;
 
+  private readonly roleQueries = injectRoleQueries();
   private readonly roleApiService = inject(RoleApiService);
 
   private readonly allowedPermissions = computed(() =>
@@ -48,11 +48,9 @@ export default class RolesPage {
   protected readonly query = injectQuery(() => {
     const filters = { ...this.filters() };
     return {
-      queryKey: roleKeys.list(filters),
-      queryFn: () => firstValueFrom(this.roleApiService.getAll(filters)),
+      ...this.roleQueries.lists(),
       placeholderData: (previousData) =>
         previousData ?? createEmptyPage(filters.page, filters.size),
-      staleTime: 1000 * 60 * 5,
     };
   });
 

@@ -1,12 +1,11 @@
-import { Component, computed, inject, input, model, signal } from '@angular/core';
+import { Component, computed, input, model, signal } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideEye, lucideSearchX } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { HlmCheckboxImports } from '@spartan-ng/helm/checkbox';
 import { SearchInput } from '../../../../shared/components/search-input/search-input';
-import { QueryClient } from '@tanstack/angular-query';
-import { permissionKeys } from '../../queries/permission-keys';
+import { injectQuery } from '@tanstack/angular-query';
 import {
   Permission,
   PERMISSION_ACTION_LABELS,
@@ -16,8 +15,8 @@ import {
 import { normalize } from '../../../../shared/utils/strings-util';
 import { HlmLabelImports } from '@spartan-ng/helm/label';
 import { TitleCasePipe } from '@angular/common';
-import { Page } from '../../../../shared/types/pagination-types';
 import { HlmTooltipImports } from '@spartan-ng/helm/tooltip';
+import { injectPermissionQueries } from '../../queries/inject-permission-queries';
 
 type CheckState = 'none' | 'all' | 'some';
 
@@ -44,11 +43,11 @@ export class PermissionSelector {
   public readonly closeButtonText = input('Cerrar');
   public readonly selectedIds = model<string[]>([]);
 
-  private readonly queryClient = inject(QueryClient);
-  private readonly query = this.queryClient.getQueryData<Page<Permission>>(permissionKeys.lists());
+  private readonly permissionQueries = injectPermissionQueries();
+  private readonly query = injectQuery(() => this.permissionQueries.lists());
 
   private readonly groups = computed<PermissionGroup[]>(() => {
-    const permissions = this.query?.content ?? [];
+    const permissions = this.query.data()?.content ?? [];
     const groups = new Map<string, Permission[]>();
     for (const permission of permissions) {
       const group = groups.get(permission.module) ?? [];

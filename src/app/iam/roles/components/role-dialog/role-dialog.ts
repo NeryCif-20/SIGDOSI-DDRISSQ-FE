@@ -1,26 +1,22 @@
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
-import { form, FormField, FormRoot, maxLength, minLength, required } from '@angular/forms/signals';
+import { Component, computed, inject, signal } from '@angular/core';
+import { form, FormField, FormRoot, maxLength, required } from '@angular/forms/signals';
 import { BrnDialogRef, injectBrnDialogContext } from '@spartan-ng/brain/dialog';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
-import { RoleData } from '../../types/role-types';
+import { ManageRoleContext, RoleData } from '../../types/role-types';
 import { RoleApiService } from '../../services/role-api-service';
-import { firstValueFrom, map, of } from 'rxjs';
+import { firstValueFrom, map } from 'rxjs';
 import { toast } from '@spartan-ng/brain/sonner';
 import { HlmTextarea } from '@spartan-ng/helm/textarea';
 import { PermissionSelector } from '../../../permissions/components/permission-selector/permission-selector';
-import { injectMutation, injectQuery, QueryClient } from '@tanstack/angular-query';
-import { roleKeys, toRoleData } from '../../utils/role-util';
+import { injectMutation, QueryClient } from '@tanstack/angular-query';
+import { toRoleData } from '../../utils/role-util';
+import { roleKeys } from '../../queries/role-keys';
 
-interface RoleDialogContext {
-  action: 'create' | 'edit' | 'delete';
-  roleId?: string;
-}
-
-const INITIAL_STATE: RoleData = {
+const DEFAULT_DATA: RoleData = {
   name: '',
   description: '',
   permissions: [],
@@ -46,62 +42,39 @@ const INITIAL_STATE: RoleData = {
   },
 })
 export class RoleDialog {
-  private readonly context = injectBrnDialogContext<RoleDialogContext>();
+  private readonly context = injectBrnDialogContext<ManageRoleContext>();
   private readonly dialogRef = inject(BrnDialogRef);
   private readonly roleApiService = inject(RoleApiService);
   private readonly queryClient = inject(QueryClient);
 
-  private readonly roleId = signal(this.context.roleId);
-  private readonly _action = signal(this.context.action);
-
-  private readonly query = injectQuery(() => {
-    const id = this.roleId();
+  protected readonly manageMutation = injectMutation(() => {
+    const context = this.context;
     return {
-      queryKey: id ? roleKeys.detail(id) : roleKeys.details(),
-      queryFn: () =>
-        firstValueFrom(
-          this._action() === 'create'
-            ? of(INITIAL_STATE)
-            : this.roleApiService.get(id!).pipe(map((role) => toRoleData(role))),
-        ),
-      placeholderData: (previousData) => previousData ?? INITIAL_STATE,
-    };
-  });
-
-  protected readonly saveMutation = injectMutation(() => {
-    const action = this._action();
-    const id = this.roleId();
-    return {
-      mutationFn: (data: RoleData) =>
-        firstValueFrom(
-          action === 'create'
-            ? this.roleApiService.create(data)
-            : this.roleApiService.update(id!, data),
-        ),
+      mutationFn: (data?: RoleData) => {
+        if (data === undefined && context.action === 'delete') {
+          return firstValueFrom(this.roleApiService.delete(context.role.id));
+        }
+        return firstValueFrom(
+          (context.action === 'create'
+            ? this.roleApiService.create(data!)
+            : this.roleApiService.update(context.role.id, data!)
+          ).pipe(map(() => void 0)),
+        );
+      },
       onSuccess: () => {
         this.queryClient.invalidateQueries({
-          predicate: (query) => query.queryKey.includes('roles'),
+          queryKey: roleKeys.all,
         });
         this.dialogRef.close();
-        toast.success(`Rol ${action === 'create' ? 'creado' : 'actualizado'} correctamente`);
+        toast.success(`Rol ${this.resolveManagedText()} correctamente`);
       },
     };
   });
-  protected readonly deleteMutation = injectMutation(() => ({
-    mutationFn: () => firstValueFrom(this.roleApiService.delete(this.roleId()!)),
-    onSuccess: () => {
-      this.queryClient.invalidateQueries({
-        predicate: (query) => query.queryKey.includes('roles'),
-      });
-      this.dialogRef.close();
-      toast.success('Rol eliminado correctamente');
-    },
-  }));
 
-  private readonly roleModel = linkedSignal(() => this.query.data() ?? INITIAL_STATE);
+  private readonly roleModel = signal(this.resolveRole());
 
   protected readonly header = computed(() => {
-    switch (this._action()) {
+    switch (this.context.action) {
       case 'delete':
         return {
           title: '¿Estás seguro?',
@@ -120,29 +93,42 @@ export class RoleDialog {
     }
   });
 
-  protected readonly action = this._action.asReadonly();
+  protected readonly action = this.context.action;
 
-  protected readonly isBusy = computed(() =>
-    this._action() === 'delete'
-      ? this.deleteMutation.isPending() || this.deleteMutation.isSuccess()
-      : this.saveMutation.isPending() || this.saveMutation.isSuccess(),
+  protected readonly isBusy = computed(
+    () => this.manageMutation.isPending() || this.manageMutation.isSuccess(),
   );
 
   protected readonly roleForm = form(
     this.roleModel,
     (path) => {
       required(path.name, { message: 'El nombre es obligatorio' });
-      minLength(path.name, 1, { message: 'El nombre debe tener al menos un carácer' });
       maxLength(path.name, 30, { message: 'El nombre no debe superar los 30 caracteres' });
     },
     {
       submission: {
         action: async (form) => {
-          await this.saveMutation.mutateAsync(form().value());
+          await this.manageMutation.mutateAsync(form().value());
         },
       },
     },
   );
+
+  private resolveRole() {
+    const context = this.context;
+    return context.action === 'create' ? { ...DEFAULT_DATA } : toRoleData(context.role);
+  }
+
+  private resolveManagedText() {
+    switch (this.context.action) {
+      case 'create':
+        return 'creado';
+      case 'update':
+        return 'actualizado';
+      default:
+        return 'eliminado';
+    }
+  }
 
   protected onSelectedIdsChange(permissions: string[]) {
     this.roleModel.update((value) => ({

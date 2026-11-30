@@ -4,15 +4,14 @@ import { UsersFilters } from './components/users-filters/users-filters';
 import { injectQueryParams } from '../../../../shared/utils/inject-query-params';
 import { USER_SORT_VALUES, USER_STATUSES, UserSortValue, UserStatus } from '../../types/user-types';
 import { injectQuery } from '@tanstack/angular-query';
-import { userKeys } from '../../utils/user-util';
 import { UserApiService } from '../../services/user-api-service';
-import { firstValueFrom } from 'rxjs';
 import { createEmptyPage } from '../../../../shared/utils/pagination-util';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { stringParam, arrayParam, intParam } from '../../../../shared/utils/query-param-codecs';
 import { Page } from '../../../../shared/types/pagination-types';
 import { Role } from '../../../roles/types/role-types';
 import { UsersTable } from './components/users-table/users-table';
+import { injectUserQueries } from '../../queries/inject-user-queries';
 
 const PAGE_SIZES = [10, 20, 50, 100];
 
@@ -29,6 +28,7 @@ export class UsersPage {
 
   protected readonly pageSizes = PAGE_SIZES;
 
+  private readonly userQueries = injectUserQueries();
   private readonly userApiService = inject(UserApiService);
 
   private readonly allowedRoles = computed(() => this.roles().content.map((role) => role.id));
@@ -47,11 +47,9 @@ export class UsersPage {
   protected readonly query = injectQuery(() => {
     const filters = { ...this.filters() };
     return {
-      queryKey: userKeys.list(filters),
-      queryFn: () => firstValueFrom(this.userApiService.getAll(filters)),
+      ...this.userQueries.list(filters),
       placeholderData: (previousData) =>
         previousData ?? createEmptyPage(filters.page, filters.size),
-      staleTime: 1000 * 60 * 5,
     };
   });
 

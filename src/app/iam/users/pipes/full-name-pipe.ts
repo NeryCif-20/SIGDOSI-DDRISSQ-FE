@@ -5,7 +5,7 @@ import { User } from '../types/user-types';
   name: 'fullName',
 })
 export class FullNamePipe implements PipeTransform {
-  transform({ firstName, lastName }: User): string {
+  transform({ firstName, lastName }: Pick<User, 'firstName' | 'lastName'>): string {
     return `${firstName} ${lastName}`;
   }
 }

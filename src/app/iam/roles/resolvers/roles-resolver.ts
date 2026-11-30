@@ -1,21 +1,16 @@
 import { inject } from '@angular/core';
 import { RedirectCommand, ResolveFn, Router } from '@angular/router';
 import { QueryClient } from '@tanstack/angular-query';
-import { RoleApiService } from '../services/role-api-service';
-import { roleKeys } from '../utils/role-util';
-import { firstValueFrom } from 'rxjs';
 import { Page } from '../../../shared/types/pagination-types';
 import { Role } from '../types/role-types';
+import { injectRoleQueries } from '../queries/inject-role-queries';
 
 export const rolesResolver: ResolveFn<Page<Role> | RedirectCommand> = async (_, state) => {
   const queryClient = inject(QueryClient);
-  const roleApiService = inject(RoleApiService);
+  const roleQueries = injectRoleQueries();
   const router = inject(Router);
   try {
-    return await queryClient.query({
-      queryKey: roleKeys.lists(),
-      queryFn: () => firstValueFrom(roleApiService.getAll()),
-    });
+    return await queryClient.query(roleQueries.lists());
   } catch {
     return new RedirectCommand(
       router.createUrlTree(['/error'], {

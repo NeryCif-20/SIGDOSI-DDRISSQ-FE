@@ -5,6 +5,7 @@ import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmDialogService } from '@spartan-ng/helm/dialog';
 import { PermissionDialog } from '../../../../components/permission-dialog/permission-dialog';
 import { PageHeader } from '../../../../../../shared/components/page-header/page-header';
+import { ManageRoleContext } from '../../../../../roles/types/role-types';
 
 @Component({
   imports: [HlmButtonImports, NgIcon, PageHeader],
@@ -17,7 +18,7 @@ export class PermissionsHeader {
   private readonly dialog = inject(HlmDialogService);
 
   protected openCreateDialog() {
-    this.dialog.open(PermissionDialog, {
+    this.dialog.open<void, ManageRoleContext>(PermissionDialog, {
       context: {
         action: 'create',
       },

@@ -1,7 +1,6 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed } from '@angular/core';
 import { PermissionsHeader } from './components/permissions-header/permissions-header';
 import { PermissionsFilters } from './components/permissions-filters/permissions-filters';
-import { PermissionApiService } from '../../services/permission-api-service';
 import {
   PERMISSION_ACTIONS,
   PERMISSION_SORT_VALUES,
@@ -12,10 +11,9 @@ import { Pagination } from '../../../../shared/components/pagination/pagination'
 import { PermissionsTable } from './components/permissions-table/permissions-table';
 import { injectQueryParams } from '../../../../shared/utils/inject-query-params';
 import { injectQuery } from '@tanstack/angular-query';
-import { firstValueFrom } from 'rxjs';
 import { createEmptyPage } from '../../../../shared/utils/pagination-util';
-import { permissionKeys } from '../../queries/permission-keys';
 import { stringParam, arrayParam, intParam } from '../../../../shared/utils/query-param-codecs';
+import { injectPermissionQueries } from '../../queries/inject-permission-queries';
 
 const PAGE_SIZES = [10, 20, 50, 100] as const;
 
@@ -30,7 +28,7 @@ const DEFAULT_PAGE = 1;
 export default class PermissionsPage {
   protected readonly pageSizes = PAGE_SIZES;
 
-  private readonly permissionApiService = inject(PermissionApiService);
+  private readonly permissionQueries = injectPermissionQueries();
   private readonly queryParams = injectQueryParams({
     search: stringParam(''),
     actions: arrayParam(PERMISSION_ACTIONS),
@@ -44,11 +42,9 @@ export default class PermissionsPage {
   protected readonly query = injectQuery(() => {
     const filters = { ...this.filters() };
     return {
-      queryKey: permissionKeys.list(filters),
-      queryFn: () => firstValueFrom(this.permissionApiService.getAll(filters)),
+      ...this.permissionQueries.list(filters),
       placeholderData: (previousData) =>
         previousData ?? createEmptyPage(filters.page, filters.size),
-      staleTime: 1000 * 60 * 5,
     };
   });
 

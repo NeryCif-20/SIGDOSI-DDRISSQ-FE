@@ -4,7 +4,7 @@
     {{ header().description }}
   </p>
 </hlm-dialog-header>
-@if (action() !== 'delete') {
+@if (action !== 'delete') {
   <form [formRoot]="permissionForm" id="permissionForm">
     <hlm-field-group class="gap-4">
       <hlm-field>
@@ -48,17 +48,18 @@
   </form>
 }
 <hlm-dialog-footer>
-  <button hlmBtn variant="outline" type="button" [disabled]="isBusy()" hlmDialogClose>
+  <button
+    hlmBtn
+    variant="outline"
+    type="button"
+    [disabled]="isBusy() || permissionForm().submitting()"
+    hlmDialogClose
+  >
     Cancelar
   </button>
-  @if (action() === 'delete') {
-    <button
-      hlmBtn
-      variant="destructive"
-      [disabled]="deleteMutation.isPending() || deleteMutation.isSuccess()"
-      (click)="deleteMutation.mutate()"
-    >
-      @if (saveMutation.isPending() || saveMutation.isSuccess()) {
+  @if (action === 'delete') {
+    <button hlmBtn variant="destructive" [disabled]="isBusy()" (click)="manageMutation.mutate()">
+      @if (isBusy()) {
         <hlm-spinner />
       } @else {
         Eliminar

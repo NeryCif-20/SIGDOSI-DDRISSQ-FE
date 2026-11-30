@@ -4,7 +4,7 @@
     {{ header().description }}
   </p>
 </hlm-dialog-header>
-@if (action() !== 'delete') {
+@if (action !== 'delete') {
   <form [formRoot]="roleForm" id="roleForm">
     <hlm-field-group class="mb-4 gap-4">
       <hlm-field>
@@ -28,27 +28,17 @@
       </hlm-field>
     </hlm-field-group>
     <sigdosi-permission-selector
-      [openButtonText]="`${action() === 'create' ? 'Agregar' : 'Modificar'} permisos...`"
+      [openButtonText]="`${action === 'create' ? 'Agregar' : 'Modificar'} permisos...`"
       (selectedIdsChange)="onSelectedIdsChange($event)"
     />
   </form>
 }
 <hlm-dialog-footer>
-  <button
-    hlmBtn
-    variant="outline"
-    [disabled]="deleteMutation.isPending() || deleteMutation.isSuccess() || roleForm().submitting()"
-    hlmDialogClose
-  >
+  <button hlmBtn variant="outline" [disabled]="isBusy() || roleForm().submitting()" hlmDialogClose>
     Cancelar
   </button>
-  @if (action() === 'delete') {
-    <button
-      hlmBtn
-      variant="destructive"
-      [disabled]="deleteMutation.isPending() || deleteMutation.isSuccess()"
-      (click)="deleteMutation.mutate()"
-    >
+  @if (action === 'delete') {
+    <button hlmBtn variant="destructive" [disabled]="isBusy()" (click)="manageMutation.mutate()">
       @if (isBusy()) {
         <hlm-spinner />
       } @else {

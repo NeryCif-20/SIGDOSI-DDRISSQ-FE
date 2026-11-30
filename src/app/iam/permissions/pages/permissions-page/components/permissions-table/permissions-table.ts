@@ -60,7 +60,7 @@ const columns = columnHelper.columns([
     cell: (info) =>
       flexRenderComponent(PermissionsOptionsCell, {
         inputs: {
-          id: info.row.original.id,
+          permission: info.row.original,
         },
       }),
     enableSorting: false,

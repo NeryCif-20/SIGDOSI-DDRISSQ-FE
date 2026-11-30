@@ -1,1 +1,14 @@
-<p>user-dialog works!</p>
+<hlm-tabs [tab]="isOwn() ? 'me' : 'user'" class="flex flex-col">
+  <hlm-tabs-list>
+    @if (isOwn()) {
+      <button hlmTabsTrigger="user">Perfil</button>
+    } @else {
+      <button hlmTabsTrigger="user">Usuario</button>
+    }
+  </hlm-tabs-list>
+  @if (isOwn()) {
+    <sigdosi-edit-profile-form [me]="user!" hlmTabsContent="me" />
+  } @else {
+    <sigdosi-save-user-form hlmTabsContent="user" />
+  }
+</hlm-tabs>

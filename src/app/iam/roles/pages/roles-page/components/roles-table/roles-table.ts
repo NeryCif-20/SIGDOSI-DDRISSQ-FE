@@ -58,7 +58,7 @@ const columns = columnHelper.columns([
     cell: (info) =>
       flexRenderComponent(RolesOptionsCell, {
         inputs: {
-          id: info.row.original.id,
+          role: info.row.original,
         },
       }),
     size: 150,

@@ -13,19 +13,27 @@ export const USER_STATUS_LABELS: Record<UserStatus, string> = {
 
 export interface UserData {
   email: string;
-  status: UserStatus | null;
   cui: string;
   firstName: string;
   lastName: string;
-  avatar: string | null;
-  phoneNumber: string | null;
-  role: string;
+  phoneNumber: string;
 }
 
-export interface User extends Omit<UserData, 'status' | 'role'> {
+export interface SaveUserData extends UserData {
+  role: string;
+  status: UserStatus | null;
+}
+
+export interface User extends Omit<UserData, 'phoneNumber'> {
   id: string;
+  avatar: string | null;
   status: UserStatus;
   role: Role;
+  phoneNumber: string | null;
+}
+
+export interface UserPayload extends Omit<Partial<SaveUserData>, 'phoneNumber'> {
+  phoneNumber: string | null;
 }
 
 export interface UserQueryParams extends Pageable {
@@ -38,6 +46,26 @@ export interface UserStatusOption {
   value: UserStatus;
   label: string;
 }
+
+export interface UserAvatarData {
+  avatar: File | null;
+}
+
+export interface UserPasswordData {
+  newPassword: string;
+  confirmNewPassword: string;
+}
+
+interface CreateUserContext {
+  action: 'create';
+}
+
+interface UpdateUserContext {
+  action: 'update';
+  user: User;
+}
+
+export type SaveUserContext = CreateUserContext | UpdateUserContext;
 
 export const USER_STATUS_OPTIONS: UserStatusOption[] = (
   Object.entries(USER_STATUS_LABELS) as [UserStatus, string][]

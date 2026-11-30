@@ -1,0 +1,75 @@
+<section class="flex flex-col gap-4 px-1 pb-8">
+  <p hlmMuted>Completa el formulario</p>
+  <ng-scrollbar hlm appearance="compact" orientation="vertical" class="max-h-[50vh]">
+    <form [formRoot]="userForm" id="userForm" class="p-6">
+      <hlm-field-group class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <hlm-field>
+          <label hlmFieldLabel for="email">Correo electrónico</label>
+          <input hlmInput id="email" placeholder="nick@example.com" [formField]="userForm.email" />
+          @for (error of userForm.email().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">
+              {{ error.message }}
+            </hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="cui">CUI</label>
+          <input
+            hlmInput
+            id="cui"
+            placeholder="XXXX XXXXX XXXX"
+            mask="0000 00000 0000"
+            [formField]="userForm.cui"
+          />
+          @for (error of userForm.cui().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">
+              {{ error.message }}
+            </hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="firstName">Nombres</label>
+          <input hlmInput id="firstName" placeholder="Nick" [formField]="userForm.firstName" />
+          @for (error of userForm.firstName().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">
+              {{ error.message }}
+            </hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="lastName">Apellidos</label>
+          <input hlmInput id="lastName" placeholder="Smith..." [formField]="userForm.lastName" />
+          @for (error of userForm.lastName().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">
+              {{ error.message }}
+            </hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="phoneNumber">Número de Teléfono</label>
+          <input
+            hlmInput
+            id="phoneNumber"
+            placeholder="XXXX-XXXX"
+            mask="0000-0000"
+            [formField]="userForm.phoneNumber"
+          />
+          @for (error of userForm.phoneNumber().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">
+              {{ error.message }}
+            </hlm-field-error>
+          }
+        </hlm-field>
+      </hlm-field-group>
+    </form>
+  </ng-scrollbar>
+</section>
+<hlm-dialog-footer>
+  <button hlmBtn form="userForm" [disabled]="userForm().submitting()">
+    @if (userForm().submitting()) {
+      <hlm-spinner />
+    } @else {
+      Guardar
+    }
+  </button>
+</hlm-dialog-footer>

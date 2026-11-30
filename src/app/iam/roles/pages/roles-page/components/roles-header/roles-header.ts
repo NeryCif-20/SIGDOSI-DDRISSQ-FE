@@ -5,6 +5,7 @@ import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmDialogService } from '@spartan-ng/helm/dialog';
 import { RoleDialog } from '../../../../components/role-dialog/role-dialog';
 import { PageHeader } from '../../../../../../shared/components/page-header/page-header';
+import { ManageRoleContext } from '../../../../types/role-types';
 
 @Component({
   imports: [HlmButtonImports, NgIcon, PageHeader],
@@ -17,7 +18,7 @@ export class RolesHeader {
   private readonly dialog = inject(HlmDialogService);
 
   protected openCreateDialog() {
-    this.dialog.open(RoleDialog, {
+    this.dialog.open<void, ManageRoleContext>(RoleDialog, {
       context: {
         action: 'create',
       },

@@ -11,7 +11,8 @@
 <sigdosi-users-table [data]="query.data()!.content" [sortValues]="filters().sort" />
 <sigdosi-pagination
   [pageSizes]="pageSizes"
-  [totalElements]="query.data()!.totalElements"
+  [totalElements]="query.data()!.page.totalElements"
+  [totalPages]="query.data()!.page.totalPages"
   [currentPage]="filters().page"
   [elementsPerPage]="filters().size"
   (currentPageChange)="onCurrentPageChange($event)"

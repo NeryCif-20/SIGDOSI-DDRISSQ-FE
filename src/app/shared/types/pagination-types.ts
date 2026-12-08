@@ -1,12 +1,13 @@
-export interface Page<E> {
-  content: E[];
-  empty: boolean;
-  first: boolean;
-  last: boolean;
-  number: number;
+interface Page {
   size: number;
   totalElements: number;
   totalPages: number;
+  number: number;
+}
+
+export interface Paged<E> {
+  content: E[];
+  page: Page;
 }
 
 export interface Pageable {

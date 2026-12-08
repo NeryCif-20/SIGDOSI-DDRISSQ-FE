@@ -1,4 +1,4 @@
 <hlm-avatar [class]="finalClasses()">
-  <img hlmAvatarImage [src]="avatar()" alt="Avatar" />
+  <img hlmAvatarImage [src]="query.data()?.url" [alt]="fallback()" />
   <span hlmAvatarFallback>{{ fallback() | initials }}</span>
 </hlm-avatar>

@@ -1,7 +1,7 @@
 import { computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
-import { areEqual, toArray } from './arrays-util';
+import { areEqual, toArray } from '../utils/arrays-util';
 import { Param } from './query-param-codecs';
 
 export function injectQueryParams<S extends Record<string, unknown>>(

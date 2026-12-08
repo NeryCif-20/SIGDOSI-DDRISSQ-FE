@@ -29,13 +29,10 @@ export class Pagination {
   public readonly currentPage = input.required<number>();
   public readonly elementsPerPage = model.required<number>();
   public readonly totalElements = input.required<number>();
+  public readonly totalPages = input.required<number>();
   public readonly pageSizes = input.required<readonly number[]>();
 
   public readonly currentPageChange = output<number>();
-
-  protected readonly totalPages = computed(() =>
-    Math.ceil(this.totalElements() / this.elementsPerPage()),
-  );
 
   protected readonly range = computed(() => {
     const currentPage = this.currentPage();

@@ -1,0 +1,60 @@
+<hlm-attachment [orientation]="orientation()">
+  @if (previewUrl()) {
+    <hlm-attachment-media variant="image">
+      <img [src]="previewUrl()" [alt]="title()" />
+    </hlm-attachment-media>
+  } @else if (accessQuery.isLoading()) {
+    <hlm-attachment-media>
+      <hlm-spinner />
+    </hlm-attachment-media>
+  } @else if (hasError()) {
+    <hlm-attachment-media>
+      <ng-icon name="lucideFileX" />
+    </hlm-attachment-media>
+  } @else {
+    <hlm-attachment-media>
+      <ng-icon name="lucideFile" />
+    </hlm-attachment-media>
+  }
+  <hlm-attachment-content>
+    @if (title()) {
+      <hlm-attachment-title class="block max-w-48 truncate">
+        {{ title() }}
+      </hlm-attachment-title>
+    } @else if (hasError()) {
+      <hlm-attachment-title>Archivo no disponible</hlm-attachment-title>
+    } @else {
+      <hlm-skeleton class="block h-2 w-32" />
+    }
+    @if (description()) {
+      <hlm-attachment-description>
+        {{ description() }}
+      </hlm-attachment-description>
+    } @else if (!hasError()) {
+      <hlm-skeleton class="block h-1 w-16" />
+    }
+  </hlm-attachment-content>
+  <hlm-attachment-actions>
+    @if (hasError()) {
+      <button hlmAttachmentAction (click)="accessQuery.refetch()">
+        <span class="sr-only">Quitar</span>
+        <ng-icon name="lucideRefreshCw" />
+      </button>
+    } @else if (canDownload()) {
+      <button hlmAttachmentAction [disabled]="isDownloading()" (click)="download()">
+        <span class="sr-only">Descargar</span>
+        @if (isDownloading()) {
+          <hlm-spinner />
+        } @else {
+          <ng-icon name="lucideDownload" />
+        }
+      </button>
+    }
+    @if (removable()) {
+      <button hlmAttachmentAction [disabled]="isDownloading()" (click)="remove()">
+        <span class="sr-only">Quitar</span>
+        <ng-icon name="lucideX" />
+      </button>
+    }
+  </hlm-attachment-actions>
+</hlm-attachment>

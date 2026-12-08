@@ -11,6 +11,7 @@ import { UserAvatar } from '../../../../../iam/users/components/user-avatar/user
 import { injectMutation } from '@tanstack/angular-query';
 import { firstValueFrom } from 'rxjs';
 import { FullNamePipe } from '../../../../../iam/users/pipes/full-name-pipe';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   imports: [
@@ -21,6 +22,7 @@ import { FullNamePipe } from '../../../../../iam/users/pipes/full-name-pipe';
     NgIcon,
     UserAvatar,
     FullNamePipe,
+    RouterLink,
   ],
   selector: 'sigdosi-main-user-menu',
   styles: ``,
@@ -28,15 +30,20 @@ import { FullNamePipe } from '../../../../../iam/users/pipes/full-name-pipe';
   providers: [provideIcons({ lucideChevronDown, lucideCircleUser, lucideLogOut })],
 })
 export class MainUserMenu {
+  private readonly router = inject(Router);
   private readonly authService = inject(AuthService);
 
   protected readonly user = computed(() => this.authService.user());
 
   protected readonly logoutMutation = injectMutation(() => ({
     mutationFn: () => firstValueFrom(this.authService.logout()),
-    onSettled: () =>
+    onSettled: () => {
+      this.router.navigateByUrl('/auth', {
+        replaceUrl: true,
+      });
       toast.success(this.authService.user()!.firstName, {
         description: 'Hasta pronto!!!',
-      }),
+      });
+    },
   }));
 }

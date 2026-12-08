@@ -6,4 +6,5 @@ export const userKeys = {
   list: (filters: UserQueryParams) => [...userKeys.lists(), filters] as const,
   details: () => [...userKeys.all, 'detail'] as const,
   detail: (id: string) => [...userKeys.details(), id] as const,
+  detailDisabled: () => [...userKeys.details(), 'disabled'] as const,
 };

@@ -59,7 +59,7 @@ export class PasswordForm {
         message: 'Mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo.',
       });
       matchFields(path.confirmNewPassword, path.newPassword, {
-        message: 'Las contraseñas no coinciden',
+        message: 'Las contraseñas deben coincidir',
       });
     },
     {

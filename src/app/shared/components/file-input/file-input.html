@@ -1,0 +1,31 @@
+<input
+  #picker
+  type="file"
+  class="hidden"
+  tabindex="-1"
+  [multiple]="allowsMultipleFiles()"
+  (change)="onFilesSelection(picker)"
+/>
+
+<hlm-button-group>
+  <button type="button" hlmBtn [disabled]="!canAddMore()" (click)="picker.click()">
+    Seleccionar
+  </button>
+  <input
+    hlmInput
+    class="truncate"
+    [id]="inputId()"
+    [disabled]="disabled()"
+    [placeholder]="placeholder()"
+    readonly
+    (blur)="touch.emit()"
+  />
+</hlm-button-group>
+
+<ng-scrollbar hlm orientation="horizontal">
+  <div class="flex flex-row gap-4 py-4">
+    @for (file of value(); track file) {
+      <sigdosi-attachment-item [source]="file" (removed)="onRemoved($event)" />
+    }
+  </div>
+</ng-scrollbar>

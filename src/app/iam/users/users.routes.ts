@@ -6,7 +6,7 @@ import { permissionsResolver } from '../permissions/resolvers/permissions-resolv
 import { redirectToOwnProfileGuard } from './guards/redirect-to-own-profile-guard';
 
 const userDetailRoute: Route = {
-  resolve: { user: userResolver, permissions: permissionsResolver },
+  resolve: { user: userResolver, permissions: permissionsResolver, roles: rolesResolver },
   loadComponent: () => import('./pages/user-detail-page/user-detail-page'),
 };
 

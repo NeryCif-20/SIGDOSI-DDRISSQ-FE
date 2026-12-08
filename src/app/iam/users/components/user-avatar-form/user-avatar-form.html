@@ -1,1 +1,41 @@
-<p>user-avatar-form works!</p>
+<section class="flex flex-col gap-4 px-1 pb-8">
+  <p hlmMuted>Sube o elimina tu avatar</p>
+  <sigdosi-user-avatar
+    class="pt-8"
+    classes="size-36 [&_[hlmAvatarFallback]]:text-7xl"
+    [avatar]="me().avatar"
+    [fallback]="me() | fullName"
+  />
+  <form class="mx-auto w-3xs" id="avatarForm" [formRoot]="avatarForm">
+    <hlm-field>
+      <label for="avatar">Foto</label>
+      <sigdosi-file-input inputId="avatar" [formField]="avatarForm.files" />
+      @for (error of avatarForm.files().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">
+          {{ error.message }}
+        </hlm-field-error>
+      }
+    </hlm-field>
+  </form>
+</section>
+<hlm-dialog-footer>
+  <button
+    hlmBtn
+    variant="outline"
+    [disabled]="avatarForm().submitting() || isBusy()"
+    (click)="deleteMutation.mutate()"
+  >
+    @if (isBusy()) {
+      <hlm-spinner />
+    } @else {
+      Eliminar
+    }
+  </button>
+  <button hlmBtn form="avatarForm" [disabled]="avatarForm().submitting() || isBusy()">
+    @if (avatarForm().submitting()) {
+      <hlm-spinner />
+    } @else {
+      Guardar
+    }
+  </button>
+</hlm-dialog-footer>

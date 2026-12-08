@@ -5,7 +5,9 @@ import { provideScrollbarOptions } from 'ngx-scrollbar';
 @Directive({
   selector: 'ng-scrollbar[hlm],ng-scrollbar[hlmScrollbar]',
   exportAs: 'hlmScrollArea',
-  providers: [provideScrollbarOptions({ visibility: 'hover', withButtons: true })],
+  providers: [
+    provideScrollbarOptions({ visibility: 'hover', withButtons: true, appearance: 'compact' }),
+  ],
   host: {
     'data-slot': 'scroll-area',
     '[style.--scrollbar-thumb-color]': '"var(--border)"',

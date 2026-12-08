@@ -1,6 +1,6 @@
 <section class="flex flex-col gap-4 px-1 pb-8">
   <p hlmMuted>Completa el formulario</p>
-  <ng-scrollbar hlm appearance="compact" orientation="vertical" class="max-h-[50vh]">
+  <ng-scrollbar hlm orientation="vertical" class="max-h-[50vh]">
     <form [formRoot]="userForm" id="userForm" class="p-6">
       <hlm-field-group class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <hlm-field>
@@ -38,13 +38,73 @@
         </hlm-field>
         <hlm-field>
           <label hlmFieldLabel for="lastName">Apellidos</label>
-          <input hlmInput id="lastName" placeholder="Smith..." [formField]="userForm.lastName" />
+          <input hlmInput id="lastName" placeholder="Smith" [formField]="userForm.lastName" />
           @for (error of userForm.lastName().errors(); track error.kind) {
             <hlm-field-error [validator]="error.kind">
               {{ error.message }}
             </hlm-field-error>
           }
         </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="role">Rol</label>
+          <hlm-combobox
+            id="role"
+            [itemToString]="getLabel"
+            [formField]="userForm.role"
+            autoHighlight
+          >
+            <hlm-combobox-input
+              placeholder="Selecciona un rol..."
+              [showClear]="userForm.role().value()"
+            />
+            <hlm-combobox-content *hlmComboboxPortal>
+              <hlm-combobox-empty>Sin resultados</hlm-combobox-empty>
+              <div hlmComboboxList>
+                @for (role of roles(); track role.value) {
+                  <hlm-combobox-item [value]="role.value">{{ role.label }}</hlm-combobox-item>
+                }
+              </div>
+            </hlm-combobox-content>
+          </hlm-combobox>
+          @for (error of userForm.role().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">
+              {{ error.message }}
+            </hlm-field-error>
+          }
+        </hlm-field>
+        @if (context.action === 'update') {
+          <hlm-field>
+            <label hlmFieldLabel for="status">Estado</label>
+            <hlm-combobox
+              id="status"
+              [itemToString]="getStatusLabel"
+              [formField]="userForm.status"
+              autoHighlight
+            >
+              <hlm-combobox-input
+                placeholder="Selecciona un estado..."
+                [showClear]="userForm.status().value()"
+              />
+              <hlm-combobox-content *hlmComboboxPortal>
+                <hlm-combobox-empty>Sin resultados</hlm-combobox-empty>
+                <div hlmComboboxList>
+                  @for (option of options; track option.value) {
+                    @if (option.value !== 'PENDING') {
+                      <hlm-combobox-item [value]="option.value">{{
+                        option.label
+                      }}</hlm-combobox-item>
+                    }
+                  }
+                </div>
+              </hlm-combobox-content>
+            </hlm-combobox>
+            @for (error of userForm.status().errors(); track error.kind) {
+              <hlm-field-error [validator]="error.kind">
+                {{ error.message }}
+              </hlm-field-error>
+            }
+          </hlm-field>
+        }
         <hlm-field>
           <label hlmFieldLabel for="phoneNumber">Número de Teléfono</label>
           <input

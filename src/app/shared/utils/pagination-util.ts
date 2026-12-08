@@ -1,14 +1,13 @@
-import { Page } from '../types/pagination-types';
+import { Paged } from '../types/pagination-types';
 
-export function createEmptyPage<E>(page: number, size: number): Page<E> {
+export function createEmptyPage<E>(page: number, size: number): Paged<E> {
   return {
     content: [],
-    empty: true,
-    first: true,
-    last: true,
-    number: page - 1,
-    size,
-    totalElements: 0,
-    totalPages: 0,
+    page: {
+      totalElements: 0,
+      totalPages: 0,
+      size,
+      number: page - 1,
+    },
   };
 }

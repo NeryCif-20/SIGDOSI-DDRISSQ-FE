@@ -3,6 +3,7 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideEye, lucideEyeOff } from '@ng-icons/lucide';
 import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
 import { Autofocus } from '../../directives/autofocus';
+import { FormValueControl } from '@angular/forms/signals';
 
 @Component({
   imports: [HlmInputGroupImports, NgIcon, Autofocus],
@@ -11,24 +12,28 @@ import { Autofocus } from '../../directives/autofocus';
   templateUrl: './password-input.html',
   providers: [provideIcons({ lucideEye, lucideEyeOff })],
 })
-export class PasswordInput {
+export class PasswordInput implements FormValueControl<string> {
+  public readonly value = model<string>('');
+  public readonly disabled = input<boolean>(false);
+
   public readonly inputId = input<string>();
   public readonly placeholder = input<string>();
   public readonly autocomplete = input<string>();
   public readonly sigdosiAutofocus = input<boolean | string>(false);
-  public readonly disabled = input<boolean>(false);
   public readonly readonly = input<boolean>(false);
 
-  public readonly touch = output<boolean>();
+  public readonly touch = output();
 
-  public readonly value = model<string>('');
+  protected readonly _type = signal<'text' | 'password'>('password');
 
-  protected readonly _inputType = signal<'text' | 'password'>('password');
-  protected readonly _icon = computed(() =>
-    this._inputType() === 'password' ? 'lucideEye' : 'lucideEyeOff',
+  protected readonly icon = computed(() =>
+    this.type() === 'password' ? 'lucideEye' : 'lucideEyeOff',
   );
 
+  protected readonly type = this._type.asReadonly();
+
   public toggleVisibility() {
-    this._inputType.update((current) => (current === 'password' ? 'text' : 'password'));
+    this._type.update((current) => (current === 'password' ? 'text' : 'password'));
+    this.touch.emit();
   }
 }

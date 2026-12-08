@@ -49,7 +49,7 @@ export class EditProfileForm {
     onSuccess: () => {
       this.queryClient.invalidateQueries({ queryKey: userKeys.all });
       this.dialogRef.close();
-      toast('Perfil actualizado correctamente');
+      toast.success('Perfil actualizado correctamente');
     },
   }));
 

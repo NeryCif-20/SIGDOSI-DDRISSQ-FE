@@ -1,10 +1,17 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { environment } from '@envs/environment';
-import { User, UserData, UserPasswordData, UserQueryParams } from '../types/user-types';
+import {
+  User,
+  UserAvatarData,
+  UserData,
+  UserPasswordData,
+  UserQueryParams,
+} from '../types/user-types';
 import { toHttpQueryParams } from '../../../shared/utils/http-params-util';
-import { Page } from '../../../shared/types/pagination-types';
+import { Paged } from '../../../shared/types/pagination-types';
 import { toUserPayload } from '../utils/user-util';
+import { toFormData } from '../../../shared/utils/form-data-util';
 
 const USERS_API = `${environment.BASE_API}/v1/users`;
 
@@ -28,7 +35,7 @@ export class UserApiService {
 
   public getAll(filters: UserQueryParams) {
     const params = toHttpQueryParams(filters);
-    return this.httpClient.get<Page<User>>(USERS_API, { params });
+    return this.httpClient.get<Paged<User>>(USERS_API, { params });
   }
 
   public getMe() {
@@ -41,9 +48,15 @@ export class UserApiService {
     return this.httpClient.patch<User>(url, toUserPayload(data));
   }
 
-  public updateAvatar(data: FormData) {
+  public updateAvatar(data: UserAvatarData) {
     const url = `${USERS_API}/me/avatar`;
-    return this.httpClient.patch<User>(url, data);
+    const formData = toFormData(data);
+    return this.httpClient.patch<User>(url, formData);
+  }
+
+  public deleteAvatar() {
+    const url = `${USERS_API}/me/avatar`;
+    return this.httpClient.delete<User>(url);
   }
 
   public updatePassword(data: UserPasswordData) {

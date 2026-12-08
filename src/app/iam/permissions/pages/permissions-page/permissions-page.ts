@@ -9,10 +9,14 @@ import {
 } from '../../types/permission-types';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { PermissionsTable } from './components/permissions-table/permissions-table';
-import { injectQueryParams } from '../../../../shared/utils/inject-query-params';
+import { injectQueryParams } from '../../../../shared/query-params/inject-query-params';
 import { injectQuery } from '@tanstack/angular-query';
 import { createEmptyPage } from '../../../../shared/utils/pagination-util';
-import { stringParam, arrayParam, intParam } from '../../../../shared/utils/query-param-codecs';
+import {
+  stringParam,
+  arrayParam,
+  intParam,
+} from '../../../../shared/query-params/query-param-codecs';
 import { injectPermissionQueries } from '../../queries/inject-permission-queries';
 
 const PAGE_SIZES = [10, 20, 50, 100] as const;

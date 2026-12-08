@@ -1,44 +1,51 @@
 import { computed, inject, Service, signal } from '@angular/core';
-import { User } from '../../users/types/user-types';
 import { AuthApiService } from './auth-api-service';
 import { AuthResponse, LoginData, SetupPasswordData } from '../types/auth-types';
-import { catchError, finalize, map, Observable, switchMap, throwError } from 'rxjs';
-import { UserApiService } from '../../users/services/user-api-service';
-import { injectMutation } from '@tanstack/angular-query';
+import { catchError, finalize, from, map, Observable, switchMap, throwError } from 'rxjs';
+import { injectQuery, QueryClient } from '@tanstack/angular-query';
+import { injectUserQueries } from '../../users/queries/inject-user-queries';
 
 type AuthStatus = 'CHECKING' | 'AUTHENTICATED' | 'NOT_AUTHENTICATED';
 
 interface AuthContext {
   status: AuthStatus;
   accessToken: string | null;
-  user: User | null;
 }
 
 @Service()
 export class AuthService {
+  private readonly queryClient = inject(QueryClient);
   private readonly authApiService = inject(AuthApiService);
-  private readonly userApiService = inject(UserApiService);
+  private readonly userQueries = injectUserQueries();
 
   private readonly context = signal<AuthContext>({
     status: 'CHECKING',
     accessToken: null,
-    user: null,
   });
 
   public readonly status = computed(() => this.context().status);
   public readonly accessToken = computed(() => this.context().accessToken);
-  public readonly user = computed(() => this.context().user);
 
-  private readonly auth = injectMutation(() => ({}));
+  public readonly userQuery = injectQuery(() => ({
+    ...this.userQueries.me(),
+    enabled: this.status() === 'AUTHENTICATED',
+  }));
+
+  public readonly user = computed(() => this.userQuery.data() ?? null);
 
   private authenticate(request$: Observable<AuthResponse>) {
     return request$.pipe(
       switchMap(({ accessToken }) => {
         this.context.update((context) => ({ ...context, accessToken }));
-        return this.userApiService.getMe();
+        return from(
+          this.queryClient.query({
+            ...this.userQueries.me(),
+            staleTime: 0,
+          }),
+        );
       }),
-      map((user) => {
-        this.context.update((context) => ({ ...context, status: 'AUTHENTICATED', user: user }));
+      map(() => {
+        this.context.update((context) => ({ ...context, status: 'AUTHENTICATED' }));
         return true;
       }),
       catchError((error) => this.logout().pipe(switchMap(() => throwError(() => error)))),
@@ -58,12 +65,11 @@ export class AuthService {
   }
 
   public logout() {
-    return this.authApiService
-      .logout()
-      .pipe(
-        finalize(() =>
-          this.context.set({ status: 'NOT_AUTHENTICATED', accessToken: null, user: null }),
-        ),
-      );
+    return this.authApiService.logout().pipe(
+      finalize(() => {
+        this.context.set({ status: 'NOT_AUTHENTICATED', accessToken: null });
+        this.queryClient.clear();
+      }),
+    );
   }
 }

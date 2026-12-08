@@ -52,6 +52,7 @@ export interface UserAvatarData {
 }
 
 export interface UserPasswordData {
+  currentPassword: string;
   newPassword: string;
   confirmNewPassword: string;
 }

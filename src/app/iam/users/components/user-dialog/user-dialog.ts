@@ -5,9 +5,11 @@ import { SaveUserContext } from '../../types/user-types';
 import { HlmTabsImports } from '@spartan-ng/helm/tabs';
 import { EditProfileForm } from '../edit-profile-form/edit-profile-form';
 import { SaveUserForm } from '../save-user-form/save-user-form';
+import { UserAvatarForm } from '../user-avatar-form/user-avatar-form';
+import { UserPasswordForm } from '../user-password-form/user-password-form';
 
 @Component({
-  imports: [HlmTabsImports, EditProfileForm, SaveUserForm],
+  imports: [HlmTabsImports, EditProfileForm, SaveUserForm, UserAvatarForm, UserPasswordForm],
   selector: 'sigdosi-user-dialog',
   styles: ``,
   templateUrl: './user-dialog.html',

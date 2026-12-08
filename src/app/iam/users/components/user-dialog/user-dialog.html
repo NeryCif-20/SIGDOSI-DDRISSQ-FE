@@ -1,14 +1,17 @@
 <hlm-tabs [tab]="isOwn() ? 'me' : 'user'" class="flex flex-col">
-  <hlm-tabs-list>
-    @if (isOwn()) {
-      <button hlmTabsTrigger="user">Perfil</button>
-    } @else {
-      <button hlmTabsTrigger="user">Usuario</button>
-    }
-  </hlm-tabs-list>
   @if (isOwn()) {
+    <hlm-tabs-list>
+      <button hlmTabsTrigger="me">Perfil</button>
+      <button hlmTabsTrigger="avatar">Avatar</button>
+      <button hlmTabsTrigger="password">Contraseña</button>
+    </hlm-tabs-list>
     <sigdosi-edit-profile-form [me]="user!" hlmTabsContent="me" />
+    <sigdosi-user-avatar-form [me]="user!" hlmTabsContent="avatar" />
+    <sigdosi-user-password-form hlmTabsContent="password" />
   } @else {
+    <hlm-tabs-list>
+      <button hlmTabsTrigger="user">Usuario</button>
+    </hlm-tabs-list>
     <sigdosi-save-user-form hlmTabsContent="user" />
   }
 </hlm-tabs>

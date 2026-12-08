@@ -72,11 +72,11 @@ export default class UserDetailPage {
   private readonly userQueries = injectUserQueries();
   private readonly userDialog = inject(UserDialogService);
 
-  protected readonly query = injectQuery(() =>
-    this.userQueries.detail(this.id() ?? this.authService.user()!.id),
-  );
+  private readonly query = injectQuery(() => this.userQueries.detail(this.id()));
 
-  protected readonly user = computed(() => this.query.data()!);
+  protected readonly user = computed(() =>
+    this.id() ? this.query.data()! : this.authService.user()!,
+  );
   protected readonly title = computed(() => (this.id() ? 'Datos del usuario' : 'Tus datos'));
 
   protected openDialog() {

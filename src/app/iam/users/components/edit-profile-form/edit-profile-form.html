@@ -1,6 +1,6 @@
 <section class="flex flex-col gap-4 px-1 pb-8">
   <p hlmMuted>Completa el formulario</p>
-  <ng-scrollbar hlm appearance="compact" orientation="vertical" class="max-h-[50vh]">
+  <ng-scrollbar hlm orientation="vertical" class="max-h-[50vh]">
     <form [formRoot]="userForm" id="userForm" class="p-4 sm:p-8">
       <hlm-field-group class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <hlm-field>
@@ -38,7 +38,7 @@
         </hlm-field>
         <hlm-field>
           <label hlmFieldLabel for="lastName">Apellidos</label>
-          <input hlmInput id="lastName" placeholder="Smith..." [formField]="userForm.lastName" />
+          <input hlmInput id="lastName" placeholder="Smith" [formField]="userForm.lastName" />
           @for (error of userForm.lastName().errors(); track error.kind) {
             <hlm-field-error [validator]="error.kind">
               {{ error.message }}

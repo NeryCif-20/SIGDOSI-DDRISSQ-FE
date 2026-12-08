@@ -12,7 +12,8 @@
   (sortValuesChange)="onSortValuesChange($event)"
 />
 <sigdosi-pagination
-  [totalElements]="query.data()!.totalElements"
+  [totalElements]="query.data()!.page.totalElements"
+  [totalPages]="query.data()!.page.totalPages"
   [currentPage]="filters().page"
   [elementsPerPage]="filters().size"
   [pageSizes]="pageSizes"

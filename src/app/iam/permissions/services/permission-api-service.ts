@@ -3,7 +3,7 @@ import { inject, Service } from '@angular/core';
 import { environment } from '@envs/environment';
 import { Permission, PermissionData, PermissionQueryParams } from '../types/permission-types';
 import { toHttpQueryParams } from '../../../shared/utils/http-params-util';
-import { Page } from '../../../shared/types/pagination-types';
+import { Paged } from '../../../shared/types/pagination-types';
 
 const PERMISSIONS_API = `${environment.BASE_API}/v1/permissions`;
 
@@ -32,6 +32,6 @@ export class PermissionApiService {
 
   public getAll(filters: PermissionQueryParams = {}) {
     const params = toHttpQueryParams(filters);
-    return this.httpClient.get<Page<Permission>>(PERMISSIONS_API, { params });
+    return this.httpClient.get<Paged<Permission>>(PERMISSIONS_API, { params });
   }
 }

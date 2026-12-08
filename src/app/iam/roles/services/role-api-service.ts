@@ -3,7 +3,7 @@ import { inject, Service } from '@angular/core';
 import { environment } from '@envs/environment';
 import { Role, RoleData, RoleQueryParams } from '../types/role-types';
 import { toHttpQueryParams } from '../../../shared/utils/http-params-util';
-import { Page } from '../../../shared/types/pagination-types';
+import { Paged } from '../../../shared/types/pagination-types';
 import { toRole } from '../utils/role-util';
 
 const ROLES_API = `${environment.BASE_API}/v1/roles`;
@@ -33,6 +33,6 @@ export class RoleApiService {
 
   public getAll(filters?: RoleQueryParams) {
     const params = toHttpQueryParams(filters ?? {});
-    return this.httpClient.get<Page<Role>>(ROLES_API, { params });
+    return this.httpClient.get<Paged<Role>>(ROLES_API, { params });
   }
 }

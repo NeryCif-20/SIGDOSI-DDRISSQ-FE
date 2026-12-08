@@ -10,7 +10,7 @@ export class UserDialogService {
   public open(context: SaveUserContext) {
     this.dialog.open<void, SaveUserContext>(UserDialog, {
       context,
-      contentClass: 'sm:max-w-2xl',
+      contentClass: 'sm:max-w-xl',
     });
   }
 }

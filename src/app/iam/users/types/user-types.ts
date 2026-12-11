@@ -75,12 +75,12 @@ export const USER_STATUS_OPTIONS: UserStatusOption[] = (
 export const USER_SORT_VALUES = [
   'email,asc',
   'email,desc',
-  'cui,asc',
-  'cui,desc',
-  'name,asc',
-  'name,desc',
-  'phoneNumber,asc',
-  'phoneNumber,desc',
+  'profile.cui,asc',
+  'profile.cui,desc',
+  'profile.name,asc',
+  'profile.name,desc',
+  'profile.phoneNumber,asc',
+  'profile.phoneNumber,desc',
 ] as const;
 
 export type UserSortValue = (typeof USER_SORT_VALUES)[number];

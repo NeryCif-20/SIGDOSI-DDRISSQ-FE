@@ -44,11 +44,12 @@ const columns = columnHelper.columns([
     size: 100,
   }),
   columnHelper.accessor((user) => fullNamePipe.transform(user), {
-    id: 'name',
+    id: 'profile.fullName',
     header: 'Nombre',
     size: 250,
   }),
   columnHelper.accessor('cui', {
+    id: 'profile.cui',
     header: 'CUI',
     cell: (info) => cuiPipe.transform(info.getValue()),
     size: 200,
@@ -58,6 +59,7 @@ const columns = columnHelper.columns([
     size: 300,
   }),
   columnHelper.accessor('phoneNumber', {
+    id: 'profile.phoneNumber',
     header: 'Número de Teléfono',
     cell: (info) => phoneNumberPipe.transform(info.getValue()),
     size: 250,

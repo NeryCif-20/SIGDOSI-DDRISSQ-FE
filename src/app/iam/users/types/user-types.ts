@@ -77,8 +77,8 @@ export const USER_SORT_VALUES = [
   'email,desc',
   'profile.cui,asc',
   'profile.cui,desc',
-  'profile.name,asc',
-  'profile.name,desc',
+  'profile.fullName,asc',
+  'profile.fullName,desc',
   'profile.phoneNumber,asc',
   'profile.phoneNumber,desc',
 ] as const;

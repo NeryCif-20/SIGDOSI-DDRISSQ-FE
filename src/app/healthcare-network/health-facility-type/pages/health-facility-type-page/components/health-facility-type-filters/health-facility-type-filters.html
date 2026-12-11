@@ -1,0 +1,7 @@
+<div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-4">
+  <sigdosi-search-input placeholder="Buscar por código o nombre..." [(value)]="searchTerm" />
+  <button hlmBtn variant="secondary" (click)="cleanFilters.emit()">
+    <ng-icon name="lucideFilterX" />
+    Limpiar filtros
+  </button>
+</div>

@@ -52,6 +52,14 @@ export const routes: Routes = [
         loadComponent: () => import('./healthcare-network/dms/pages/dms-page/dms-page'),
       },
       {
+        path: 'health-facility-types',
+        title: 'Tipos de establecimiento',
+        loadComponent: () =>
+          import(
+            './healthcare-network/health-facility-type/pages/health-facility-type-page/health-facility-type-page'
+          ),
+      },
+      {
         path: 'riss',
         title: 'RISS',
         resolve: {

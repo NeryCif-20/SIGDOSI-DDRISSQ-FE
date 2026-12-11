@@ -54,7 +54,7 @@ export default class RolesPage {
   protected readonly query = injectQuery(() => {
     const filters = { ...this.filters() };
     return {
-      ...this.roleQueries.lists(),
+      ...this.roleQueries.list(filters),
       placeholderData: (previousData) =>
         previousData ?? createEmptyPage(filters.page, filters.size),
     };

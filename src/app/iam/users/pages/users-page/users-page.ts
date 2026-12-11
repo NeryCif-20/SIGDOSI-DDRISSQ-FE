@@ -16,7 +16,7 @@ import { Role } from '../../../roles/types/role-types';
 import { UsersTable } from './components/users-table/users-table';
 import { injectUserQueries } from '../../queries/inject-user-queries';
 
-const PAGE_SIZES = [10, 20, 50, 100];
+const PAGE_SIZES = [10, 20, 50, 100] as const;
 
 const DEFAULT_PAGE = 1;
 

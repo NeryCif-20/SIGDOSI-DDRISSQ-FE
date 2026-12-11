@@ -14,7 +14,7 @@ import { DmsHeader } from './components/dms-header/dms-header';
 import { DmsFilters } from './components/dms-filters/dms-filters';
 import { DmsTable } from './components/dms-table/dms-table';
 
-const PAGE_SIZES = [10, 20, 50, 100];
+const PAGE_SIZES = [10, 20, 50, 100] as const;
 
 const DEFAULT_PAGE = 1;
 

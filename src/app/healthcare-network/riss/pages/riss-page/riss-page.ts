@@ -16,7 +16,7 @@ import { RissTable } from './components/riss-table/riss-table';
 import { Paged } from '../../../../shared/types/pagination-types';
 import { Dms } from '../../../dms/types/dms-types';
 
-const PAGE_SIZES = [10, 20, 50, 100];
+const PAGE_SIZES = [10, 20, 50, 100] as const;
 
 const DEFAULT_PAGE = 1;
 

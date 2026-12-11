@@ -71,7 +71,7 @@ export class DmsTable {
     state: {
       sorting: this.sorting(),
     },
-    onSortingChange: this.onSortingChange,
+    onSortingChange: (updater) => this.onSortingChange(updater),
   }));
 
   private onSortingChange(updater: Updater<SortingState>) {

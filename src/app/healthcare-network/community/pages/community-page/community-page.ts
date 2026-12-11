@@ -17,7 +17,7 @@ import { Paged } from '../../../../shared/types/pagination-types';
 import { Dms } from '../../../dms/types/dms-types';
 import { Riss } from '../../../riss/types/riss-types';
 
-const PAGE_SIZES = [10, 20, 50, 100];
+const PAGE_SIZES = [10, 20, 50, 100] as const;
 
 const DEFAULT_PAGE = 1;
 

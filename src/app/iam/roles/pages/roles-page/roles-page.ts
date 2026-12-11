@@ -16,7 +16,7 @@ import {
 import { ROLE_SORT_VALUES, RoleQueryParams } from '../../types/role-types';
 import { injectRoleQueries } from '../../queries/inject-role-queries';
 
-const PAGE_SIZES = [1, 20, 50, 100];
+const PAGE_SIZES = [10, 20, 50, 100];
 
 const DEFAULT_PAGE = 1;
 

@@ -9,7 +9,11 @@
   <form class="mx-auto w-3xs" id="avatarForm" [formRoot]="avatarForm">
     <hlm-field>
       <label for="avatar">Foto</label>
-      <sigdosi-file-input inputId="avatar" [formField]="avatarForm.files" />
+      <sigdosi-file-input
+        inputId="avatar"
+        accept=".jpg,.jpeg,.png,.webp"
+        [formField]="avatarForm.files"
+      />
       @for (error of avatarForm.files().errors(); track error.kind) {
         <hlm-field-error [validator]="error.kind">
           {{ error.message }}

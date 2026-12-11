@@ -1,9 +1,8 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { RolesHeader } from './components/roles-header/roles-header';
 import { RolesFilters } from './components/roles-filters/roles-filters';
 import { injectQueryParams } from '../../../../shared/query-params/inject-query-params';
 import { RolesTable } from './components/roles-table/roles-table';
-import { RoleApiService } from '../../services/role-api-service';
 import { createEmptyPage } from '../../../../shared/utils/pagination-util';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { injectQuery } from '@tanstack/angular-query';
@@ -14,7 +13,7 @@ import {
   arrayParam,
   intParam,
 } from '../../../../shared/query-params/query-param-codecs';
-import { ROLE_SORT_VALUES, RoleSortValue } from '../../types/role-types';
+import { ROLE_SORT_VALUES, RoleQueryParams } from '../../types/role-types';
 import { injectRoleQueries } from '../../queries/inject-role-queries';
 
 const PAGE_SIZES = [1, 20, 50, 100];
@@ -33,18 +32,21 @@ export default class RolesPage {
   protected readonly pageSizes = PAGE_SIZES;
 
   private readonly roleQueries = injectRoleQueries();
-  private readonly roleApiService = inject(RoleApiService);
 
   private readonly allowedPermissions = computed(() =>
     this.permissions().content.map((permission) => permission.id),
   );
 
   private readonly queryParams = injectQueryParams({
-    search: stringParam(''),
-    permissions: arrayParam(() => this.allowedPermissions()),
-    sort: arrayParam(ROLE_SORT_VALUES),
-    page: intParam(DEFAULT_PAGE, { min: DEFAULT_PAGE }),
-    size: intParam(this.pageSizes[0], { min: this.pageSizes[0], max: this.pageSizes.at(-1) }),
+    search: stringParam({ defaultValue: '' }),
+    permissions: arrayParam({ defaultValue: [], allowedValues: () => this.allowedPermissions() }),
+    sort: arrayParam({ defaultValue: [], allowedValues: ROLE_SORT_VALUES }),
+    page: intParam({ min: DEFAULT_PAGE, defaultValue: DEFAULT_PAGE }),
+    size: intParam({
+      min: this.pageSizes[0],
+      max: this.pageSizes.at(-1),
+      defaultValue: this.pageSizes[0],
+    }),
   });
 
   protected readonly filters = computed(() => this.queryParams.state());
@@ -58,27 +60,11 @@ export default class RolesPage {
     };
   });
 
-  protected onSearchTermChange(search: string) {
-    this.queryParams.patch({ search, page: DEFAULT_PAGE });
-  }
-
-  protected onSelectedPermissionsChange(permissions: string[]) {
-    this.queryParams.patch({ permissions, page: DEFAULT_PAGE });
+  protected onFiltersChange({ page, ...filters }: RoleQueryParams) {
+    this.queryParams.patch({ ...filters, page: page ?? DEFAULT_PAGE });
   }
 
   protected onCleanFilters() {
     this.queryParams.patch({ search: '', permissions: [], page: DEFAULT_PAGE });
-  }
-
-  protected onSortValuesChange(sort: RoleSortValue[]) {
-    this.queryParams.patch({ sort });
-  }
-
-  protected onCurrentPageChange(page: number) {
-    this.queryParams.patch({ page });
-  }
-
-  protected onElementsPerPageChange(size: number) {
-    this.queryParams.patch({ size });
   }
 }

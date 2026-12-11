@@ -3,18 +3,22 @@
   [searchTerm]="filters().search"
   [selectedStatuses]="filters().statuses"
   [selectedRoles]="filters().roles"
-  (searchTermChange)="onSearchTermChange($event)"
-  (selectedStatusesChange)="onSelectedStatusesChange($event)"
-  (selectedRolesChange)="onSelectedRolesChange($event)"
+  (searchTermChange)="onFiltersChange({ search: $event })"
+  (selectedStatusesChange)="onFiltersChange({ statuses: $event })"
+  (selectedRolesChange)="onFiltersChange({ roles: $event })"
   (cleanFilters)="onCleanFilters()"
 />
-<sigdosi-users-table [data]="query.data()!.content" [sortValues]="filters().sort" />
+<sigdosi-users-table
+  [data]="query.data()!.content"
+  [sortValues]="filters().sort"
+  (sortValuesChange)="onFiltersChange({ sort: $event })"
+/>
 <sigdosi-pagination
   [pageSizes]="pageSizes"
   [totalElements]="query.data()!.page.totalElements"
   [totalPages]="query.data()!.page.totalPages"
   [currentPage]="filters().page"
   [elementsPerPage]="filters().size"
-  (currentPageChange)="onCurrentPageChange($event)"
-  (elementsPerPageChange)="onElementsPerPageChange($event)"
+  (currentPageChange)="onFiltersChange({ page: $event })"
+  (elementsPerPageChange)="onFiltersChange({ size: $event })"
 />

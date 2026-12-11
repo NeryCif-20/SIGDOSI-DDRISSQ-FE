@@ -27,7 +27,7 @@ export interface PermissionGroup {
   permissions: Permission[];
 }
 
-export interface PermissionQueryParams extends Pageable {
+export interface PermissionQueryParams extends Pageable<PermissionSortValue> {
   search?: string;
   actions?: PermissionAction[];
 }

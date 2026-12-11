@@ -2,8 +2,8 @@ import { Component, computed, input, model } from '@angular/core';
 import {
   createAppColumnHelper,
   injectAppTable,
-  mapArrayStringToSortingState,
-  mapSortingStateToArrayString,
+  mapArrayToSortingState,
+  mapSortingStateToArray,
 } from '../../../../../../shared/utils/table-util';
 import { Role, RoleSortValue } from '../../../../types/role-types';
 import {
@@ -75,7 +75,7 @@ export class RolesTable {
   public readonly data = input.required<Role[]>();
   public readonly sortValues = model.required<RoleSortValue[]>();
 
-  private readonly sorting = computed(() => mapArrayStringToSortingState(this.sortValues()));
+  private readonly sorting = computed(() => mapArrayToSortingState(this.sortValues()));
 
   protected readonly table = injectAppTable(() => ({
     columns,
@@ -90,6 +90,6 @@ export class RolesTable {
 
   private onSortingChange(updater: Updater<SortingState>) {
     const next = functionalUpdate(updater, this.sorting());
-    this.sortValues.set(mapSortingStateToArrayString(next) as RoleSortValue[]);
+    this.sortValues.set(mapSortingStateToArray(next));
   }
 }

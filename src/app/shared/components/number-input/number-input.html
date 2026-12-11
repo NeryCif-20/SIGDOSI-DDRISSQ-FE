@@ -1,0 +1,36 @@
+<hlm-button-group class="w-full">
+  <input
+    #numberInput
+    hlmInput
+    inputmode="numeric"
+    [id]="inputId()"
+    [placeholder]="placeholder()"
+    [value]="rawValue()"
+    [disabled]="disabled()"
+    (blur)="this.touch.emit()"
+    (input)="rawValue.set(numberInput.value)"
+    (keydown)="onKeyDown($event)"
+  />
+  <button
+    hlmBtn
+    type="button"
+    variant="outline"
+    size="icon"
+    [disabled]="!canIncrease()"
+    (click)="increase()"
+  >
+    <span class="sr-only">Aumentar en {{ step() }}</span>
+    <ng-icon name="lucidePlus" />
+  </button>
+  <button
+    hlmBtn
+    type="button"
+    variant="outline"
+    size="icon"
+    [disabled]="!canDecrease()"
+    (click)="decrease()"
+  >
+    <span class="sr-only">Reducir en {{ step() }}</span>
+    <ng-icon name="lucideMinus" />
+  </button>
+</hlm-button-group>

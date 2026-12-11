@@ -1,0 +1,12 @@
+<div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-4">
+  <sigdosi-search-input
+    class="sm:col-span-2"
+    placeholder="Buscar por nombre..."
+    [(value)]="searchTerm"
+  />
+  <sigdosi-dms-selector class="sm:col-span-2" [(selectedDms)]="selectedDms" />
+  <button hlmBtn variant="secondary" (click)="cleanFilters.emit()">
+    <ng-icon name="lucideFilterX" />
+    Limpiar filtros
+  </button>
+</div>

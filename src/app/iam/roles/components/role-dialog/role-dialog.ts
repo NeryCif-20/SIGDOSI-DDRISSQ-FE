@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { form, FormField, FormRoot, maxLength, required } from '@angular/forms/signals';
 import { BrnDialogRef, injectBrnDialogContext } from '@spartan-ng/brain/dialog';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -71,7 +71,12 @@ export class RoleDialog {
     };
   });
 
-  private readonly roleModel = signal(this.resolveRole());
+  private readonly role = computed(() => {
+    const context = this.context;
+    return context.action === 'create' ? { ...DEFAULT_DATA } : toRoleData(context.role);
+  });
+
+  private readonly roleModel = linkedSignal(() => this.role());
 
   protected readonly header = computed(() => {
     switch (this.context.action) {
@@ -113,11 +118,6 @@ export class RoleDialog {
       },
     },
   );
-
-  private resolveRole() {
-    const context = this.context;
-    return context.action === 'create' ? { ...DEFAULT_DATA } : toRoleData(context.role);
-  }
 
   private resolveManagedText() {
     switch (this.context.action) {

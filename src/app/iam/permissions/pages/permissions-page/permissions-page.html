@@ -2,14 +2,14 @@
 <sigdosi-permissions-filters
   [searchTerm]="filters().search"
   [selectedActions]="filters().actions"
-  (searchTermChange)="setSearch($event)"
-  (selectedActionsChange)="setActions($event)"
+  (searchTermChange)="onFiltersChange({ search: $event })"
+  (selectedActionsChange)="onFiltersChange({ actions: $event })"
   (cleanFilters)="onCleanFilters()"
 />
 <sigdosi-permissions-table
   [data]="query.data()!.content"
   [sortValues]="filters().sort"
-  (sortValuesChange)="setSort($event)"
+  (sortValuesChange)="onFiltersChange({ sort: $event })"
 />
 <sigdosi-pagination
   [currentPage]="filters().page"
@@ -17,6 +17,6 @@
   [totalElements]="query.data()!.page.totalElements"
   [totalPages]="query.data()!.page.totalPages"
   [pageSizes]="pageSizes"
-  (currentPageChange)="setPage($event)"
-  (elementsPerPageChange)="setSize($event)"
+  (currentPageChange)="onFiltersChange({ page: $event })"
+  (elementsPerPageChange)="onFiltersChange({ size: $event })"
 />

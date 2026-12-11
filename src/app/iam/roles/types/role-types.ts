@@ -14,7 +14,7 @@ export interface Role {
   permissions: Permission[];
 }
 
-export interface RoleQueryParams extends Pageable {
+export interface RoleQueryParams extends Pageable<RoleSortValue> {
   search?: string;
   permissions?: string[];
 }

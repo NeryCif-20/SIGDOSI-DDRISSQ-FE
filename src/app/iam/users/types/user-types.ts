@@ -36,7 +36,7 @@ export interface UserPayload extends Omit<Partial<SaveUserData>, 'phoneNumber'> 
   phoneNumber: string | null;
 }
 
-export interface UserQueryParams extends Pageable {
+export interface UserQueryParams extends Pageable<UserSortValue> {
   search?: string;
   statuses?: UserStatus[];
   roles?: string[];

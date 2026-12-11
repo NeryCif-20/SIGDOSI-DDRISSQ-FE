@@ -1,0 +1,20 @@
+<sigdosi-dms-header />
+<sigdosi-dms-filters
+  [searchTerm]="filters().search"
+  (searchTermChange)="onFiltersChange({ search: $event })"
+  (cleanFilters)="onCleanFilters()"
+/>
+<sigdosi-dms-table
+  [data]="query.data()!.content"
+  [sortValues]="filters().sort"
+  (sortValuesChange)="onFiltersChange({ sort: $event })"
+/>
+<sigdosi-pagination
+  [totalElements]="query.data()!.page.totalElements"
+  [totalPages]="query.data()!.page.totalPages"
+  [currentPage]="filters().page"
+  [elementsPerPage]="filters().size"
+  [pageSizes]="pageSizes"
+  (currentPageChange)="onFiltersChange({ page: $event })"
+  (elementsPerPageChange)="onFiltersChange({ size: $event })"
+/>

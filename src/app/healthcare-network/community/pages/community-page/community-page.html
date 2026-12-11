@@ -1,0 +1,32 @@
+<sigdosi-community-header />
+<sigdosi-community-filters
+  [searchTerm]="filters().search"
+  [selectedDms]="filters().dms"
+  [selectedRiss]="filters().riss"
+  [territory]="filters().territory"
+  [sector]="filters().sector"
+  [minPopulation]="filters().minPopulation"
+  [maxPopulation]="filters().maxPopulation"
+  (searchTermChange)="onFiltersChange({ search: $event })"
+  (selectedDmsChange)="onFiltersChange({ dms: $event })"
+  (selectedRissChange)="onFiltersChange({ riss: $event })"
+  (territoryChange)="onFiltersChange({ territory: $event })"
+  (sectorChange)="onFiltersChange({ sector: $event })"
+  (minPopulationChange)="onFiltersChange({ minPopulation: $event })"
+  (maxPopulationChange)="onFiltersChange({ maxPopulation: $event })"
+  (cleanFilters)="onCleanFilters()"
+/>
+<sigdosi-community-table
+  [data]="query.data()!.content"
+  [sortValues]="filters().sort"
+  (sortValuesChange)="onFiltersChange({ sort: $event })"
+/>
+<sigdosi-pagination
+  [totalElements]="query.data()!.page.totalElements"
+  [totalPages]="query.data()!.page.totalPages"
+  [currentPage]="filters().page"
+  [elementsPerPage]="filters().size"
+  [pageSizes]="pageSizes"
+  (currentPageChange)="onFiltersChange({ page: $event })"
+  (elementsPerPageChange)="onFiltersChange({ size: $event })"
+/>

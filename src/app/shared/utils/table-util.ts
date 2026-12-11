@@ -18,12 +18,12 @@ export const { injectAppTable, createAppColumnHelper } = createTableHook({
   features,
 });
 
-export function mapSortingStateToArrayString(sorting: SortingState) {
-  return sorting.map((value) => `${value.id},${value.desc ? 'desc' : 'asc'}`);
+export function mapSortingStateToArray<S = string>(sorting: SortingState) {
+  return sorting.map((value) => `${value.id},${value.desc ? 'desc' : 'asc'}`) as S[];
 }
 
-export function mapArrayStringToSortingState(queryParams: string[]): SortingState {
-  return queryParams.flatMap((value) => {
+export function mapArrayToSortingState(queryParams: string[] | null): SortingState {
+  return (queryParams ?? []).flatMap((value) => {
     const [id, direction] = value.split(',');
     if (!['asc', 'desc'].includes(direction)) {
       return [];
@@ -39,11 +39,11 @@ export function mapArrayStringToSortingState(queryParams: string[]): SortingStat
 
 export function createSortingChangeHandler(
   sorting: WritableSignal<SortingState>,
-  sortValuesChange: WritableSignal<string[]>,
+  sortValuesChange: WritableSignal<string[] | null>,
 ) {
   return (updater: Updater<SortingState>) => {
     const next = functionalUpdate(updater, sorting());
     sorting.set(next);
-    sortValuesChange.set(mapSortingStateToArrayString(next));
+    sortValuesChange.set(mapSortingStateToArray(next));
   };
 }

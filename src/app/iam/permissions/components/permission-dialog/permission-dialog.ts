@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { BrnDialogRef, injectBrnDialogContext } from '@spartan-ng/brain/dialog';
 import { PermissionApiService } from '../../services/permission-api-service';
 import {
@@ -75,7 +75,12 @@ export class PermissionDialog {
     };
   });
 
-  private readonly permissionModel = signal<PermissionData>(this.resolvePermission());
+  private readonly permission = computed<PermissionData>(() => {
+    const context = this.context;
+    return context.action === 'create' ? { ...DEFAULT_DATA } : context.permission;
+  });
+
+  private readonly permissionModel = linkedSignal(() => this.permission());
 
   protected readonly header = computed(() => {
     switch (this.context.action) {
@@ -118,11 +123,6 @@ export class PermissionDialog {
       },
     },
   );
-
-  private resolvePermission() {
-    const context = this.context;
-    return context.action === 'create' ? { ...DEFAULT_DATA } : context.permission;
-  }
 
   private resolveManagedText() {
     switch (this.context.action) {

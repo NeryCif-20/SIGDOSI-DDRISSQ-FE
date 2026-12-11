@@ -3,6 +3,8 @@ import { MainLayout } from './shared/layouts/main-layout/main-layout';
 import { authGuard } from './core/guards/auth-guard';
 import { publicGuard } from './core/guards/public-guard';
 import { permissionsResolver } from './iam/permissions/resolvers/permissions-resolver';
+import { dmsResolver } from './healthcare-network/dms/resolvers/dms-resolver';
+import { rissResolver } from './healthcare-network/riss/resolvers/riss-resolver';
 
 export const routes: Routes = [
   {
@@ -33,6 +35,29 @@ export const routes: Routes = [
           permissions: permissionsResolver,
         },
         loadComponent: () => import('./iam/roles/pages/roles-page/roles-page'),
+      },
+      {
+        path: 'communities',
+        title: 'Comunidades',
+        resolve: {
+          dms: dmsResolver,
+          riss: rissResolver,
+        },
+        loadComponent: () =>
+          import('./healthcare-network/community/pages/community-page/community-page'),
+      },
+      {
+        path: 'dms',
+        title: 'DMS',
+        loadComponent: () => import('./healthcare-network/dms/pages/dms-page/dms-page'),
+      },
+      {
+        path: 'riss',
+        title: 'RISS',
+        resolve: {
+          dms: dmsResolver,
+        },
+        loadComponent: () => import('./healthcare-network/riss/pages/riss-page/riss-page'),
       },
       {
         path: 'users',

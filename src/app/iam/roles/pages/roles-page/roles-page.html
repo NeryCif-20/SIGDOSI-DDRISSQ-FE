@@ -1,15 +1,15 @@
 <sigdosi-roles-header />
 <sigdosi-roles-filters
   [searchTerm]="filters().search"
-  (searchTermChange)="onSearchTermChange($event)"
+  (searchTermChange)="onFiltersChange({ search: $event })"
   [selectedPermissions]="filters().permissions"
-  (selectedPermissionsChange)="onSelectedPermissionsChange($event)"
+  (selectedPermissionsChange)="onFiltersChange({ permissions: $event })"
   (cleanFilters)="onCleanFilters()"
 />
 <sigdosi-roles-table
   [data]="query.data()!.content"
   [sortValues]="filters().sort"
-  (sortValuesChange)="onSortValuesChange($event)"
+  (sortValuesChange)="onFiltersChange({ sort: $event })"
 />
 <sigdosi-pagination
   [totalElements]="query.data()!.page.totalElements"
@@ -17,6 +17,6 @@
   [currentPage]="filters().page"
   [elementsPerPage]="filters().size"
   [pageSizes]="pageSizes"
-  (currentPageChange)="onCurrentPageChange($event)"
-  (elementsPerPageChange)="onElementsPerPageChange($event)"
+  (currentPageChange)="onFiltersChange({ page: $event })"
+  (elementsPerPageChange)="onFiltersChange({ size: $event })"
 />

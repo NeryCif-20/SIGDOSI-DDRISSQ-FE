@@ -14,8 +14,8 @@ import { TableSortIndicator } from '../../../../../../shared/components/table-so
 import {
   createAppColumnHelper,
   injectAppTable,
-  mapArrayStringToSortingState,
-  mapSortingStateToArrayString,
+  mapArrayToSortingState,
+  mapSortingStateToArray,
 } from '../../../../../../shared/utils/table-util';
 import { PermissionsActionCell } from '../permissions-action-cell/permissions-action-cell';
 import { PermissionsOptionsCell } from '../permissions-options-cell/permissions-options-cell';
@@ -78,7 +78,7 @@ export class PermissionsTable {
   public readonly data = input.required<Permission[]>();
   public readonly sortValues = model.required<PermissionSortValue[]>();
 
-  private readonly sorting = computed(() => mapArrayStringToSortingState(this.sortValues()));
+  private readonly sorting = computed(() => mapArrayToSortingState(this.sortValues()));
 
   protected readonly table = injectAppTable(() => ({
     columns,
@@ -93,6 +93,6 @@ export class PermissionsTable {
 
   private onSortingChange(updater: Updater<SortingState>) {
     const next = functionalUpdate(updater, this.sorting());
-    this.sortValues.set(mapSortingStateToArrayString(next) as PermissionSortValue[]);
+    this.sortValues.set(mapSortingStateToArray(next));
   }
 }

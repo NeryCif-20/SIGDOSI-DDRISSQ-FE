@@ -4,7 +4,7 @@
     hlmInputGroupInput
     [placeholder]="placeholder()"
     [value]="searchTerm() ?? ''"
-    (input)="searchTerm.set(searchInput.value)"
+    (input)="searchTerm.set(searchInput.value ?? null)"
   />
   <hlm-input-group-addon>
     <ng-icon name="lucideSearch" />

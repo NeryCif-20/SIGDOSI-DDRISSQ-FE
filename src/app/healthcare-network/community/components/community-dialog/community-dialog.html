@@ -1,0 +1,82 @@
+<hlm-dialog-header>
+  <h3 hlmDialogTitle>{{ header.title }}</h3>
+  <p hlmDialogDescription>
+    {{ header.description }}
+  </p>
+</hlm-dialog-header>
+<ng-scrollbar hlm orientation="vertical" class="max-h-[50vh]">
+  <form [formRoot]="communityForm" id="communityForm" class="p-6">
+    <hlm-field-group class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-5">
+      <hlm-field class="sm:col-span-5">
+        <label hlmFieldLabel for="riss">RISS</label>
+        <hlm-combobox id="riss" [formField]="communityForm.riss" [itemToString]="getRissLabel">
+          <hlm-combobox-input
+            placeholder="Buscar por nombre de RISS..."
+            [showClear]="communityForm.riss().value()"
+          />
+          <hlm-combobox-content *hlmComboboxPortal>
+            <hlm-combobox-empty>No se encontraron RISS</hlm-combobox-empty>
+            <div hlmComboboxList class="max-h-60 overflow-y-auto">
+              @for (option of rissOptions(); track option.value) {
+                <hlm-combobox-item [value]="option.value">{{ option.label }}</hlm-combobox-item>
+              }
+            </div>
+          </hlm-combobox-content>
+        </hlm-combobox>
+        @for (error of communityForm.riss().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field class="sm:col-span-3">
+        <label hlmFieldLabel for="name">Nombre</label>
+        <input hlmInput id="name" placeholder="Xetuj" [formField]="communityForm.name" />
+        @for (error of communityForm.name().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field class="sm:col-span-2">
+        <label hlmFieldLabel for="sector">Sector</label>
+        <input hlmInput id="sector" placeholder="A" [formField]="communityForm.sector" />
+        @for (error of communityForm.sector().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field class="sm:col-span-2">
+        <label hlmFieldLabel for="territory">Territorio</label>
+        <sigdosi-number-input inputId="territory" [formField]="communityForm.territory" />
+        @for (error of communityForm.territory().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field class="sm:col-span-3">
+        <label hlmFieldLabel for="population">Población</label>
+        <sigdosi-number-input inputId="population" [formField]="communityForm.population" />
+        @for (error of communityForm.population().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+    </hlm-field-group>
+  </form>
+</ng-scrollbar>
+<hlm-dialog-footer>
+  <button hlmBtn variant="outline" [disabled]="communityForm().submitting()" hlmDialogClose>
+    Cancelar
+  </button>
+  <button hlmBtn form="communityForm" [disabled]="communityForm().submitting()">
+    @if (communityForm().submitting()) {
+      <hlm-spinner />
+    } @else {
+      Guardar
+    }
+  </button>
+</hlm-dialog-footer>

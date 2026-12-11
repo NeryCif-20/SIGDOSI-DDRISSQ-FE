@@ -4,8 +4,7 @@ import { PermissionsFilters } from './components/permissions-filters/permissions
 import {
   PERMISSION_ACTIONS,
   PERMISSION_SORT_VALUES,
-  PermissionAction,
-  PermissionSortValue,
+  PermissionQueryParams,
 } from '../../types/permission-types';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { PermissionsTable } from './components/permissions-table/permissions-table';
@@ -34,11 +33,15 @@ export default class PermissionsPage {
 
   private readonly permissionQueries = injectPermissionQueries();
   private readonly queryParams = injectQueryParams({
-    search: stringParam(''),
-    actions: arrayParam(PERMISSION_ACTIONS),
-    sort: arrayParam(PERMISSION_SORT_VALUES),
-    page: intParam(DEFAULT_PAGE, { min: 1 }),
-    size: intParam(this.pageSizes[0], { min: this.pageSizes[0], max: this.pageSizes.at(-1) }),
+    search: stringParam({ defaultValue: '' }),
+    actions: arrayParam({ defaultValue: [], allowedValues: PERMISSION_ACTIONS }),
+    sort: arrayParam({ defaultValue: [], allowedValues: PERMISSION_SORT_VALUES }),
+    page: intParam({ min: 1, defaultValue: DEFAULT_PAGE }),
+    size: intParam({
+      min: this.pageSizes[0],
+      max: this.pageSizes.at(-1),
+      defaultValue: this.pageSizes[0],
+    }),
   });
 
   protected readonly filters = computed(() => this.queryParams.state());
@@ -52,27 +55,11 @@ export default class PermissionsPage {
     };
   });
 
-  protected setSearch(search: string) {
-    this.queryParams.patch({ search, page: DEFAULT_PAGE });
-  }
-
-  protected setActions(actions: PermissionAction[]) {
-    this.queryParams.patch({ actions, page: DEFAULT_PAGE });
+  protected onFiltersChange({ page, ...filters }: PermissionQueryParams) {
+    this.queryParams.patch({ ...filters, page: page ?? DEFAULT_PAGE });
   }
 
   protected onCleanFilters() {
     this.queryParams.patch({ search: '', actions: [], page: DEFAULT_PAGE });
-  }
-
-  protected setSort(sort: PermissionSortValue[]) {
-    this.queryParams.patch({ sort });
-  }
-
-  protected setPage(page: number) {
-    this.queryParams.patch({ page });
-  }
-
-  protected setSize(size: number) {
-    this.queryParams.patch({ size });
   }
 }

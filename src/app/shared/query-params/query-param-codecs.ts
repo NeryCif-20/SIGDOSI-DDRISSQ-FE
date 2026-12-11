@@ -1,99 +1,158 @@
-type Reactive<T> = T | (() => T);
+import { areEqual } from '../utils/arrays-util';
+import { INTEGER_PATTERN } from '../validations/patterns';
 
-function read<T>(input: Reactive<T>) {
+export type Reactive<T> = T | (() => T);
+
+export function read<T>(input: Reactive<T>): T {
   return typeof input === 'function' ? (input as () => T)() : input;
 }
 
 export interface Param<T> {
-  parse(raw: string[]): T;
-  serialize(decoded: T): string | string[] | null;
+  parse(raw: readonly string[]): T;
+  serialize(value: T): string | string[] | null | undefined;
+}
+
+interface Codec<T> {
+  fromRaw(raw: readonly string[]): T | null;
+  sanitize?(value: T): T | null;
+  isValid(value: T): boolean;
+  isEmpty?(value: T): boolean;
+  toRaw(value: T): string | string[];
+  equals?(a: T, b: T): boolean;
+}
+
+function createParam<T>(
+  codec: Codec<T>,
+  defaultValue?: Reactive<T | null | undefined>,
+): Param<T | null> {
+  const equals = codec.equals ?? Object.is;
+  const fallback = (): T | null => read(defaultValue) ?? null;
+  const clean = (value: T | null) =>
+    value !== null && codec.sanitize ? codec.sanitize(value) : value;
+  return {
+    parse: (raw) => {
+      const value = clean(codec.fromRaw(raw));
+      return value !== null && codec.isValid(value) ? value : fallback();
+    },
+    serialize: (input) => {
+      if (input === null || codec.isEmpty?.(input)) {
+        return null;
+      }
+      const value = clean(input);
+      if (value === null || !codec.isValid(value)) {
+        return;
+      }
+      const defaultValue = fallback();
+      return defaultValue !== null && equals(value, defaultValue) ? null : codec.toRaw(value);
+    },
+  };
 }
 
 export interface IntParamOptions {
-  min?: Reactive<number | undefined>;
-  max?: Reactive<number | undefined>;
+  defaultValue?: Reactive<number | null>;
+  min?: Reactive<number>;
+  max?: Reactive<number>;
 }
 
 export function intParam(
-  defaultValue: Reactive<number>,
-  options: IntParamOptions = {},
-): Param<number> {
-  const clamp = (value: number) => {
-    const min = read(options.min) ?? Number.MIN_SAFE_INTEGER;
-    const max = read(options.max) ?? Number.MAX_SAFE_INTEGER;
-    return Math.min(Math.max(value, min), max);
-  };
-  const fallback = read(defaultValue);
-  return {
-    parse: ([raw]) => {
-      const value = raw !== null && raw !== undefined && /^-?\d+$/.test(raw.trim()) ? +raw : NaN;
-      return clamp(Number.isSafeInteger(value) ? value : fallback);
+  options: IntParamOptions & { defaultValue: Reactive<number> },
+): Param<number>;
+export function intParam(options?: IntParamOptions): Param<number | null>;
+export function intParam(options: IntParamOptions = {}): Param<number | null> {
+  return createParam<number>(
+    {
+      fromRaw: ([raw]) => {
+        const value = raw?.trim();
+        return value && INTEGER_PATTERN.test(value) ? +value : null;
+      },
+      isValid: (value) => {
+        if (!Number.isSafeInteger(value)) {
+          return false;
+        }
+        const min = read(options.min) ?? Number.MIN_SAFE_INTEGER;
+        const max = read(options.max) ?? Number.MAX_SAFE_INTEGER;
+        return value >= min && value <= max;
+      },
+      toRaw: String,
     },
-    serialize: (decoded) => {
-      const value = clamp(decoded);
-      return value === clamp(fallback) ? null : String(value);
-    },
-  };
+    options.defaultValue,
+  );
 }
 
+const DEFAULT_MAX_LENGTH = 200;
+
 export interface StringParamOptions {
-  minLength?: Reactive<number | undefined>;
-  maxLength?: Reactive<number | undefined>;
+  defaultValue?: Reactive<string | null>;
+  minLength?: Reactive<number>;
+  maxLength?: Reactive<number>;
 }
 
 export function stringParam(
-  defaultValue: Reactive<string>,
-  options: StringParamOptions = {},
-): Param<string> {
-  const clean = (value: string) => {
-    const max = read(options.maxLength) ?? 200;
-    return value.trim().slice(0, max).trimEnd();
-  };
-  const isValid = (value: string) => {
-    const min = read(options.minLength) ?? 0;
-    return value !== '' && value.length >= min;
-  };
-  const fallback = read(defaultValue);
-  return {
-    parse: ([raw]) => {
-      const cleaned = clean(raw ?? '');
-      return isValid(cleaned) ? cleaned : fallback;
+  options: StringParamOptions & { defaultValue: Reactive<string> },
+): Param<string>;
+export function stringParam(options?: StringParamOptions): Param<string | null>;
+export function stringParam(options: StringParamOptions = {}): Param<string | null> {
+  return createParam<string>(
+    {
+      fromRaw: ([raw]) => raw ?? null,
+      isValid: (value) => {
+        const max = read(options.maxLength) ?? DEFAULT_MAX_LENGTH;
+        const min = read(options.minLength) ?? 0;
+        return value.trim().length > 0 && value.length >= min && value.length <= max;
+      },
+      isEmpty: (value) => value.trim() === '',
+      toRaw: (value) => value,
     },
-    serialize: (decoded) => {
-      const cleaned = clean(decoded);
-      return !isValid(cleaned) || cleaned === fallback ? null : cleaned;
-    },
-  };
+    options.defaultValue,
+  );
+}
+
+export interface ArrayParamOptions<T extends readonly string[]> {
+  allowedValues?: Reactive<T>;
+  defaultValue?: Reactive<T[number][] | null>;
 }
 
 export function arrayParam<const T extends readonly string[] = readonly string[]>(
-  allowedValues?: Reactive<T | undefined>,
-): Param<T[number][]> {
-  let lastList: T | undefined;
-  let lastSet: Set<string> | undefined;
+  options: ArrayParamOptions<T> & { defaultValue: Reactive<T[number][]> },
+): Param<T[number][]>;
+export function arrayParam<const T extends readonly string[] = readonly string[]>(
+  options?: ArrayParamOptions<T>,
+): Param<T[number][] | null>;
+export function arrayParam<const T extends readonly string[] = readonly string[]>(
+  options: ArrayParamOptions<T> = {},
+): Param<T[number][] | null> {
+  type Item = T[number];
+  let cachedList: T | undefined;
+  let cachedSet: ReadonlySet<string> | undefined;
   const allowedSet = () => {
-    const list = read(allowedValues);
-    if (list !== lastList) {
-      lastList = list;
-      lastSet = list && new Set<string>(list);
+    const list = read(options.allowedValues);
+    if (list !== cachedList) {
+      cachedList = list;
+      cachedSet = list && new Set(list);
     }
-    return lastSet;
+    return cachedSet;
   };
-  const clean = (values: readonly string[]) => {
-    const allowed = allowedSet();
-    return [
-      ...new Set(
-        values
-          .map((value) => value.trim())
-          .filter((value) => value !== '' && (!allowed || allowed.has(value))),
-      ),
-    ] as T[number][];
-  };
-  return {
-    parse: (raw) => clean(raw),
-    serialize: (decoded) => {
-      const values = clean(decoded);
-      return values.length ? values : null;
+  return createParam<Item[]>(
+    {
+      fromRaw: (raw) => (raw.length ? (raw as readonly Item[] as Item[]) : null),
+      sanitize: (values) => {
+        const allowed = allowedSet();
+        const seen = new Set<string>();
+        const result: Item[] = [];
+        for (const value of values) {
+          if (value.trim() === '' || seen.has(value) || (allowed && !allowed.has(value))) {
+            continue;
+          }
+          seen.add(value);
+          result.push(value);
+        }
+        return result.length ? result : null;
+      },
+      isValid: (values) => values.length > 0,
+      isEmpty: (values) => values.length === 0,
+      toRaw: (values) => values,
+      equals: areEqual,
     },
-  };
+    options.defaultValue,
+  );
 }

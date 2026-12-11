@@ -6,3 +6,5 @@ export const UUID_V7_PATTERN =
 export const CUI_PATTERN = /^\d{13}$/;
 
 export const PHONE_NUMBER_PATTERN = /^\d{8}$/;
+
+export const INTEGER_PATTERN = /^-?\d+$/;

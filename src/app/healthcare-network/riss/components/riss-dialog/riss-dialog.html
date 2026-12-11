@@ -1,0 +1,53 @@
+<hlm-dialog-header>
+  <h3 hlmDialogTitle>{{ header.title }}</h3>
+  <p hlmDialogDescription>
+    {{ header.description }}
+  </p>
+</hlm-dialog-header>
+<form [formRoot]="rissForm" id="rissForm">
+  <hlm-field-group class="mb-4 gap-4">
+    <hlm-field>
+      <label hlmFieldLabel for="dms">DMS</label>
+      <hlm-combobox id="dms" [formField]="rissForm.dms" [itemToString]="getDmsLabel">
+        <hlm-combobox-input
+          placeholder="Buscar por nombre de DMS..."
+          [showClear]="rissForm.dms().value()"
+        />
+        <hlm-combobox-content *hlmComboboxPortal>
+          <hlm-combobox-empty>No se encontraron DMS</hlm-combobox-empty>
+          <div hlmComboboxList class="max-h-60 overflow-y-auto">
+            @for (option of dmsOptions(); track option.value) {
+              <hlm-combobox-item [value]="option.value">{{ option.label }}</hlm-combobox-item>
+            }
+          </div>
+        </hlm-combobox-content>
+      </hlm-combobox>
+      @for (error of rissForm.dms().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">
+          {{ error.message }}
+        </hlm-field-error>
+      }
+    </hlm-field>
+    <hlm-field>
+      <label hlmFieldLabel for="name">Nombre</label>
+      <input hlmInput id="name" placeholder="RISS Quetzaltenango..." [formField]="rissForm.name" />
+      @for (error of rissForm.name().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">
+          {{ error.message }}
+        </hlm-field-error>
+      }
+    </hlm-field>
+  </hlm-field-group>
+</form>
+<hlm-dialog-footer>
+  <button hlmBtn variant="outline" [disabled]="rissForm().submitting()" hlmDialogClose>
+    Cancelar
+  </button>
+  <button hlmBtn form="rissForm" [disabled]="rissForm().submitting()">
+    @if (rissForm().submitting()) {
+      <hlm-spinner />
+    } @else {
+      Guardar
+    }
+  </button>
+</hlm-dialog-footer>

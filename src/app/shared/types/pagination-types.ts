@@ -10,8 +10,8 @@ export interface Paged<E> {
   page: Page;
 }
 
-export interface Pageable {
+export interface Pageable<S = string> {
   page?: number;
   size?: number;
-  sort?: string[];
+  sort?: S[];
 }

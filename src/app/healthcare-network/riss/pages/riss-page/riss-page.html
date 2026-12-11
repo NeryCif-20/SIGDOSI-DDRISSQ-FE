@@ -1,0 +1,22 @@
+<sigdosi-riss-header />
+<sigdosi-riss-filters
+  [searchTerm]="filters().search"
+  [selectedDms]="filters().dms"
+  (searchTermChange)="onFiltersChange({ search: $event })"
+  (selectedDmsChange)="onFiltersChange({ dms: $event })"
+  (cleanFilters)="onCleanFilters()"
+/>
+<sigdosi-riss-table
+  [data]="query.data()!.content"
+  [sortValues]="filters().sort"
+  (sortValuesChange)="onFiltersChange({ sort: $event })"
+/>
+<sigdosi-pagination
+  [totalElements]="query.data()!.page.totalElements"
+  [totalPages]="query.data()!.page.totalPages"
+  [currentPage]="filters().page"
+  [elementsPerPage]="filters().size"
+  [pageSizes]="pageSizes"
+  (currentPageChange)="onFiltersChange({ page: $event })"
+  (elementsPerPageChange)="onFiltersChange({ size: $event })"
+/>

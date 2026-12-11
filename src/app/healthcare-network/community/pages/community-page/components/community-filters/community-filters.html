@@ -1,0 +1,20 @@
+<div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-5">
+  <sigdosi-search-input placeholder="Buscar por nombre..." [(value)]="searchTerm" />
+  <sigdosi-dms-selector class="sm:col-span-2" [(selectedDms)]="selectedDms" />
+  <sigdosi-riss-selector class="sm:col-span-2" [(selectedRiss)]="selectedRiss" />
+  <input
+    #sectorInput
+    hlmInput
+    placeholder="Buscar por sector..."
+    [value]="sector()"
+    mask="S"
+    (input)="sector.set(sectorInput.value.trim())"
+  />
+  <sigdosi-number-input [(value)]="territory" [min]="1" placeholder="Buscar por territorio..." />
+  <sigdosi-number-input [(value)]="minPopulation" [min]="0" placeholder="Minimo de población..." />
+  <sigdosi-number-input [(value)]="maxPopulation" [min]="0" placeholder="Maximo de población..." />
+  <button hlmBtn variant="secondary" (click)="cleanFilters.emit()">
+    <ng-icon name="lucideFilterX" />
+    Limpiar filtros
+  </button>
+</div>

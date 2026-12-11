@@ -16,7 +16,7 @@ import { map, distinctUntilChanged, debounce, timer, of, skip } from 'rxjs';
 export class SearchInput {
   public readonly placeholder = input('Buscar...');
   public readonly debounceMs = input(500);
-  public readonly value = input<string>('');
+  public readonly value = input.required<string>();
 
   protected readonly searchTerm = linkedSignal(() => this.value());
 

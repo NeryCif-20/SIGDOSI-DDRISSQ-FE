@@ -21,7 +21,7 @@ export class NumberInput implements FormValueControl<number | null> {
 
   public readonly inputId = input<string>();
   public readonly placeholder = input<string>('');
-  public readonly step = input<number>(1);
+  public readonly step = input(1);
 
   public readonly touch = output();
 

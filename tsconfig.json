@@ -45,7 +45,8 @@
       "@spartan-ng/helm/scroll-area": ["./src/app/shared/ui/components/scroll-area/src/index.ts"],
       "@spartan-ng/helm/tabs": ["./src/app/shared/ui/components/tabs/src/index.ts"],
       "@spartan-ng/helm/attachment": ["./src/app/shared/ui/components/attachment/src/index.ts"],
-      "@spartan-ng/helm/button-group": ["./src/app/shared/ui/components/button-group/src/index.ts"]
+      "@spartan-ng/helm/button-group": ["./src/app/shared/ui/components/button-group/src/index.ts"],
+      "@spartan-ng/helm/slider": ["./src/app/shared/ui/components/slider/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

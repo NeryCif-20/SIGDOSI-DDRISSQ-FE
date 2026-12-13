@@ -1,4 +1,5 @@
 import { Pageable } from '../../../shared/types/pagination-types';
+import { Range } from '../../../shared/types/range-types';
 import { Riss } from '../../riss/types/riss-types';
 
 export interface CommunityData {
@@ -26,6 +27,10 @@ export interface CommunityQueryParams extends Pageable<CommunitySortValue> {
   maxPopulation?: number | null;
   dms?: string[];
   riss?: string[];
+}
+
+export interface CommunityFLT {
+  population: Range<number>;
 }
 
 interface CreateCommunityContext {

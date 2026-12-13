@@ -43,8 +43,12 @@ export default class CommunityPage {
     search: stringParam({ defaultValue: '' }),
     territory: intParam({ min: 1, max: 25 }),
     sector: stringParam({ defaultValue: '' }),
-    minPopulation: intParam({ min: 0 }),
-    maxPopulation: intParam({ min: 0 }),
+    minPopulation: intParam({
+      min: 0,
+    }),
+    maxPopulation: intParam({
+      min: 0,
+    }),
     dms: arrayParam({ defaultValue: [], allowedValues: () => this.allowedDms() }),
     riss: arrayParam({ defaultValue: [], allowedValues: () => this.allowedRiss() }),
     sort: arrayParam({ defaultValue: [], allowedValues: COMMUNITY_SORT_VALUES }),

@@ -5,6 +5,7 @@ import { publicGuard } from './core/guards/public-guard';
 import { permissionsResolver } from './iam/permissions/resolvers/permissions-resolver';
 import { dmsResolver } from './healthcare-network/dms/resolvers/dms-resolver';
 import { rissResolver } from './healthcare-network/riss/resolvers/riss-resolver';
+import { communityFiltersResolver } from './healthcare-network/communities/resolvers/community-filters-resolver';
 
 export const routes: Routes = [
   {
@@ -42,9 +43,10 @@ export const routes: Routes = [
         resolve: {
           dms: dmsResolver,
           riss: rissResolver,
+          filters: communityFiltersResolver,
         },
         loadComponent: () =>
-          import('./healthcare-network/community/pages/community-page/community-page'),
+          import('./healthcare-network/communities/pages/community-page/community-page'),
       },
       {
         path: 'dms',
@@ -55,9 +57,7 @@ export const routes: Routes = [
         path: 'health-facility-types',
         title: 'Tipos de establecimiento',
         loadComponent: () =>
-          import(
-            './healthcare-network/health-facility-type/pages/health-facility-type-page/health-facility-type-page'
-          ),
+          import('./healthcare-network/health-facility-type/pages/health-facility-type-page/health-facility-type-page'),
       },
       {
         path: 'riss',

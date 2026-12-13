@@ -3,7 +3,12 @@ import { inject, Service } from '@angular/core';
 import { environment } from '@envs/environment';
 import { Paged } from '../../../shared/types/pagination-types';
 import { toHttpQueryParams } from '../../../shared/utils/http-params-util';
-import { Community, CommunityData, CommunityQueryParams } from '../types/community-types';
+import {
+  Community,
+  CommunityData,
+  CommunityFLT,
+  CommunityQueryParams,
+} from '../types/community-types';
 
 const COMMUNITY_API = `${environment.BASE_API}/v1/communities`;
 
@@ -26,5 +31,10 @@ export class CommunityApiService {
   public getAll(filters?: CommunityQueryParams) {
     const params = toHttpQueryParams(filters ?? {});
     return this.httpClient.get<Paged<Community>>(COMMUNITY_API, { params });
+  }
+
+  public getFilters() {
+    const url = `${COMMUNITY_API}/filters`;
+    return this.httpClient.get<CommunityFLT>(url);
   }
 }

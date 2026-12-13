@@ -6,4 +6,5 @@ export const communityKeys = {
   list: (filters: CommunityQueryParams) => [...communityKeys.lists(), filters] as const,
   details: () => [...communityKeys.all, 'detail'] as const,
   detail: (id: string) => [...communityKeys.details(), id] as const,
+  filters: () => [...communityKeys.all, 'filters'] as const,
 };

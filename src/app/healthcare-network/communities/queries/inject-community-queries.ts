@@ -20,8 +20,15 @@ export function injectCommunityQueries() {
       queryFn: () => firstValueFrom(communityApi.get(id)),
     });
 
+  const filters = () =>
+    queryOptions({
+      queryKey: communityKeys.filters(),
+      queryFn: () => firstValueFrom(communityApi.getFilters()),
+    });
+
   return {
     list,
     detail,
+    filters,
   };
 }

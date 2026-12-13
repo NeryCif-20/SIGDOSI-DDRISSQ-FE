@@ -1,1 +1,4 @@
-export type Range = [min: number, max: number];
+export interface Range<T> {
+  min: T;
+  max: T;
+}

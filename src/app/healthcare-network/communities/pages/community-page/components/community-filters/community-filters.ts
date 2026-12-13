@@ -8,6 +8,7 @@ import { DmsSelector } from '../../../../../dms/components/dms-selector/dms-sele
 import { RissSelector } from '../../../../../riss/components/riss-selector/riss-selector';
 import { NumberInput } from '../../../../../../shared/components/number-input/number-input';
 import { NgxMaskDirective } from 'ngx-mask';
+import { HlmSliderImports } from '@spartan-ng/helm/slider';
 
 @Component({
   imports: [
@@ -19,6 +20,7 @@ import { NgxMaskDirective } from 'ngx-mask';
     NgIcon,
     NumberInput,
     NgxMaskDirective,
+    HlmSliderImports,
   ],
   selector: 'sigdosi-community-filters',
   styles: ``,

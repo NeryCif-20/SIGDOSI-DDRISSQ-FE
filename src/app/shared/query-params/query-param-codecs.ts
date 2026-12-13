@@ -1,5 +1,5 @@
 import { areEqual } from '../utils/arrays-util';
-import { INTEGER_PATTERN } from '../validations/patterns';
+import { DECIMAL_PATTERN, INTEGER_PATTERN } from '../validations/patterns';
 
 export type Reactive<T> = T | (() => T);
 
@@ -74,6 +74,45 @@ export function intParam(options: IntParamOptions = {}): Param<number | null> {
         return value >= min && value <= max;
       },
       toRaw: String,
+    },
+    options.defaultValue,
+  );
+}
+
+const DEFAULT_DECIMAL_PRECISION = 2;
+
+export interface DecimalParamOptions {
+  defaultValue?: Reactive<number | null>;
+  min?: Reactive<number>;
+  max?: Reactive<number>;
+  precision?: number;
+}
+
+export function decimalParam(
+  options: DecimalParamOptions & { defaultValue: Reactive<number> },
+): Param<number>;
+export function decimalParam(options?: DecimalParamOptions): Param<number | null>;
+export function decimalParam(options: DecimalParamOptions = {}): Param<number | null> {
+  const precision = options.precision ?? DEFAULT_DECIMAL_PRECISION;
+  return createParam<number>(
+    {
+      fromRaw: ([raw]) => {
+        const value = raw?.trim();
+        return value && DECIMAL_PATTERN.test(value) ? +value : null;
+      },
+      isValid: (value) => {
+        const scaled = value * 10 ** precision;
+        if (
+          !Number.isSafeInteger(Math.round(scaled)) ||
+          Math.abs(scaled - Math.round(scaled)) > 1e-6
+        ) {
+          return false;
+        }
+        const min = read(options.min) ?? Number.MIN_SAFE_INTEGER;
+        const max = read(options.max) ?? Number.MAX_SAFE_INTEGER;
+        return value >= min && value <= max;
+      },
+      toRaw: (value) => String(+value.toFixed(precision)),
     },
     options.defaultValue,
   );

@@ -14,8 +14,7 @@
   <sigdosi-range-input
     label="Población"
     [bounds]="populationBounds()"
-    [value]="populationRange()"
-    (valueChange)="populationRange.set($event)"
+    [(value)]="populationRange"
   />
   <button hlmBtn variant="secondary" (click)="cleanFilters.emit()">
     <ng-icon name="lucideFilterX" />

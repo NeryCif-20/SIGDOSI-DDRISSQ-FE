@@ -46,7 +46,7 @@ export const routes: Routes = [
           filters: communityFiltersResolver,
         },
         loadComponent: () =>
-          import('./healthcare-network/communities/pages/community-page/community-page'),
+          import('./healthcare-network/communities/pages/communities-page/communities-page'),
       },
       {
         path: 'dms',

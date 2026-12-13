@@ -17,7 +17,7 @@ import {
 import { IdBadge } from '../../../../../../shared/components/id-badge/id-badge';
 import { TableSortIndicator } from '../../../../../../shared/components/table-sort-indicator/table-sort-indicator';
 import { Community, CommunitySortValue } from '../../../../types/community-types';
-import { CommunityOptionsCell } from '../community-options-cell/community-options-cell';
+import { CommunitiesOptionsCell } from '../communities-options-cell/communities-options-cell';
 
 const columnHelper = createAppColumnHelper<Community>();
 
@@ -60,7 +60,7 @@ const columns = columnHelper.columns([
     header: 'Opciones',
     enableSorting: false,
     cell: (info) =>
-      flexRenderComponent(CommunityOptionsCell, {
+      flexRenderComponent(CommunitiesOptionsCell, {
         inputs: {
           community: info.row.original,
         },
@@ -71,11 +71,11 @@ const columns = columnHelper.columns([
 
 @Component({
   imports: [HlmTableImports, TanStackTableHeader, TableSortIndicator, FlexRender],
-  selector: 'sigdosi-community-table',
+  selector: 'sigdosi-communities-table',
   styles: ``,
-  templateUrl: './community-table.html',
+  templateUrl: './communities-table.html',
 })
-export class CommunityTable {
+export class CommunitiesTable {
   public readonly data = input.required<Community[]>();
   public readonly sortValues = model.required<CommunitySortValue[]>();
 

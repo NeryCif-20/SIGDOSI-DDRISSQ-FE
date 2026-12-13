@@ -9,12 +9,12 @@ import { Community, ManageCommunityContext } from '../../../../types/community-t
 
 @Component({
   imports: [HlmDropdownMenuImports, HlmButtonImports, NgIcon],
-  selector: 'sigdosi-community-options-cell',
+  selector: 'sigdosi-communities-options-cell',
   styles: ``,
-  templateUrl: './community-options-cell.html',
+  templateUrl: './communities-options-cell.html',
   providers: [provideIcons({ lucideEllipsis, lucidePencil })],
 })
-export class CommunityOptionsCell {
+export class CommunitiesOptionsCell {
   public readonly community = input.required<Community>();
 
   private readonly dialog = inject(HlmDialogService);

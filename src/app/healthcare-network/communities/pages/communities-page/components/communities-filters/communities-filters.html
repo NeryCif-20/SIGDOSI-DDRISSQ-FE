@@ -11,8 +11,12 @@
     (input)="sector.set(sectorInput.value.trim())"
   />
   <sigdosi-number-input [(value)]="territory" [min]="1" placeholder="Buscar por territorio..." />
-  <sigdosi-number-input [(value)]="minPopulation" [min]="0" placeholder="Minimo de población..." />
-  <sigdosi-number-input [(value)]="maxPopulation" [min]="0" placeholder="Maximo de población..." />
+  <sigdosi-range-input
+    label="Población"
+    [bounds]="populationBounds()"
+    [value]="populationRange()"
+    (valueChange)="populationRange.set($event)"
+  />
   <button hlmBtn variant="secondary" (click)="cleanFilters.emit()">
     <ng-icon name="lucideFilterX" />
     Limpiar filtros

@@ -6,7 +6,7 @@ import { toHttpQueryParams } from '../../../shared/utils/http-params-util';
 import {
   Community,
   CommunityData,
-  CommunityFLT,
+  CommunityFiltersResponse,
   CommunityQueryParams,
 } from '../types/community-types';
 
@@ -35,6 +35,6 @@ export class CommunityApiService {
 
   public getFilters() {
     const url = `${COMMUNITY_API}/filters`;
-    return this.httpClient.get<CommunityFLT>(url);
+    return this.httpClient.get<CommunityFiltersResponse>(url);
   }
 }

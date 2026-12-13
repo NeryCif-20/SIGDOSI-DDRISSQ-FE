@@ -29,7 +29,7 @@ export interface CommunityQueryParams extends Pageable<CommunitySortValue> {
   riss?: string[];
 }
 
-export interface CommunityFLT {
+export interface CommunityFiltersResponse {
   population: Range<number>;
 }
 

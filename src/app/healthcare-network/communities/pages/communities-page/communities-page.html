@@ -1,22 +1,23 @@
-<sigdosi-community-header />
-<sigdosi-community-filters
+<sigdosi-communities-header />
+<sigdosi-communities-filters
   [searchTerm]="filters().search"
   [selectedDms]="filters().dms"
   [selectedRiss]="filters().riss"
   [territory]="filters().territory"
   [sector]="filters().sector"
-  [minPopulation]="filters().minPopulation"
-  [maxPopulation]="filters().maxPopulation"
+  [populationBounds]="populationBounds()"
+  [populationRange]="populationRange()"
   (searchTermChange)="onFiltersChange({ search: $event })"
   (selectedDmsChange)="onFiltersChange({ dms: $event })"
   (selectedRissChange)="onFiltersChange({ riss: $event })"
   (territoryChange)="onFiltersChange({ territory: $event })"
   (sectorChange)="onFiltersChange({ sector: $event })"
-  (minPopulationChange)="onFiltersChange({ minPopulation: $event })"
-  (maxPopulationChange)="onFiltersChange({ maxPopulation: $event })"
+  (populationRangeChange)="
+    onFiltersChange({ minPopulation: $event.min, maxPopulation: $event.max })
+  "
   (cleanFilters)="onCleanFilters()"
 />
-<sigdosi-community-table
+<sigdosi-communities-table
   [data]="query.data()!.content"
   [sortValues]="filters().sort"
   (sortValuesChange)="onFiltersChange({ sort: $event })"

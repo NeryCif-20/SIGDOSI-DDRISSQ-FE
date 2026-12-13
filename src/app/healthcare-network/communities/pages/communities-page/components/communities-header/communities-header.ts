@@ -9,12 +9,12 @@ import { ManageCommunityContext } from '../../../../types/community-types';
 
 @Component({
   imports: [HlmButtonImports, NgIcon, PageHeader],
-  selector: 'sigdosi-community-header',
+  selector: 'sigdosi-communities-header',
   styles: ``,
-  templateUrl: './community-header.html',
+  templateUrl: './communities-header.html',
   providers: [provideIcons({ lucidePlus })],
 })
-export class CommunityHeader {
+export class CommunitiesHeader {
   private readonly dialog = inject(HlmDialogService);
 
   protected openCreateDialog() {

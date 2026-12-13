@@ -1,0 +1,16 @@
+<hlm-field class="gap-1.5">
+  <div class="flex items-center justify-between gap-2">
+    <span hlmFieldLabel>{{ label() }}</span>
+    <hlm-field-description>
+      {{ selection()[0].toLocaleString('es-GT') }} - {{ selection()[1].toLocaleString('es-GT') }}
+    </hlm-field-description>
+  </div>
+  <hlm-slider
+    [min]="bounds().min"
+    [max]="bounds().max"
+    [step]="step()"
+    [value]="selection()"
+    [disabled]="isDisabled()"
+    (valueChange)="onSelectionChange($event)"
+  />
+</hlm-field>

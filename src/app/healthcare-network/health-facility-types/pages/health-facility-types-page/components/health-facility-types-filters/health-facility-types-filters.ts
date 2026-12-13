@@ -6,12 +6,12 @@ import { SearchInput } from '../../../../../../shared/components/search-input/se
 
 @Component({
   imports: [SearchInput, HlmButtonImports, NgIcon],
-  selector: 'sigdosi-health-facility-type-filters',
+  selector: 'sigdosi-health-facility-types-filters',
   styles: ``,
-  templateUrl: './health-facility-type-filters.html',
+  templateUrl: './health-facility-types-filters.html',
   providers: [provideIcons({ lucideFilterX })],
 })
-export class HealthFacilityTypeFilters {
+export class HealthFacilityTypesFilters {
   public readonly searchTerm = model.required<string>();
 
   public readonly cleanFilters = output();

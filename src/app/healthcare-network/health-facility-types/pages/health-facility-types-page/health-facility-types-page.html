@@ -1,10 +1,10 @@
-<sigdosi-health-facility-type-header />
-<sigdosi-health-facility-type-filters
+<sigdosi-health-facility-types-header />
+<sigdosi-health-facility-types-filters
   [searchTerm]="filters().search"
   (searchTermChange)="onFiltersChange({ search: $event })"
   (cleanFilters)="onCleanFilters()"
 />
-<sigdosi-health-facility-type-table
+<sigdosi-health-facility-types-table
   [data]="query.data()!.content"
   [sortValues]="filters().sort"
   (sortValuesChange)="onFiltersChange({ sort: $event })"

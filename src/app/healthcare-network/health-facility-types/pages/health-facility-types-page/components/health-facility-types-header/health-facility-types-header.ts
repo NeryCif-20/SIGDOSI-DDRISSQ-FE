@@ -9,12 +9,12 @@ import { ManageHealthFacilityTypeContext } from '../../../../types/health-facili
 
 @Component({
   imports: [HlmButtonImports, NgIcon, PageHeader],
-  selector: 'sigdosi-health-facility-type-header',
+  selector: 'sigdosi-health-facility-types-header',
   styles: ``,
-  templateUrl: './health-facility-type-header.html',
+  templateUrl: './health-facility-types-header.html',
   providers: [provideIcons({ lucidePlus })],
 })
-export class HealthFacilityTypeHeader {
+export class HealthFacilityTypesHeader {
   private readonly dialog = inject(HlmDialogService);
 
   protected openCreateDialog() {

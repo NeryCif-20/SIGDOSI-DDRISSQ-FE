@@ -60,11 +60,11 @@ const columns = columnHelper.columns([
 
 @Component({
   imports: [HlmTableImports, TanStackTableHeader, TableSortIndicator, FlexRender],
-  selector: 'sigdosi-health-facility-type-table',
+  selector: 'sigdosi-health-facility-types-table',
   styles: ``,
-  templateUrl: './health-facility-type-table.html',
+  templateUrl: './health-facility-types-table.html',
 })
-export class HealthFacilityTypeTable {
+export class HealthFacilityTypesTable {
   public readonly data = input.required<HealthFacilityType[]>();
   public readonly sortValues = model.required<HealthFacilityTypeSortValue[]>();
 

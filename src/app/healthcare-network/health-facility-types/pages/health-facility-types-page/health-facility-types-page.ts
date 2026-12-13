@@ -13,9 +13,9 @@ import {
   HEALTH_FACILITY_TYPE_SORT_VALUES,
   HealthFacilityTypeQueryParams,
 } from '../../types/health-facility-type-types';
-import { HealthFacilityTypeHeader } from './components/health-facility-type-header/health-facility-type-header';
-import { HealthFacilityTypeFilters } from './components/health-facility-type-filters/health-facility-type-filters';
-import { HealthFacilityTypeTable } from './components/health-facility-type-table/health-facility-type-table';
+import { HealthFacilityTypesHeader } from './components/health-facility-types-header/health-facility-types-header';
+import { HealthFacilityTypesFilters } from './components/health-facility-types-filters/health-facility-types-filters';
+import { HealthFacilityTypesTable } from './components/health-facility-types-table/health-facility-types-table';
 
 const PAGE_SIZES = [10, 20, 50, 100] as const;
 
@@ -23,16 +23,16 @@ const DEFAULT_PAGE = 1;
 
 @Component({
   imports: [
-    HealthFacilityTypeHeader,
-    HealthFacilityTypeFilters,
-    HealthFacilityTypeTable,
+    HealthFacilityTypesHeader,
+    HealthFacilityTypesFilters,
+    HealthFacilityTypesTable,
     Pagination,
   ],
-  selector: 'sigdosi-health-facility-type-page',
+  selector: 'sigdosi-health-facility-types-page',
   styles: ``,
-  templateUrl: './health-facility-type-page.html',
+  templateUrl: './health-facility-types-page.html',
 })
-export default class HealthFacilityTypePage {
+export default class HealthFacilityTypesPage {
   protected readonly pageSizes = PAGE_SIZES;
 
   private readonly healthFacilityTypeQueries = injectHealthFacilityTypeQueries();

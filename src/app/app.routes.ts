@@ -57,7 +57,7 @@ export const routes: Routes = [
         path: 'health-facility-types',
         title: 'Tipos de establecimiento',
         loadComponent: () =>
-          import('./healthcare-network/health-facility-type/pages/health-facility-type-page/health-facility-type-page'),
+          import('./healthcare-network/health-facility-types/pages/health-facility-types-page/health-facility-types-page'),
       },
       {
         path: 'riss',

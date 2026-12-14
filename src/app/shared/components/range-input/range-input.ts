@@ -16,7 +16,7 @@ export class RangeInput {
   public readonly value = input.required<Range<number | null>>();
   public readonly label = input.required<string>();
   public readonly step = input(1);
-  public readonly debounceMs = input(300);
+  public readonly debounceMs = input(500);
   public readonly disabled = input(false);
 
   protected readonly isDisabled = computed(
@@ -24,9 +24,9 @@ export class RangeInput {
   );
 
   protected readonly selection = linkedSignal<number[]>(() => {
-    const { min: boundMin, max: boundMax } = this.bounds();
+    const { min: minBound, max: maxBound } = this.bounds();
     const { min, max } = this.value();
-    return [Math.max(min ?? boundMin, boundMin), Math.min(max ?? boundMax, boundMax)];
+    return [Math.max(min ?? minBound, minBound), Math.min(max ?? maxBound, maxBound)];
   });
 
   private readonly interaction = new Subject<void>();
@@ -34,12 +34,15 @@ export class RangeInput {
   public readonly valueChange = outputFromObservable(
     this.interaction.pipe(
       debounce(() => timer(this.debounceMs())),
-      map((): Range<number | null> => {
-        const { min: boundMin, max: boundMax } = this.bounds();
+      map(() => {
         const [min, max] = this.selection();
-        return { min: min === boundMin ? null : min, max: max === boundMax ? null : max };
+        const { min: minBound, max: maxBound } = this.bounds();
+        return { min: min === minBound ? null : min, max: max === maxBound ? null : max };
       }),
-      filter(({ min, max }) => min !== this.value().min || max !== this.value().max),
+      filter(({ min, max }) => {
+        const { min: minValue, max: maxValue } = this.value();
+        return min !== minValue || max !== maxValue;
+      }),
     ),
   );
 

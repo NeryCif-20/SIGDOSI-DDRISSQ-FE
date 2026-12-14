@@ -4,14 +4,15 @@ import { Params, Router } from '@angular/router';
 import { areEqual, toArray } from '../utils/arrays-util';
 import { Param } from './query-param-codecs';
 
-export interface QueryParamsOptions {
+export interface QueryParamsOptions<S> {
   normalize?: boolean;
   removeUnknown?: boolean;
+  refine?: (state: S) => S;
 }
 
 export function injectQueryParams<S extends Record<string, unknown>>(
   schema: { [K in keyof S]: Param<S[K]> },
-  { normalize = true, removeUnknown = false }: QueryParamsOptions = {},
+  { normalize = true, removeUnknown = false, refine }: QueryParamsOptions<S> = {},
 ) {
   const router = inject(Router);
   const queryParams = toSignal(router.routerState.root.queryParamMap, { requireSync: true });
@@ -21,7 +22,7 @@ export function injectQueryParams<S extends Record<string, unknown>>(
     for (const key in schema) {
       out[key] = schema[key].parse(params.getAll(key));
     }
-    return out;
+    return refine?.(out) ?? out;
   });
   let pending: Params | null = null;
   let replaceUrl = true;

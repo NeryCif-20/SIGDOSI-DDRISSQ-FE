@@ -1,0 +1,190 @@
+<hlm-card class="mb-8">
+  <div hlmCardContent class="flex flex-col-reverse gap-8 sm:flex-row sm:justify-between">
+    <div class="flex flex-col gap-4">
+      <span class="text-center text-4xl font-bold sm:text-left">
+        {{ healthFacility().community.name }}
+      </span>
+      <p hlmMuted class="text-center sm:text-left">{{ healthFacility().type.name }}</p>
+      <sigdosi-health-facility-status-badge
+        class="mx-auto sm:mx-0"
+        [status]="healthFacility().status"
+      />
+    </div>
+    <div class="flex flex-col items-center justify-center gap-4">
+      <span hlmCode class="text-2xl">ID</span>
+      <sigdosi-id-badge [id]="healthFacility().id" />
+    </div>
+  </div>
+</hlm-card>
+<div class="grid grid-cols-1 items-start gap-8 sm:grid-cols-2">
+  <hlm-card>
+    <hlm-card-header>
+      <h3 hlmCardTitle>Información general</h3>
+      <p hlmCardDescription>Clasificación y estado del establecimiento.</p>
+    </hlm-card-header>
+    <div hlmCardContent class="flex flex-col gap-0">
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideHospital" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Tipo</hlm-item-title>
+          <hlm-item-description>{{ healthFacility().type.name }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideBuilding2" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Sede</hlm-item-title>
+          <hlm-item-description>{{
+            healthFacility().isHeadquarters ? 'Sí' : 'No'
+          }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0 pb-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideActivity" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Estado</hlm-item-title>
+        </hlm-item-content>
+        <hlm-item-actions>
+          <sigdosi-health-facility-status-badge [status]="healthFacility().status" />
+        </hlm-item-actions>
+      </hlm-item>
+    </div>
+  </hlm-card>
+  <hlm-card>
+    <hlm-card-header>
+      <h3 hlmCardTitle>Ubicación</h3>
+      <p hlmCardDescription>Comunidad, RISS y coordenadas.</p>
+    </hlm-card-header>
+    <div hlmCardContent class="flex flex-col gap-0">
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideMapPin" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Comunidad</hlm-item-title>
+          <hlm-item-description>{{ healthFacility().community.name }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideNetwork" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>RISS</hlm-item-title>
+          <hlm-item-description>{{ healthFacility().community.riss.name }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0 pb-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideMapPinned" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Coordenadas</hlm-item-title>
+          <hlm-item-description>{{ coordinates() ?? 'Sin coordenadas' }}</hlm-item-description>
+        </hlm-item-content>
+        @if (coordinates(); as coordinates) {
+          <hlm-item-actions>
+            <button hlmBtn variant="ghost" (click)="copyToClipboard(coordinates)">
+              <ng-icon name="lucideCopy" />
+            </button>
+          </hlm-item-actions>
+        }
+      </hlm-item>
+    </div>
+  </hlm-card>
+  <hlm-card>
+    <hlm-card-header>
+      <h3 hlmCardTitle>Terreno y construcción</h3>
+      <p hlmCardDescription>Superficies registradas.</p>
+    </hlm-card-header>
+    <div hlmCardContent class="flex flex-col gap-0">
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideLandPlot" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Terreno total</hlm-item-title>
+          <hlm-item-description>{{
+            healthFacility().totalLandArea.toLocaleString('es-GT')
+          }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideRuler" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Área construida</hlm-item-title>
+          <hlm-item-description>{{
+            healthFacility().buildingFootprint.toLocaleString('es-GT')
+          }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0 pb-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideExpand" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Área de expansión disponible</hlm-item-title>
+          <hlm-item-description>{{
+            healthFacility().availableExpansionArea.toLocaleString('es-GT')
+          }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+    </div>
+  </hlm-card>
+  <hlm-card>
+    <hlm-card-header>
+      <h3 hlmCardTitle>Inmueble</h3>
+      <p hlmCardDescription>Tenencia y situación legal del inmueble.</p>
+    </hlm-card-header>
+    <div hlmCardContent class="flex flex-col gap-0">
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideFileText" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Tenencia</hlm-item-title>
+          <hlm-item-description>{{
+            propertyTenureLabels[healthFacility().propertyTenure]
+          }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0 pb-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideScale" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Estado del inmueble</hlm-item-title>
+          <hlm-item-description>{{
+            propertyStatusLabels[healthFacility().propertyStatus]
+          }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+    </div>
+  </hlm-card>
+</div>
+@if (healthFacility().notes; as notes) {
+  <hlm-card class="mt-8">
+    <hlm-card-header>
+      <h3 hlmCardTitle>Notas</h3>
+      <p hlmCardDescription>Observaciones sobre el establecimiento.</p>
+    </hlm-card-header>
+    <div hlmCardContent>
+      <p class="text-sm whitespace-pre-line">{{ notes }}</p>
+    </div>
+  </hlm-card>
+}

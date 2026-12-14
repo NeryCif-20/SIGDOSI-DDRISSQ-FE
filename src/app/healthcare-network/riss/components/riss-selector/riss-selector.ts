@@ -1,4 +1,4 @@
-import { Component, computed, model } from '@angular/core';
+import { Component, computed, input, model } from '@angular/core';
 import { HlmComboboxImports } from '@spartan-ng/helm/combobox';
 import { injectQuery } from '@tanstack/angular-query';
 import { injectRissQueries } from '../../queries/inject-riss-queries';
@@ -11,15 +11,25 @@ import { injectRissQueries } from '../../queries/inject-riss-queries';
 })
 export class RissSelector {
   public readonly selectedRiss = model.required<string[]>();
+  public readonly selectedDms = input<string[]>([]);
 
   private readonly rissQueries = injectRissQueries();
 
-  protected readonly query = injectQuery(() => this.rissQueries.lists());
+  private readonly rissQuery = injectQuery(() => ({
+    ...this.rissQueries.lists(),
+    select: (data) => data.content,
+  }));
 
-  protected readonly riss = computed(() =>
-    (this.query.data()?.content ?? []).map(({ id: value, name: label }) => ({ value, label })),
+  protected readonly riss = computed(() => {
+    const selectedDms = this.selectedDms();
+    return (this.rissQuery.data() ?? [])
+      .filter(({ dms }) => !selectedDms.length || selectedDms.includes(dms.id))
+      .map(({ id: value, name: label }) => ({ value, label }));
+  });
+
+  private readonly labelById = computed(
+    () => new Map(this.riss().map(({ value, label }) => [value, label])),
   );
 
-  protected readonly getLabel = (value: string) =>
-    this.riss().find((item) => item.value === value)?.label ?? value;
+  protected readonly getLabel = (value: string) => this.labelById().get(value) ?? value;
 }

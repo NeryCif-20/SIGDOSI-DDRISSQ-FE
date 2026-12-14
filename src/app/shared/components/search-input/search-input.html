@@ -3,15 +3,15 @@
     #searchInput
     hlmInputGroupInput
     [placeholder]="placeholder()"
-    [value]="searchTerm() ?? ''"
-    (input)="searchTerm.set(searchInput.value ?? null)"
+    [value]="searchTerm()"
+    (input)="onSearchTermChange(searchInput.value)"
   />
   <hlm-input-group-addon>
     <ng-icon name="lucideSearch" />
   </hlm-input-group-addon>
   @if (searchTerm()) {
     <hlm-input-group-addon align="inline-end">
-      <button hlmInputGroupButton variant="ghost" size="icon-xs" (click)="searchTerm.set('')">
+      <button hlmInputGroupButton variant="ghost" size="icon-xs" (click)="onSearchTermChange('')">
         <span class="sr-only">Limpiar</span>
         <ng-icon name="lucideX" />
       </button>

@@ -1,10 +1,10 @@
 import { Component, input, linkedSignal } from '@angular/core';
-import { outputFromObservable, toObservable } from '@angular/core/rxjs-interop';
+import { outputFromObservable } from '@angular/core/rxjs-interop';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideSearch, lucideX } from '@ng-icons/lucide';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
-import { map, distinctUntilChanged, debounce, timer, of, skip } from 'rxjs';
+import { map, debounce, timer, Subject, filter } from 'rxjs';
 
 @Component({
   imports: [HlmInputGroupImports, HlmInputImports, NgIcon],
@@ -20,12 +20,20 @@ export class SearchInput {
 
   protected readonly searchTerm = linkedSignal(() => this.value());
 
+  private readonly interaction = new Subject<void>();
+
   public readonly valueChange = outputFromObservable(
-    toObservable(this.searchTerm).pipe(
-      skip(1),
-      map((value) => value.trim()),
-      debounce((value) => (value ? timer(this.debounceMs()) : of(value))),
-      distinctUntilChanged(),
+    this.interaction.pipe(
+      debounce(() => timer(this.debounceMs())),
+      map(() => this.searchTerm().trim()),
+      filter((value) => value !== this.value()),
     ),
   );
+
+  protected onSearchTermChange(value: string) {
+    if (value !== this.searchTerm()) {
+      this.searchTerm.set(value);
+      this.interaction.next();
+    }
+  }
 }

@@ -1,0 +1,215 @@
+<hlm-dialog-header>
+  <h3 hlmDialogTitle>{{ header.title }}</h3>
+  <p hlmDialogDescription>
+    {{ header.description }}
+  </p>
+</hlm-dialog-header>
+<ng-scrollbar hlm orientation="vertical" class="max-h-[50vh]">
+  <form [formRoot]="healthFacilityForm" id="healthFacilityForm" class="p-6">
+    <hlm-field-group class="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-6">
+      <hlm-field class="sm:col-span-3">
+        <label hlmFieldLabel for="community">Comunidad</label>
+        <hlm-combobox
+          id="community"
+          [formField]="healthFacilityForm.community"
+          [itemToString]="getCommunityLabel"
+        >
+          <hlm-combobox-input
+            placeholder="Buscar por comunidad..."
+            [showClear]="healthFacilityForm.community().value()"
+          />
+          <hlm-combobox-content *hlmComboboxPortal>
+            <hlm-combobox-empty>No se encontraron comunidades</hlm-combobox-empty>
+            <div hlmComboboxList class="max-h-60 overflow-y-auto">
+              @for (option of communityOptions(); track option.value) {
+                <hlm-combobox-item [value]="option.value">{{ option.label }}</hlm-combobox-item>
+              }
+            </div>
+          </hlm-combobox-content>
+        </hlm-combobox>
+        @for (error of healthFacilityForm.community().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field class="sm:col-span-3">
+        <label hlmFieldLabel for="type">Tipo</label>
+        <hlm-combobox id="type" [formField]="healthFacilityForm.type" [itemToString]="getTypeLabel">
+          <hlm-combobox-input
+            placeholder="Buscar por nombre o codigo"
+            [showClear]="healthFacilityForm.type().value()"
+          />
+          <hlm-combobox-content *hlmComboboxPortal>
+            <hlm-combobox-empty>No se encontraron tipos</hlm-combobox-empty>
+            <div hlmComboboxList class="max-h-60 overflow-y-auto">
+              @for (option of typeOptions(); track option.value) {
+                <hlm-combobox-item [value]="option.value">{{ option.label }}</hlm-combobox-item>
+              }
+            </div>
+          </hlm-combobox-content>
+        </hlm-combobox>
+        @for (error of healthFacilityForm.type().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field class="sm:col-span-2">
+        <label hlmFieldLabel for="status">Estado</label>
+        <hlm-combobox
+          id="status"
+          [formField]="healthFacilityForm.status"
+          [itemToString]="getStatusLabel"
+        >
+          <hlm-combobox-input
+            placeholder="Activo"
+            [showClear]="healthFacilityForm.status().value()"
+          />
+          <hlm-combobox-content *hlmComboboxPortal>
+            <hlm-combobox-empty>No se encontraron estados</hlm-combobox-empty>
+            <div hlmComboboxList>
+              @for (option of statusOptions; track option) {
+                <hlm-combobox-item [value]="option">{{ getStatusLabel(option) }}</hlm-combobox-item>
+              }
+            </div>
+          </hlm-combobox-content>
+        </hlm-combobox>
+        @for (error of healthFacilityForm.status().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field class="sm:col-span-2">
+        <label hlmFieldLabel for="propertyTenure">Tenencia</label>
+        <hlm-combobox
+          id="propertyTenure"
+          [formField]="healthFacilityForm.propertyTenure"
+          [itemToString]="getPropertyTenureLabel"
+        >
+          <hlm-combobox-input
+            placeholder="Propia"
+            [showClear]="healthFacilityForm.propertyTenure().value()"
+          />
+          <hlm-combobox-content *hlmComboboxPortal>
+            <hlm-combobox-empty>No se encontraron tenencias</hlm-combobox-empty>
+            <div hlmComboboxList>
+              @for (option of propertyTenureOptions; track option) {
+                <hlm-combobox-item [value]="option">{{
+                  getPropertyTenureLabel(option)
+                }}</hlm-combobox-item>
+              }
+            </div>
+          </hlm-combobox-content>
+        </hlm-combobox>
+        @for (error of healthFacilityForm.propertyTenure().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field class="sm:col-span-2">
+        <label hlmFieldLabel for="propertyStatus">Estado del inmueble</label>
+        <hlm-combobox
+          id="propertyStatus"
+          [formField]="healthFacilityForm.propertyStatus"
+          [itemToString]="getPropertyStatusLabel"
+        >
+          <hlm-combobox-input
+            placeholder="Registrada"
+            [showClear]="healthFacilityForm.propertyStatus().value()"
+          />
+          <hlm-combobox-content *hlmComboboxPortal>
+            <hlm-combobox-empty>No se encontraron estados</hlm-combobox-empty>
+            <div hlmComboboxList>
+              @for (option of propertyStatusOptions; track option) {
+                <hlm-combobox-item [value]="option">{{
+                  getPropertyStatusLabel(option)
+                }}</hlm-combobox-item>
+              }
+            </div>
+          </hlm-combobox-content>
+        </hlm-combobox>
+        @for (error of healthFacilityForm.propertyStatus().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+
+      <hlm-field class="sm:col-span-2">
+        <label hlmFieldLabel for="totalLandArea">Terreno total</label>
+        <sigdosi-number-input
+          inputId="totalLandArea"
+          [step]="1"
+          [formField]="healthFacilityForm.totalLandArea"
+        />
+        @for (error of healthFacilityForm.totalLandArea().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field class="sm:col-span-2">
+        <label hlmFieldLabel for="buildingFootprint">Área construida</label>
+        <sigdosi-number-input
+          inputId="buildingFootprint"
+          [step]="1"
+          [formField]="healthFacilityForm.buildingFootprint"
+        />
+        @for (error of healthFacilityForm.buildingFootprint().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+
+      <hlm-field class="sm:col-span-2">
+        <label hlmFieldLabel for="availableExpansionArea">Área de expansión</label>
+        <sigdosi-number-input
+          inputId="availableExpansionArea"
+          [step]="1"
+          [formField]="healthFacilityForm.availableExpansionArea"
+        />
+        @for (error of healthFacilityForm.availableExpansionArea().errors(); track error.kind) {
+          <hlm-field-error [validator]="error.kind">
+            {{ error.message }}
+          </hlm-field-error>
+        }
+      </hlm-field>
+      <div class="flex items-center justify-center sm:col-span-2 sm:col-start-3">
+        <hlm-field orientation="vertical" class="w-fit flex-col-reverse items-center">
+          <hlm-checkbox
+            inputId="isHeadquarters"
+            [checked]="healthFacilityForm.isHeadquarters().value()"
+            (checkedChange)="healthFacilityForm.isHeadquarters().value.set($event)"
+          />
+          <label hlmFieldLabel for="isHeadquarters">Es sede</label>
+        </hlm-field>
+      </div>
+      <hlm-field class="sm:col-span-6">
+        <label hlmFieldLabel for="notes">Notas</label>
+        <textarea
+          hlmTextarea
+          class="max-h-40 overflow-y-auto"
+          id="notes"
+          placeholder="Agrega notas sobre el establecimiento..."
+          [formField]="healthFacilityForm.notes"
+        ></textarea>
+      </hlm-field>
+    </hlm-field-group>
+  </form>
+</ng-scrollbar>
+<hlm-dialog-footer>
+  <button hlmBtn variant="outline" [disabled]="healthFacilityForm().submitting()" hlmDialogClose>
+    Cancelar
+  </button>
+  <button hlmBtn form="healthFacilityForm" [disabled]="healthFacilityForm().submitting()">
+    @if (healthFacilityForm().submitting()) {
+      <hlm-spinner />
+    } @else {
+      Guardar
+    }
+  </button>
+</hlm-dialog-footer>

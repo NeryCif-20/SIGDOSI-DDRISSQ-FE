@@ -1,0 +1,20 @@
+<sigdosi-page-header badge="ESTABLECIMIENTOS DE SALUD" title="Datos del establecimiento">
+  <button hlmBtn class="group" (click)="openUpdateDialog()">
+    <ng-icon name="lucidePencil" class="group-hover:fill-current" />
+    Editar
+  </button>
+</sigdosi-page-header>
+<hlm-tabs [tab]="activeTab()" (tabActivated)="onTabChange($event)">
+  <hlm-tabs-list class="mb-4">
+    @for (tab of tabs; track tab) {
+      @switch (tab) {
+        @case ('general') {
+          <button [hlmTabsTrigger]="tab">Información general</button>
+        }
+      }
+    }
+  </hlm-tabs-list>
+  <div hlmTabsContent="general">
+    <sigdosi-health-facility-general-tab [healthFacility]="healthFacility()" />
+  </div>
+</hlm-tabs>

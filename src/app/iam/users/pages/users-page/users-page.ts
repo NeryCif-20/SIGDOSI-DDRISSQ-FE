@@ -11,8 +11,6 @@ import {
   arrayParam,
   intParam,
 } from '../../../../shared/query-params/query-param-codecs';
-import { Paged } from '../../../../shared/types/pagination-types';
-import { Role } from '../../../roles/types/role-types';
 import { UsersTable } from './components/users-table/users-table';
 import { injectUserQueries } from '../../queries/inject-user-queries';
 
@@ -27,19 +25,17 @@ const DEFAULT_PAGE = 1;
   templateUrl: './users-page.html',
 })
 export class UsersPage {
-  public readonly roles = input.required<Paged<Role>>();
+  public readonly roles = input.required<string[]>();
 
   protected readonly pageSizes = PAGE_SIZES;
 
   private readonly userQueries = injectUserQueries();
 
-  private readonly allowedRoles = computed(() => this.roles().content.map((role) => role.id));
-
   private readonly queryParams = injectQueryParams({
     search: stringParam({ defaultValue: '' }),
     statuses: arrayParam({ defaultValue: [], allowedValues: USER_STATUSES }),
     sort: arrayParam({ defaultValue: [], allowedValues: USER_SORT_VALUES }),
-    roles: arrayParam({ defaultValue: [], allowedValues: () => this.allowedRoles() }),
+    roles: arrayParam({ defaultValue: [], allowedValues: () => this.roles() }),
     page: intParam({ min: DEFAULT_PAGE, defaultValue: DEFAULT_PAGE }),
     size: intParam({
       min: this.pageSizes[0],

@@ -9,7 +9,6 @@ import { injectQuery } from '@tanstack/angular-query';
 import {
   Permission,
   PERMISSION_ACTION_LABELS,
-  PermissionAction,
   PermissionGroup,
 } from '../../types/permission-types';
 import { normalize } from '../../../../shared/utils/strings-util';
@@ -17,8 +16,24 @@ import { HlmLabelImports } from '@spartan-ng/helm/label';
 import { TitleCasePipe } from '@angular/common';
 import { HlmTooltipImports } from '@spartan-ng/helm/tooltip';
 import { injectPermissionQueries } from '../../queries/inject-permission-queries';
+import { Paged } from '../../../../shared/types/pagination-types';
+import { NgScrollbarModule } from 'ngx-scrollbar';
+import { HlmScrollAreaImports } from '@spartan-ng/helm/scroll-area';
 
 type CheckState = 'none' | 'all' | 'some';
+
+function mapPermissionGroups({ content }: Paged<Permission>) {
+  const groups = new Map<string, Permission[]>();
+  for (const permission of content) {
+    const group = groups.get(permission.module) ?? [];
+    group.push(permission);
+    groups.set(permission.module, group);
+  }
+  return Array.from(groups, ([key, permissions]) => ({
+    module: normalize(key),
+    permissions,
+  }));
+}
 
 @Component({
   imports: [
@@ -30,6 +45,8 @@ type CheckState = 'none' | 'all' | 'some';
     TitleCasePipe,
     SearchInput,
     NgIcon,
+    NgScrollbarModule,
+    HlmScrollAreaImports,
   ],
   selector: 'sigdosi-permission-selector',
   styles: ``,
@@ -44,26 +61,20 @@ export class PermissionSelector {
   public readonly selectedIds = model<string[]>([]);
 
   private readonly permissionQueries = injectPermissionQueries();
-  private readonly query = injectQuery(() => this.permissionQueries.lists());
+  private readonly permissionsQuery = injectQuery(() => ({
+    ...this.permissionQueries.lists(),
+    select: mapPermissionGroups,
+  }));
 
-  private readonly groups = computed<PermissionGroup[]>(() => {
-    const permissions = this.query.data()?.content ?? [];
-    const groups = new Map<string, Permission[]>();
-    for (const permission of permissions) {
-      const group = groups.get(permission.module) ?? [];
-      group.push(permission);
-      groups.set(permission.module, group);
-    }
-    return Array.from(groups, ([key, permissions]) => ({
-      module: normalize(key),
-      permissions,
-    }));
-  });
-
+  protected readonly actionLabels = PERMISSION_ACTION_LABELS;
   protected readonly searchTerm = signal('');
+
+  private readonly groups = computed<PermissionGroup[]>(() => this.permissionsQuery.data() ?? []);
+
   protected readonly description = computed(() =>
     this.readonly() ? 'Visualiza los seleccionados' : 'Selecciona los que necesites...',
   );
+
   protected readonly selectedSet = computed(() => new Set(this.selectedIds()));
   protected readonly filteredGroups = computed(() => {
     const term = normalize(this.searchTerm());
@@ -71,30 +82,40 @@ export class PermissionSelector {
   });
   protected readonly tooltipDisabled = computed(() => !(this.tooltip() && this.readonly()));
 
+  protected readonly groupStates = computed(() => {
+    const selected = this.selectedSet();
+    const states = new Map<string, CheckState>();
+    for (const group of this.filteredGroups()) {
+      let count = 0;
+      for (const permission of group.permissions) {
+        if (selected.has(permission.id)) count++;
+      }
+      states.set(
+        group.module,
+        count === 0 ? 'none' : count === group.permissions.length ? 'all' : 'some',
+      );
+    }
+    return states;
+  });
+
   protected toggle(id: string) {
+    const exists = this.selectedSet().has(id);
     this.selectedIds.update((values) =>
-      values.includes(id) ? values.filter((value) => value !== id) : [...values, id],
+      exists ? values.filter((value) => value !== id) : [...values, id],
     );
   }
 
   protected toggleGroup(group: PermissionGroup) {
-    const groupIds = group.permissions.map((permission) => permission.id);
-    const allSelected = groupIds.every((value) => this.selectedSet().has(value));
-    this.selectedIds.update((values) =>
-      allSelected
-        ? values.filter((id) => !groupIds.includes(id))
-        : [...new Set([...values, ...groupIds])],
-    );
-  }
-
-  protected deriveState(group: PermissionGroup): CheckState {
-    const selected = this.selectedSet();
-    const permissions = group.permissions;
-    const count = permissions.filter((permission) => selected.has(permission.id)).length;
-    return !count ? 'none' : count === permissions.length ? 'all' : 'some';
-  }
-
-  protected resolveActionLabel(action: PermissionAction) {
-    return PERMISSION_ACTION_LABELS[action];
+    if (this.readonly()) return;
+    const isAllSelected = this.groupStates().get(group.module) === 'all';
+    const nextSelected = new Set(this.selectedSet());
+    for (const { id } of group.permissions) {
+      if (isAllSelected) {
+        nextSelected.delete(id);
+      } else {
+        nextSelected.add(id);
+      }
+    }
+    this.selectedIds.set([...nextSelected]);
   }
 }

@@ -13,8 +13,6 @@ import { RISS_SORT_VALUES, RissQueryParams } from '../../types/riss-types';
 import { RissHeader } from './components/riss-header/riss-header';
 import { RissFilters } from './components/riss-filters/riss-filters';
 import { RissTable } from './components/riss-table/riss-table';
-import { Paged } from '../../../../shared/types/pagination-types';
-import { Dms } from '../../../dms/types/dms-types';
 
 const PAGE_SIZES = [10, 20, 50, 100] as const;
 
@@ -27,17 +25,15 @@ const DEFAULT_PAGE = 1;
   templateUrl: './riss-page.html',
 })
 export default class RissPage {
-  public readonly dms = input.required<Paged<Dms>>();
+  public readonly dms = input.required<string[]>();
 
   protected readonly pageSizes = PAGE_SIZES;
 
   private readonly rissQueries = injectRissQueries();
 
-  private readonly allowedDms = computed(() => this.dms().content.map((dms) => dms.id));
-
   private readonly queryParams = injectQueryParams({
     search: stringParam({ defaultValue: '' }),
-    dms: arrayParam({ defaultValue: [], allowedValues: () => this.allowedDms() }),
+    dms: arrayParam({ defaultValue: [], allowedValues: () => this.dms() }),
     sort: arrayParam({ defaultValue: [], allowedValues: RISS_SORT_VALUES }),
     page: intParam({ min: DEFAULT_PAGE, defaultValue: DEFAULT_PAGE }),
     size: intParam({

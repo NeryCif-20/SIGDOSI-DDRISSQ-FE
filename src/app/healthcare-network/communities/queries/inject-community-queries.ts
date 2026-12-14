@@ -8,6 +8,12 @@ import { communityKeys } from './community-keys';
 export function injectCommunityQueries() {
   const communityApi = inject(CommunityApiService);
 
+  const lists = () =>
+    queryOptions({
+      queryKey: communityKeys.lists(),
+      queryFn: () => firstValueFrom(communityApi.getAll()),
+    });
+
   const list = (filters: CommunityQueryParams) =>
     queryOptions({
       queryKey: communityKeys.list(filters),
@@ -27,6 +33,7 @@ export function injectCommunityQueries() {
     });
 
   return {
+    lists,
     list,
     detail,
     filters,

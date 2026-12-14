@@ -1,0 +1,48 @@
+<sigdosi-health-facilities-header />
+<sigdosi-health-facilities-filters
+  [searchTerm]="filters().search"
+  [selectedType]="filters().types"
+  [selectedHeadquarters]="filters().isHeadquarters"
+  [selectedStatus]="filters().statuses"
+  [selectedPropertyTenure]="filters().propertyTenures"
+  [selectedPropertyStatus]="filters().propertyStatuses"
+  [totalLandAreaBounds]="totalLandAreaBounds()"
+  [buildingFootprintBounds]="buildingFootprintBounds()"
+  [availableExpansionAreaBounds]="availableExpansionAreaBounds()"
+  [totalLandAreaRange]="totalLandAreaRange()"
+  [buildingFootprintRange]="buildingFootprintRange()"
+  [availableExpansionAreaRange]="availableExpansionAreaRange()"
+  (searchTermChange)="onFiltersChange({ search: $event })"
+  (selectedTypeChange)="onFiltersChange({ types: $event })"
+  (selectedHeadquartersChange)="onFiltersChange({ isHeadquarters: $event })"
+  (selectedStatusChange)="onFiltersChange({ statuses: $event })"
+  (selectedPropertyTenureChange)="onFiltersChange({ propertyTenures: $event })"
+  (selectedPropertyStatusChange)="onFiltersChange({ propertyStatuses: $event })"
+  (totalLandAreaRangeChange)="
+    onFiltersChange({ minTotalLandArea: $event.min, maxTotalLandArea: $event.max })
+  "
+  (buildingFootprintRangeChange)="
+    onFiltersChange({ minBuildingFootprint: $event.min, maxBuildingFootprint: $event.max })
+  "
+  (availableExpansionAreaRangeChange)="
+    onFiltersChange({
+      minAvailableExpansionArea: $event.min,
+      maxAvailableExpansionArea: $event.max,
+    })
+  "
+  (cleanFilters)="onCleanFilters()"
+/>
+<sigdosi-health-facilities-table
+  [data]="query.data()!.content"
+  [sortValues]="filters().sort"
+  (sortValuesChange)="onFiltersChange({ sort: $event })"
+/>
+<sigdosi-pagination
+  [totalElements]="query.data()!.page.totalElements"
+  [totalPages]="query.data()!.page.totalPages"
+  [currentPage]="filters().page"
+  [elementsPerPage]="filters().size"
+  [pageSizes]="pageSizes"
+  (currentPageChange)="onFiltersChange({ page: $event })"
+  (elementsPerPageChange)="onFiltersChange({ size: $event })"
+/>

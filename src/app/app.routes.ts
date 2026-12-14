@@ -60,6 +60,12 @@ export const routes: Routes = [
           import('./healthcare-network/health-facility-types/pages/health-facility-types-page/health-facility-types-page'),
       },
       {
+        path: 'health-facilities',
+        title: 'Establecimientos de salud',
+        loadChildren: () =>
+          import('./healthcare-network/health-facilities/health-facilities.routes'),
+      },
+      {
         path: 'riss',
         title: 'RISS',
         resolve: {

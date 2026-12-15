@@ -8,11 +8,11 @@ import {
   lucideFileText,
   lucideHospital,
   lucideLandPlot,
-  lucideMapPin,
-  lucideMapPinned,
+  lucideLocate,
   lucideNetwork,
   lucideRuler,
   lucideScale,
+  lucideUserGroup,
 } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmCardImports } from '@spartan-ng/helm/card';
@@ -49,9 +49,9 @@ import { RichTextViewer } from '../../../../../../shared/components/rich-text-vi
       lucideHospital,
       lucideBuilding2,
       lucideActivity,
-      lucideMapPin,
       lucideNetwork,
-      lucideMapPinned,
+      lucideLocate,
+      lucideUserGroup,
       lucideLandPlot,
       lucideRuler,
       lucideExpand,
@@ -65,6 +65,11 @@ export class HealthFacilityGeneralTab {
 
   protected readonly propertyTenureLabels = PROPERTY_TENURE_LABELS;
   protected readonly propertyStatusLabels = PROPERTY_STATUS_LABELS;
+
+  protected readonly name = computed(() => {
+    const { community } = this.healthFacility();
+    return `${community.riss.dms.name} > ${community.riss.name} > ${community.name}`;
+  });
 
   protected readonly coordinates = computed(() => {
     const location = this.healthFacility().location;

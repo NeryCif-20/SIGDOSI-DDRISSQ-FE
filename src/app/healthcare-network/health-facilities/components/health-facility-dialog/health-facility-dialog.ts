@@ -33,6 +33,7 @@ import {
   PropertyTenure,
 } from '../../types/health-facility-types';
 import { toHealthFacilityData, toHealthFacilityPayload } from '../../utils/health-facility-util';
+import { RichTextEditor } from '../../../../shared/components/rich-text-editor/rich-text-editor';
 
 const DEFAULT_HEALTH_FACILITY: HealthFacilityData = {
   community: '',
@@ -61,6 +62,7 @@ const DEFAULT_HEALTH_FACILITY: HealthFacilityData = {
     FormField,
     NumberInput,
     NgScrollbarModule,
+    RichTextEditor,
   ],
   selector: 'sigdosi-health-facility-dialog',
   styles: ``,

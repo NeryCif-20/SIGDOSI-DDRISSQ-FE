@@ -48,7 +48,8 @@
       "@spartan-ng/helm/button-group": ["./src/app/shared/ui/components/button-group/src/index.ts"],
       "@spartan-ng/helm/slider": ["./src/app/shared/ui/components/slider/src/index.ts"],
       "@spartan-ng/helm/toggle-group": ["./src/app/shared/ui/components/toggle-group/src/index.ts"],
-      "@spartan-ng/helm/toggle": ["./src/app/shared/ui/components/toggle/src/index.ts"]
+      "@spartan-ng/helm/toggle": ["./src/app/shared/ui/components/toggle/src/index.ts"],
+      "@spartan-ng/helm/popover": ["./src/app/shared/ui/components/popover/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

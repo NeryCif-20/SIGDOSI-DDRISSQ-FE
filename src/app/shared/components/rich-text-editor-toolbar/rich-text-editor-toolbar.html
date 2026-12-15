@@ -1,0 +1,66 @@
+<div
+  class="flex flex-wrap items-center gap-x-2 gap-y-1 p-2"
+  role="toolbar"
+  aria-label="Formato de texto"
+>
+  <hlm-select
+    [value]="blockType()"
+    [itemToString]="blockTypeLabel"
+    (valueChange)="onBlockTypeChange($event!)"
+  >
+    <hlm-select-trigger class="w-36 shrink-0 sm:w-40" size="sm">
+      <hlm-select-value placeholder="Tipo de bloque" />
+    </hlm-select-trigger>
+    <hlm-select-content *hlmSelectPortal>
+      <hlm-select-group>
+        <hlm-select-label>Tipo de bloque</hlm-select-label>
+        <hlm-select-item value="paragraph"> Párrafo </hlm-select-item>
+        @for (level of [1, 2, 3]; track level) {
+          <hlm-select-item [value]="`h${level}`"> Encabezado {{ level }} </hlm-select-item>
+        }
+      </hlm-select-group>
+    </hlm-select-content>
+  </hlm-select>
+  @for (group of actions(); track $index) {
+    <div
+      class="bg-muted/40 flex shrink-0 items-center gap-0.5 rounded-md p-0.5 sm:rounded-none sm:border-s sm:bg-transparent sm:ps-2"
+    >
+      @for (action of group; track action.id) {
+        @if (action.isActive) {
+          <button
+            hlmToggle
+            type="button"
+            size="sm"
+            class="size-9 shrink-0 sm:size-8"
+            [state]="action.pressed ? 'on' : 'off'"
+            [disabled]="action.disabled"
+            [aria-label]="action.label"
+            [title]="action.label"
+            (mousedown)="$event.preventDefault()"
+            (click)="execute(action)"
+          >
+            <ng-icon [name]="action.icon" />
+          </button>
+        } @else {
+          <button
+            hlmBtn
+            type="button"
+            variant="ghost"
+            size="icon"
+            class="size-9 shrink-0 sm:size-8"
+            [disabled]="action.disabled"
+            [attr.aria-label]="action.label"
+            [title]="action.label"
+            (mousedown)="$event.preventDefault()"
+            (click)="execute(action)"
+          >
+            <ng-icon [name]="action.icon" />
+          </button>
+        }
+      }
+    </div>
+  }
+  <div class="flex shrink-0 items-center">
+    <sigdosi-rich-text-editor-link-popover [editor]="editor()" [revision]="revision()" />
+  </div>
+</div>

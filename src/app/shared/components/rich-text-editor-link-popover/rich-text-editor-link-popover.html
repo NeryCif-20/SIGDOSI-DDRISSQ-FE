@@ -1,0 +1,55 @@
+<hlm-popover [sideOffset]="8" [state]="state()" (stateChanged)="onStateChange($event)">
+  <button
+    hlmBtn
+    hlmPopoverTrigger
+    variant="ghost"
+    size="icon"
+    class="aria-pressed:bg-muted size-9 shrink-0 sm:size-8"
+    aria-label="Insertar o editar enlace"
+    title="Enlace"
+    [attr.aria-pressed]="isActive()"
+    [disabled]="isDisabled()"
+    (mousedown)="$event.preventDefault()"
+  >
+    <ng-icon name="lucideLink" />
+  </button>
+  <hlm-popover-content *hlmPopoverPortal>
+    <hlm-popover-header>
+      <div hlmPopoverTitle>{{ editing() ? 'Editar enlace' : 'Insertar enlace' }}</div>
+      <p hlmPopoverDescription>Introduce la dirección del enlace.</p>
+    </hlm-popover-header>
+    <hlm-field>
+      <label hlmFieldLabel [for]="urlId">URL</label>
+      <input
+        #urlInput
+        hlmInput
+        [id]="urlId"
+        type="text"
+        inputmode="url"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="https://example.com"
+        [value]="url()"
+        (input)="updateUrl(urlInput.value)"
+        (keydown.enter)="$event.preventDefault(); apply()"
+      />
+      @if (error(); as message) {
+        <p class="text-destructive text-sm" role="alert">
+          {{ message }}
+        </p>
+      }
+    </hlm-field>
+    <div class="flex items-center justify-end gap-2">
+      @if (editing()) {
+        <button hlmBtn type="button" variant="outline" size="sm" class="mr-auto" (click)="remove()">
+          <ng-icon name="lucideUnlink" />
+          Eliminar
+        </button>
+      }
+      <button hlmBtn type="button" variant="ghost" size="sm" (click)="close()">Cancelar</button>
+      <button hlmBtn type="button" size="sm" [disabled]="!normalizedUrl()" (click)="apply()">
+        {{ editing() ? 'Guardar' : 'Insertar' }}
+      </button>
+    </div>
+  </hlm-popover-content>
+</hlm-popover>

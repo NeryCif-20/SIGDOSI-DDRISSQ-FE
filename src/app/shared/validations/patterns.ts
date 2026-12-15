@@ -10,3 +10,7 @@ export const PHONE_NUMBER_PATTERN = /^\d{8}$/;
 export const INTEGER_PATTERN = /^-?\d+$/;
 
 export const DECIMAL_PATTERN = /^-?\d+(\.\d+)?$/;
+
+export const INVALID_URL_CHARS = /[\s\p{Cc}\\]/u;
+
+export const URL_SCHEME_PATTERN = /^[a-z][a-z\d+.-]*:/i;

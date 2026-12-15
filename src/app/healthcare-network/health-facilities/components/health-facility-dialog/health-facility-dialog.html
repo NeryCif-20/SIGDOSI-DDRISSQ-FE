@@ -189,14 +189,11 @@
         </hlm-field>
       </div>
       <hlm-field class="sm:col-span-6">
-        <label hlmFieldLabel for="notes">Notas</label>
-        <textarea
-          hlmTextarea
-          class="max-h-40 overflow-y-auto"
-          id="notes"
-          placeholder="Agrega notas sobre el establecimiento..."
+        <sigdosi-rich-text-editor
+          aria-label="Notas"
           [formField]="healthFacilityForm.notes"
-        ></textarea>
+          placeholder="Agrega notas sobre el establecimiento..."
+        />
       </hlm-field>
     </hlm-field-group>
   </form>

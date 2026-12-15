@@ -26,6 +26,7 @@ import {
   PROPERTY_STATUS_LABELS,
   PROPERTY_TENURE_LABELS,
 } from '../../../../types/health-facility-types';
+import { RichTextViewer } from '../../../../../../shared/components/rich-text-viewer/rich-text-viewer';
 
 @Component({
   imports: [
@@ -37,6 +38,7 @@ import {
     NgIcon,
     IdBadge,
     HealthFacilityStatusBadge,
+    RichTextViewer,
   ],
   selector: 'sigdosi-health-facility-general-tab',
   styles: ``,

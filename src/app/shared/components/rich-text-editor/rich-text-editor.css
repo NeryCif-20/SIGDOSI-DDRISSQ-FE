@@ -1,0 +1,14 @@
+.rich-text-editor {
+  & .tiptap {
+    min-block-size: 12rem;
+    padding: 1rem;
+    outline: none;
+    & p.is-editor-empty:first-child::before {
+      content: attr(data-placeholder);
+      color: var(--muted-foreground);
+      float: inline-start;
+      block-size: 0;
+      pointer-events: none;
+    }
+  }
+}

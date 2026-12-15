@@ -183,8 +183,6 @@
       <h3 hlmCardTitle>Notas</h3>
       <p hlmCardDescription>Observaciones sobre el establecimiento.</p>
     </hlm-card-header>
-    <div hlmCardContent>
-      <p class="text-sm whitespace-pre-line">{{ notes }}</p>
-    </div>
+    <sigdosi-rich-text-viewer hlmCardContent [content]="notes" />
   </hlm-card>
 }

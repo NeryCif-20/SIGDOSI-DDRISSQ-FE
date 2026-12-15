@@ -1,0 +1,28 @@
+<div
+  class="rich-text-editor bg-input/30 rounded-md border"
+  [class]="invalid() ? 'border-destructive' : 'focus-within:border-ring'"
+  [class.opacity-50]="disabled()"
+>
+  @if (editor(); as instance) {
+    @if (editable()) {
+      <div class="border-b">
+        <sigdosi-rich-text-editor-toolbar [editor]="instance" [revision]="revision()" />
+      </div>
+    }
+    <tiptap-editor [editor]="instance" />
+    @if (showCounter()) {
+      <div
+        class="text-muted-foreground flex items-center justify-end gap-3 border-t px-3 py-2 text-xs"
+      >
+        <span> {{ words() }} palabras </span>
+        <span>
+          @if (characterLimit(); as limit) {
+            {{ characters() }} / {{ limit }} caracteres
+          } @else {
+            {{ characters() }} caracteres
+          }
+        </span>
+      </div>
+    }
+  }
+</div>

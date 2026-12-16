@@ -1,22 +1,13 @@
-import { Component, computed } from '@angular/core';
+import { Component } from '@angular/core';
 import { PermissionsHeader } from './components/permissions-header/permissions-header';
 import { PermissionsFilters } from './components/permissions-filters/permissions-filters';
-import {
-  PERMISSION_ACTIONS,
-  PERMISSION_SORT_VALUES,
-  PermissionQueryParams,
-} from '../../types/permission-types';
+import { PermissionQueryParams } from '../../types/permission-types';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { PermissionsTable } from './components/permissions-table/permissions-table';
-import { injectQueryParams } from '../../../../shared/query-params/inject-query-params';
 import { injectQuery } from '@tanstack/angular-query';
 import { createEmptyPage } from '../../../../shared/utils/pagination-util';
-import {
-  stringParam,
-  arrayParam,
-  intParam,
-} from '../../../../shared/query-params/query-param-codecs';
 import { injectPermissionQueries } from '../../queries/inject-permission-queries';
+import { injectPermissionQueryParams } from '../../query-params/inject-permission-query-params';
 
 const PAGE_SIZES = [10, 20, 50, 100] as const;
 
@@ -32,19 +23,12 @@ export default class PermissionsPage {
   protected readonly pageSizes = PAGE_SIZES;
 
   private readonly permissionQueries = injectPermissionQueries();
-  private readonly queryParams = injectQueryParams({
-    search: stringParam({ defaultValue: '' }),
-    actions: arrayParam({ defaultValue: [], allowedValues: PERMISSION_ACTIONS }),
-    sort: arrayParam({ defaultValue: [], allowedValues: PERMISSION_SORT_VALUES }),
-    page: intParam({ min: 1, defaultValue: DEFAULT_PAGE }),
-    size: intParam({
-      min: this.pageSizes[0],
-      max: this.pageSizes.at(-1),
-      defaultValue: this.pageSizes[0],
-    }),
+  private readonly queryParams = injectPermissionQueryParams({
+    pageSizes: this.pageSizes,
+    defaultPage: DEFAULT_PAGE,
   });
 
-  protected readonly filters = computed(() => this.queryParams.state());
+  protected readonly filters = this.queryParams.state;
 
   protected readonly query = injectQuery(() => {
     const filters = { ...this.filters() };
@@ -60,6 +44,6 @@ export default class PermissionsPage {
   }
 
   protected onCleanFilters() {
-    this.queryParams.patch({ search: '', actions: [], page: DEFAULT_PAGE });
+    this.queryParams.clean();
   }
 }

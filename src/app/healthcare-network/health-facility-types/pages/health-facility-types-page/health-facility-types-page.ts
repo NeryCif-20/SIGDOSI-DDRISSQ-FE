@@ -1,18 +1,10 @@
-import { Component, computed } from '@angular/core';
+import { Component } from '@angular/core';
 import { injectQuery } from '@tanstack/angular-query';
-import { injectQueryParams } from '../../../../shared/query-params/inject-query-params';
-import {
-  arrayParam,
-  intParam,
-  stringParam,
-} from '../../../../shared/query-params/query-param-codecs';
 import { createEmptyPage } from '../../../../shared/utils/pagination-util';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { injectHealthFacilityTypeQueries } from '../../queries/inject-health-facility-type-queries';
-import {
-  HEALTH_FACILITY_TYPE_SORT_VALUES,
-  HealthFacilityTypeQueryParams,
-} from '../../types/health-facility-type-types';
+import { injectHealthFacilityTypeQueryParams } from '../../query-params/inject-health-facility-type-query-params';
+import { HealthFacilityTypeQueryParams } from '../../types/health-facility-type-types';
 import { HealthFacilityTypesHeader } from './components/health-facility-types-header/health-facility-types-header';
 import { HealthFacilityTypesFilters } from './components/health-facility-types-filters/health-facility-types-filters';
 import { HealthFacilityTypesTable } from './components/health-facility-types-table/health-facility-types-table';
@@ -37,18 +29,12 @@ export default class HealthFacilityTypesPage {
 
   private readonly healthFacilityTypeQueries = injectHealthFacilityTypeQueries();
 
-  private readonly queryParams = injectQueryParams({
-    search: stringParam({ defaultValue: '' }),
-    sort: arrayParam({ defaultValue: [], allowedValues: HEALTH_FACILITY_TYPE_SORT_VALUES }),
-    page: intParam({ min: DEFAULT_PAGE, defaultValue: DEFAULT_PAGE }),
-    size: intParam({
-      min: this.pageSizes[0],
-      max: this.pageSizes.at(-1),
-      defaultValue: this.pageSizes[0],
-    }),
+  private readonly queryParams = injectHealthFacilityTypeQueryParams({
+    pageSizes: this.pageSizes,
+    defaultPage: DEFAULT_PAGE,
   });
 
-  protected readonly filters = computed(() => this.queryParams.state());
+  protected readonly filters = this.queryParams.state;
 
   protected readonly query = injectQuery(() => {
     const filters = { ...this.filters() };
@@ -64,6 +50,6 @@ export default class HealthFacilityTypesPage {
   }
 
   protected onCleanFilters() {
-    this.queryParams.patch({ search: '', page: DEFAULT_PAGE });
+    this.queryParams.clean();
   }
 }

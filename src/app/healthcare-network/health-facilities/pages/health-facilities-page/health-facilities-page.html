@@ -1,6 +1,8 @@
 <sigdosi-health-facilities-header />
 <sigdosi-health-facilities-filters
-  [searchTerm]="filters().search"
+  [selectedDms]="filters().dms"
+  [selectedRiss]="filters().riss"
+  [selectedCommunities]="filters().communities"
   [selectedType]="filters().types"
   [selectedHeadquarters]="filters().isHeadquarters"
   [selectedStatus]="filters().statuses"
@@ -12,7 +14,9 @@
   [totalLandAreaRange]="totalLandAreaRange()"
   [buildingFootprintRange]="buildingFootprintRange()"
   [availableExpansionAreaRange]="availableExpansionAreaRange()"
-  (searchTermChange)="onFiltersChange({ search: $event })"
+  (selectedDmsChange)="onFiltersChange({ dms: $event })"
+  (selectedRissChange)="onFiltersChange({ riss: $event })"
+  (selectedCommunitiesChange)="onFiltersChange({ communities: $event })"
   (selectedTypeChange)="onFiltersChange({ types: $event })"
   (selectedHeadquartersChange)="onFiltersChange({ isHeadquarters: $event })"
   (selectedStatusChange)="onFiltersChange({ statuses: $event })"

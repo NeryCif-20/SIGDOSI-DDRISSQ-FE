@@ -15,3 +15,8 @@ export interface Pageable<S = string> {
   size?: number;
   sort?: S[];
 }
+
+export interface PageQueryParamsOptions {
+  pageSizes: readonly [number, ...number[]];
+  defaultPage: number;
+}

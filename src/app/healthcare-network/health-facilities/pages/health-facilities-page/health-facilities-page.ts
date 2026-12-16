@@ -1,25 +1,14 @@
 import { Component, computed, input } from '@angular/core';
 import { injectQuery } from '@tanstack/angular-query';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
-import { injectQueryParams } from '../../../../shared/query-params/inject-query-params';
-import {
-  arrayParam,
-  decimalParam,
-  intParam,
-  stringParam,
-} from '../../../../shared/query-params/query-param-codecs';
 import { Paged } from '../../../../shared/types/pagination-types';
 import { createEmptyPage } from '../../../../shared/utils/pagination-util';
+import { Community } from '../../../communities/types/community-types';
+import { Riss } from '../../../riss/types/riss-types';
 import { HealthFacilityType } from '../../../health-facility-types/types/health-facility-type-types';
 import { injectHealthFacilityQueries } from '../../queries/inject-health-facility-queries';
-import {
-  HEADQUARTERS_VALUES,
-  HEALTH_FACILITY_SORT_VALUES,
-  HEALTH_FACILITY_STATUSES,
-  HealthFacilityQueryParams,
-  PROPERTY_STATUSES,
-  PROPERTY_TENURES,
-} from '../../types/health-facility-types';
+import { injectHealthFacilityQueryParams } from '../../query-params/inject-health-facility-query-params';
+import { HealthFacilityQueryParams } from '../../types/health-facility-types';
 import { HealthFacilitiesFilters } from './components/health-facilities-filters/health-facilities-filters';
 import { HealthFacilitiesHeader } from './components/health-facilities-header/health-facilities-header';
 import { HealthFacilitiesTable } from './components/health-facilities-table/health-facilities-table';
@@ -35,6 +24,9 @@ const DEFAULT_PAGE = 1;
   templateUrl: './health-facilities-page.html',
 })
 export default class HealthFacilitiesPage {
+  public readonly dms = input.required<string[]>();
+  public readonly riss = input.required<Riss[]>();
+  public readonly communities = input.required<Community[]>();
   public readonly types = input.required<Paged<HealthFacilityType>>();
 
   protected readonly pageSizes = PAGE_SIZES;
@@ -55,47 +47,19 @@ export default class HealthFacilitiesPage {
     () => this.filtersQuery.data()!.availableExpansionArea,
   );
 
-  private readonly queryParams = injectQueryParams({
-    search: stringParam({ defaultValue: '' }),
-    types: arrayParam({ defaultValue: [], allowedValues: () => this.allowedTypes() }),
-    isHeadquarters: arrayParam({ defaultValue: [], allowedValues: HEADQUARTERS_VALUES }),
-    statuses: arrayParam({ defaultValue: [], allowedValues: HEALTH_FACILITY_STATUSES }),
-    propertyTenures: arrayParam({ defaultValue: [], allowedValues: PROPERTY_TENURES }),
-    propertyStatuses: arrayParam({ defaultValue: [], allowedValues: PROPERTY_STATUSES }),
-    minTotalLandArea: decimalParam({
-      min: () => this.totalLandAreaBounds().min,
-      max: () => this.totalLandAreaBounds().max,
-    }),
-    maxTotalLandArea: decimalParam({
-      min: () => this.totalLandAreaBounds().min,
-      max: () => this.totalLandAreaBounds().max,
-    }),
-    minBuildingFootprint: decimalParam({
-      min: () => this.buildingFootprintBounds().min,
-      max: () => this.buildingFootprintBounds().max,
-    }),
-    maxBuildingFootprint: decimalParam({
-      min: () => this.buildingFootprintBounds().min,
-      max: () => this.buildingFootprintBounds().max,
-    }),
-    minAvailableExpansionArea: decimalParam({
-      min: () => this.availableExpansionAreaBounds().min,
-      max: () => this.availableExpansionAreaBounds().max,
-    }),
-    maxAvailableExpansionArea: decimalParam({
-      min: () => this.availableExpansionAreaBounds().min,
-      max: () => this.availableExpansionAreaBounds().max,
-    }),
-    sort: arrayParam({ defaultValue: [], allowedValues: HEALTH_FACILITY_SORT_VALUES }),
-    page: intParam({ min: DEFAULT_PAGE, defaultValue: DEFAULT_PAGE }),
-    size: intParam({
-      min: this.pageSizes[0],
-      max: this.pageSizes.at(-1),
-      defaultValue: this.pageSizes[0],
-    }),
+  private readonly queryParams = injectHealthFacilityQueryParams({
+    dms: this.dms,
+    riss: this.riss,
+    communities: this.communities,
+    types: this.allowedTypes,
+    totalLandAreaBounds: this.totalLandAreaBounds,
+    buildingFootprintBounds: this.buildingFootprintBounds,
+    availableExpansionAreaBounds: this.availableExpansionAreaBounds,
+    pageSizes: this.pageSizes,
+    defaultPage: DEFAULT_PAGE,
   });
 
-  protected readonly filters = computed(() => this.queryParams.state());
+  protected readonly filters = this.queryParams.state;
 
   protected readonly totalLandAreaRange = computed(() => ({
     min: this.filters().minTotalLandArea,
@@ -126,20 +90,6 @@ export default class HealthFacilitiesPage {
   }
 
   protected onCleanFilters() {
-    this.queryParams.patch({
-      search: '',
-      types: [],
-      isHeadquarters: [],
-      statuses: [],
-      propertyTenures: [],
-      propertyStatuses: [],
-      minTotalLandArea: null,
-      maxTotalLandArea: null,
-      minBuildingFootprint: null,
-      maxBuildingFootprint: null,
-      minAvailableExpansionArea: null,
-      maxAvailableExpansionArea: null,
-      page: DEFAULT_PAGE,
-    });
+    this.queryParams.clean();
   }
 }

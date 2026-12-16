@@ -8,7 +8,6 @@ import {
   TanStackTableHeader,
   Updater,
 } from '@tanstack/angular-table';
-import { IdBadge } from '../../../../../../shared/components/id-badge/id-badge';
 import { TableSortIndicator } from '../../../../../../shared/components/table-sort-indicator/table-sort-indicator';
 import {
   createAppColumnHelper,
@@ -28,29 +27,19 @@ import { HealthFacilitiesOptionsCell } from '../health-facilities-options-cell/h
 const columnHelper = createAppColumnHelper<HealthFacility>();
 
 const columns = columnHelper.columns([
-  columnHelper.accessor('id', {
-    header: 'ID',
-    enableSorting: false,
-    cell: (info) =>
-      flexRenderComponent(IdBadge, {
-        inputs: {
-          id: info.getValue(),
-        },
-      }),
-    size: 250,
-  }),
   columnHelper.accessor('community.name', {
-    id: 'community.name',
     header: () => 'Comunidad',
     size: 200,
   }),
   columnHelper.accessor('community.riss.name', {
-    id: 'community.riss.name',
     header: () => 'RISS',
     size: 200,
   }),
+  columnHelper.accessor('community.riss.dms.name', {
+    header: () => 'DMS',
+    size: 200,
+  }),
   columnHelper.accessor('type.name', {
-    id: 'type.name',
     header: () => 'Tipo',
     size: 200,
     enableSorting: false,

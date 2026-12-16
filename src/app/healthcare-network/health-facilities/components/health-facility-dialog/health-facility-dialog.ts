@@ -40,9 +40,9 @@ const DEFAULT_HEALTH_FACILITY: HealthFacilityData = {
   type: '',
   isHeadquarters: false,
   status: null,
-  totalLandArea: null,
-  buildingFootprint: null,
-  availableExpansionArea: null,
+  totalLandArea: 0,
+  buildingFootprint: 0,
+  availableExpansionArea: 0,
   propertyTenure: null,
   propertyStatus: null,
   notes: '',
@@ -99,7 +99,7 @@ export class HealthFacilityDialog {
   protected readonly communityOptions = computed(() =>
     (this.communitiesQuery.data()?.content ?? []).map(({ id: value, name, riss }) => ({
       value,
-      label: `${name} (${riss.name})`,
+      label: `${name} (${riss.name}, ${riss.dms.name})`,
     })),
   );
 

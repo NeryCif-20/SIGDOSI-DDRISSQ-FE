@@ -97,7 +97,9 @@ export interface HealthFacility {
 }
 
 export interface HealthFacilityQueryParams extends Pageable<HealthFacilitySortValue> {
-  search?: string;
+  dms?: string[];
+  riss?: string[];
+  communities?: string[];
   types?: string[];
   isHeadquarters?: HeadquartersValue[];
   statuses?: HealthFacilityStatus[];

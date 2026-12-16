@@ -5,8 +5,9 @@ import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmComboboxImports } from '@spartan-ng/helm/combobox';
 import { injectQuery } from '@tanstack/angular-query';
 import { RangeInput } from '../../../../../../shared/components/range-input/range-input';
-import { SearchInput } from '../../../../../../shared/components/search-input/search-input';
 import { Range } from '../../../../../../shared/types/range-types';
+import { CommunitySelector } from '../../../../../communities/components/community-selector/community-selector';
+import { DmsSelector } from '../../../../../dms/components/dms-selector/dms-selector';
 import { injectHealthFacilityTypeQueries } from '../../../../../health-facility-types/queries/inject-health-facility-type-queries';
 import {
   HEADQUARTERS_LABELS,
@@ -22,16 +23,27 @@ import {
   PropertyStatus,
   PropertyTenure,
 } from '../../../../types/health-facility-types';
+import { RissSelector } from '../../../../../riss/components/riss-selector/riss-selector';
 
 @Component({
-  imports: [HlmComboboxImports, HlmButtonImports, NgIcon, SearchInput, RangeInput],
+  imports: [
+    HlmComboboxImports,
+    HlmButtonImports,
+    NgIcon,
+    RangeInput,
+    DmsSelector,
+    RissSelector,
+    CommunitySelector,
+  ],
   selector: 'sigdosi-health-facilities-filters',
   styles: ``,
   templateUrl: './health-facilities-filters.html',
   providers: [provideIcons({ lucideFilterX })],
 })
 export class HealthFacilitiesFilters {
-  public readonly searchTerm = model.required<string>();
+  public readonly selectedDms = model.required<string[]>();
+  public readonly selectedRiss = model.required<string[]>();
+  public readonly selectedCommunities = model.required<string[]>();
   public readonly selectedType = model.required<string[]>();
   public readonly selectedHeadquarters = model.required<HeadquartersValue[]>();
   public readonly selectedStatus = model.required<HealthFacilityStatus[]>();

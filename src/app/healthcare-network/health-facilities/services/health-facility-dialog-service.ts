@@ -10,7 +10,7 @@ export class HealthFacilityDialogService {
   public open(context: ManageHealthFacilityContext) {
     this.dialog.open<void, ManageHealthFacilityContext>(HealthFacilityDialog, {
       context,
-      contentClass: 'sm:max-w-xl',
+      contentClass: 'sm:max-w-2xl',
     });
   }
 }

@@ -1,15 +1,10 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { injectQuery } from '@tanstack/angular-query';
-import { injectQueryParams } from '../../../../shared/query-params/inject-query-params';
-import {
-  arrayParam,
-  intParam,
-  stringParam,
-} from '../../../../shared/query-params/query-param-codecs';
 import { createEmptyPage } from '../../../../shared/utils/pagination-util';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { injectRissQueries } from '../../queries/inject-riss-queries';
-import { RISS_SORT_VALUES, RissQueryParams } from '../../types/riss-types';
+import { injectRissQueryParams } from '../../query-params/inject-riss-query-params';
+import { RissQueryParams } from '../../types/riss-types';
 import { RissHeader } from './components/riss-header/riss-header';
 import { RissFilters } from './components/riss-filters/riss-filters';
 import { RissTable } from './components/riss-table/riss-table';
@@ -31,19 +26,13 @@ export default class RissPage {
 
   private readonly rissQueries = injectRissQueries();
 
-  private readonly queryParams = injectQueryParams({
-    search: stringParam({ defaultValue: '' }),
-    dms: arrayParam({ defaultValue: [], allowedValues: () => this.dms() }),
-    sort: arrayParam({ defaultValue: [], allowedValues: RISS_SORT_VALUES }),
-    page: intParam({ min: DEFAULT_PAGE, defaultValue: DEFAULT_PAGE }),
-    size: intParam({
-      min: this.pageSizes[0],
-      max: this.pageSizes.at(-1),
-      defaultValue: this.pageSizes[0],
-    }),
+  private readonly queryParams = injectRissQueryParams({
+    dms: this.dms,
+    pageSizes: this.pageSizes,
+    defaultPage: DEFAULT_PAGE,
   });
 
-  protected readonly filters = computed(() => this.queryParams.state());
+  protected readonly filters = this.queryParams.state;
 
   protected readonly query = injectQuery(() => {
     const filters = { ...this.filters() };
@@ -59,6 +48,6 @@ export default class RissPage {
   }
 
   protected onCleanFilters() {
-    this.queryParams.patch({ search: '', dms: [], page: DEFAULT_PAGE });
+    this.queryParams.clean();
   }
 }

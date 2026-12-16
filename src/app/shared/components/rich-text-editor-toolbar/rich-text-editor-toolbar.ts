@@ -23,6 +23,7 @@ import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmToggleImports } from '@spartan-ng/helm/toggle';
 import { RichTextEditorLinkPopover } from '../rich-text-editor-link-popover/rich-text-editor-link-popover';
+import { HlmSeparatorImports } from '@spartan-ng/helm/separator';
 
 interface ToolbarAction {
   id: string;
@@ -161,6 +162,7 @@ const TOOLBAR_GROUPS: readonly (readonly ToolbarAction[])[] = [
     HlmToggleImports,
     NgIcon,
     RichTextEditorLinkPopover,
+    HlmSeparatorImports,
   ],
   selector: 'sigdosi-rich-text-editor-toolbar',
   styles: ``,

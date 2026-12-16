@@ -8,7 +8,7 @@
   (change)="onFilesSelection(picker)"
 />
 
-<hlm-button-group>
+<hlm-button-group class="w-full">
   <button type="button" hlmBtn [disabled]="!canAddMore()" (click)="picker.click()">
     Seleccionar
   </button>
@@ -23,8 +23,8 @@
   />
 </hlm-button-group>
 
-<ng-scrollbar hlm orientation="horizontal">
-  <div class="flex flex-row gap-4 py-4">
+<ng-scrollbar hlm orientation="horizontal" class="w-full min-w-0">
+  <div class="flex gap-4 py-4">
     @for (file of value(); track file) {
       <sigdosi-attachment-item [source]="file" (removed)="onRemoved($event)" />
     }

@@ -44,7 +44,7 @@ export const HEADQUARTERS_LABELS: Record<HeadquartersValue, string> = {
   false: 'No',
 };
 
-export const HEALTH_FACILITY_TABS = ['general'] as const;
+export const HEALTH_FACILITY_TABS = ['general', 'images'] as const;
 
 export type HealthFacilityTab = (typeof HEALTH_FACILITY_TABS)[number];
 

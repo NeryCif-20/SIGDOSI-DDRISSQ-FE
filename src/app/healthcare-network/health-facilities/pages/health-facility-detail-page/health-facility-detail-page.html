@@ -1,15 +1,28 @@
 <sigdosi-page-header badge="ESTABLECIMIENTOS DE SALUD" title="Datos del establecimiento">
-  <button hlmBtn class="group" (click)="openUpdateDialog()">
-    <ng-icon name="lucidePencil" class="group-hover:fill-current" />
-    Editar
-  </button>
+  @switch (activeTab()) {
+    @case ('general') {
+      <button hlmBtn class="group" (click)="openUpdateDialog()">
+        <ng-icon name="lucidePencil" class="group-hover:fill-current" />
+        Editar
+      </button>
+    }
+    @case ('images') {
+      <button hlmBtn (click)="openUploadDialog()">
+        <ng-icon name="lucideImagePlus" />
+        Agregar imágenes
+      </button>
+    }
+  }
 </sigdosi-page-header>
-<hlm-tabs [tab]="activeTab()" (tabActivated)="onTabChange($event)">
-  <hlm-tabs-list class="mb-4">
+<hlm-tabs [tab]="activeTab()" (tabActivated)="onTabChange($event)" class="min-h-0 flex-1!">
+  <hlm-tabs-list class="mb-4" variant="line">
     @for (tab of tabs; track tab) {
       @switch (tab) {
         @case ('general') {
           <button [hlmTabsTrigger]="tab">Información general</button>
+        }
+        @case ('images') {
+          <button [hlmTabsTrigger]="tab">Imágenes</button>
         }
       }
     }
@@ -18,4 +31,5 @@
     hlmTabsContent="general"
     [healthFacility]="healthFacility()"
   />
+  <sigdosi-health-facility-images-tab hlmTabsContent="images" [id]="id()" />
 </hlm-tabs>

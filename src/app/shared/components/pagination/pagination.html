@@ -17,7 +17,7 @@
   <div class="flex items-center justify-center gap-2">
     @if (currentPage() > 1) {
       <button hlmBtn variant="outline" class="size-8" (click)="currentPageChange.emit(1)">
-        <span class="sr-only">Primer página</span>
+        <span class="sr-only">Primera página</span>
         <ng-icon name="lucideChevronsLeft" />
       </button>
       <button
@@ -26,7 +26,7 @@
         class="size-8"
         (click)="currentPageChange.emit(currentPage() - 1)"
       >
-        <span class="sr-only">Ppágina anterior</span>
+        <span class="sr-only">Página anterior</span>
         <ng-icon name="lucideChevronLeft" />
       </button>
     }

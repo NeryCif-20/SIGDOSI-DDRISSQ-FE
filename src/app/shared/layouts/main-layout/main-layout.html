@@ -1,8 +1,12 @@
 <sigdosi-main-sidebar class="transition-opacity duration-1000 starting:opacity-0">
   <sigdosi-main-header header />
-  <main hlmSidebarInset class="flex min-h-0 flex-1 flex-col overflow-hidden">
-    <ng-scrollbar hlm orientation="vertical" class="min-h-0 flex-1">
-      <div class="p-8">
+  <main hlmSidebarInset class="min-h-0 overflow-hidden">
+    <ng-scrollbar
+      hlm
+      orientation="vertical"
+      class="min-h-0 flex-1 [&_ng-scroll-content]:flex [&_ng-scroll-content]:flex-col"
+    >
+      <div class="flex min-w-0 flex-1 flex-col p-8">
         <router-outlet />
       </div>
     </ng-scrollbar>

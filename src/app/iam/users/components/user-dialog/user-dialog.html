@@ -1,6 +1,6 @@
-<hlm-tabs [tab]="isOwn() ? 'me' : 'user'" class="flex flex-col">
+<hlm-tabs [tab]="isOwn() ? 'me' : 'user'">
   @if (isOwn()) {
-    <hlm-tabs-list>
+    <hlm-tabs-list variant="line">
       <button hlmTabsTrigger="me">Perfil</button>
       <button hlmTabsTrigger="avatar">Avatar</button>
       <button hlmTabsTrigger="password">Contraseña</button>

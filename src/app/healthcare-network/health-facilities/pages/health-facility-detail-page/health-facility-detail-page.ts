@@ -1,6 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucidePencil } from '@ng-icons/lucide';
+import { lucideImagePlus, lucidePencil } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmTabsImports } from '@spartan-ng/helm/tabs';
 import { injectQuery } from '@tanstack/angular-query';
@@ -10,19 +10,34 @@ import { injectHealthFacilityDetailQueryParams } from '../../query-params/inject
 import { HealthFacilityDialogService } from '../../services/health-facility-dialog-service';
 import { HEALTH_FACILITY_TABS } from '../../types/health-facility-types';
 import { HealthFacilityGeneralTab } from './components/health-facility-general-tab/health-facility-general-tab';
+import { HealthFacilityImagesTab } from './components/health-facility-images-tab/health-facility-images-tab';
+import { HlmDialogService } from '@spartan-ng/helm/dialog';
+import { ManageHealthFacilityImagesContext } from '../../types/health-facility-image-types';
+import { HealthFacilityImageDialog } from '../../components/health-facility-image-dialog/health-facility-image-dialog';
 
 @Component({
-  imports: [PageHeader, HlmButtonImports, HlmTabsImports, NgIcon, HealthFacilityGeneralTab],
+  imports: [
+    PageHeader,
+    HlmButtonImports,
+    HlmTabsImports,
+    NgIcon,
+    HealthFacilityGeneralTab,
+    HealthFacilityImagesTab,
+  ],
   selector: 'sigdosi-health-facility-detail-page',
   styles: ``,
   templateUrl: './health-facility-detail-page.html',
-  providers: [provideIcons({ lucidePencil })],
+  providers: [provideIcons({ lucidePencil, lucideImagePlus })],
+  host: {
+    class: 'flex min-h-0 flex-1 flex-col',
+  },
 })
 export default class HealthFacilityDetailPage {
   public readonly id = input.required<string>();
 
   protected readonly tabs = HEALTH_FACILITY_TABS;
 
+  private readonly dialog = inject(HlmDialogService);
   private readonly healthFacilityQueries = injectHealthFacilityQueries();
   private readonly healthFacilityDialog = inject(HealthFacilityDialogService);
 
@@ -45,6 +60,13 @@ export default class HealthFacilityDetailPage {
     this.healthFacilityDialog.open({
       action: 'update',
       healthFacility: this.healthFacility(),
+    });
+  }
+
+  protected openUploadDialog() {
+    this.dialog.open<void, ManageHealthFacilityImagesContext>(HealthFacilityImageDialog, {
+      context: { healthFacilityId: this.healthFacility().id },
+      contentClass: 'sm:max-w-xl',
     });
   }
 }

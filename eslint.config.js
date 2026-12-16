@@ -28,7 +28,7 @@ module.exports = defineConfig([
       '@angular-eslint/directive-selector': [
         'error',
         {
-          type: 'attribute',
+          type: ['element', 'attribute'],
           prefix: ['sigdosi', 'hlm'],
           style: 'camelCase',
         },
@@ -36,7 +36,7 @@ module.exports = defineConfig([
       '@angular-eslint/component-selector': [
         'error',
         {
-          type: 'element',
+          type: ['element', 'attribute'],
           prefix: ['sigdosi', 'hlm'],
           style: 'kebab-case',
         },

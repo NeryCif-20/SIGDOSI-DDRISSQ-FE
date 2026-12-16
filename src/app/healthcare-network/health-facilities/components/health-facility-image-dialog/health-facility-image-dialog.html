@@ -1,0 +1,45 @@
+<hlm-dialog-header>
+  <h3 hlmDialogTitle>Agregar imágenes</h3>
+  <p hlmDialogDescription>
+    Selecciona una o varias imágenes (JPG, PNG o WebP) para el establecimiento.
+  </p>
+</hlm-dialog-header>
+<ng-scrollbar hlm orientation="vertical" class="max-h-[75vh] w-full min-w-0">
+  <form [formRoot]="imagesForm" id="healthFacilityImagesForm" class="p-8">
+    <hlm-field>
+      <label hlmFieldLabel for="images">Imágenes</label>
+      <sigdosi-file-input
+        inputId="images"
+        accept=".jpg,.jpeg,.png,.webp"
+        [formField]="imagesForm.images"
+      />
+      @if (failedCount()) {
+        <hlm-field-description class="text-destructive" role="alert">
+          {{
+            failedCount() === 1
+              ? 'No se pudo cargar 1 imagen.'
+              : 'No se pudieron cargar ' + failedCount() + ' imágenes.'
+          }}
+          Puedes reintentar solo las que fallaron.
+        </hlm-field-description>
+      }
+      @for (error of imagesForm.images().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+      }
+    </hlm-field>
+  </form>
+</ng-scrollbar>
+<hlm-dialog-footer>
+  <button hlmBtn variant="outline" [disabled]="imagesForm().submitting()" hlmDialogClose>
+    Cancelar
+  </button>
+  <button hlmBtn form="healthFacilityImagesForm" [disabled]="imagesForm().submitting()">
+    @if (imagesForm().submitting()) {
+      <hlm-spinner />
+    } @else if (failedCount()) {
+      Reintentar
+    } @else {
+      Cargar
+    }
+  </button>
+</hlm-dialog-footer>

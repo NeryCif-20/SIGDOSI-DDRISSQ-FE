@@ -20,6 +20,7 @@ import { AttachmentItem } from '../attachment-item/attachment-item';
   ],
   selector: 'sigdosi-file-input',
   styles: ``,
+  host: { class: 'block w-full min-w-0' },
   templateUrl: './file-input.html',
   providers: [provideIcons({ lucideX, lucideFile })],
 })

@@ -1,0 +1,13 @@
+<div class="bg-muted h-64 w-full overflow-hidden rounded-md border sm:h-80">
+  @if (query.data(); as file) {
+    <img class="size-full object-contain" [src]="file.url" [alt]="alt()" />
+  } @else if (query.isError()) {
+    <div class="text-muted-foreground flex size-full flex-col items-center justify-center gap-2">
+      <ng-icon name="lucideImageOff" size="2rem" />
+      <span>No se pudo cargar la imagen</span>
+      <button hlmBtn variant="outline" size="sm" (click)="query.refetch()">Reintentar</button>
+    </div>
+  } @else {
+    <hlm-skeleton class="block size-full rounded-none" />
+  }
+</div>

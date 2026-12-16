@@ -1,0 +1,69 @@
+@if (query.isPending()) {
+  <hlm-skeleton class="mx-auto block h-64 w-full max-w-2xl sm:h-80" />
+} @else if (query.isError()) {
+  <hlm-empty>
+    <hlm-empty-header>
+      <hlm-empty-media variant="icon">
+        <ng-icon name="lucideImages" />
+      </hlm-empty-media>
+      <span hlmEmptyTitle>No se pudieron cargar las imágenes</span>
+      <span hlmEmptyDescription
+        >Ocurrió un error al consultar las imágenes del establecimiento.</span
+      >
+    </hlm-empty-header>
+    <hlm-empty-content>
+      <button hlmBtn variant="outline" (click)="query.refetch()">
+        <ng-icon name="lucideRefreshCw" />
+        Reintentar
+      </button>
+    </hlm-empty-content>
+  </hlm-empty>
+} @else {
+  @let images = query.data() ?? [];
+  @if (images.length) {
+    <hlm-carousel #carousel="hlmCarousel" class="w-full max-w-48 sm:max-w-xl">
+      <hlm-carousel-content>
+        @for (image of images; track image.id; let index = $index) {
+          <hlm-carousel-item>
+            <sigdosi-health-facility-image-item
+              [path]="image.path"
+              [alt]="'Imagen ' + (index + 1) + ' del establecimiento'"
+            />
+          </hlm-carousel-item>
+        }
+      </hlm-carousel-content>
+      <button hlmCarouselPrevious>
+        <span class="sr-only">Anterior</span>
+      </button>
+      <button hlmCarouselNext>
+        <span class="sr-only">Siguiente</span>
+      </button>
+      <hlm-carousel-slide-display class="my-2 flex justify-center" />
+      <div class="flex items-center justify-center">
+        <button
+          hlmBtn
+          variant="outline"
+          size="icon"
+          [disabled]="deleteMutation.isPending()"
+          (click)="deleteMutation.mutate(images[carousel.currentSlide()]?.id ?? '')"
+        >
+          @if (deleteMutation.isPending()) {
+            <hlm-spinner />
+          } @else {
+            <ng-icon name="lucideTrash" />
+          }
+        </button>
+      </div>
+    </hlm-carousel>
+  } @else {
+    <hlm-empty>
+      <hlm-empty-header>
+        <hlm-empty-media variant="icon">
+          <ng-icon name="lucideImages" />
+        </hlm-empty-media>
+        <span hlmEmptyTitle>Sin imágenes</span>
+        <span hlmEmptyDescription>Este establecimiento aún no tiene imágenes registradas.</span>
+      </hlm-empty-header>
+    </hlm-empty>
+  }
+}

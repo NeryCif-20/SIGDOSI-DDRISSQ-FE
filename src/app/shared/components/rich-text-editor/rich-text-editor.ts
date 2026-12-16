@@ -58,7 +58,6 @@ export class RichTextEditor implements FormValueControl<string>, OnInit {
 
   protected readonly words = computed(() => {
     this.revision();
-
     return this.editor()?.storage['characterCount']?.words() ?? 0;
   });
 

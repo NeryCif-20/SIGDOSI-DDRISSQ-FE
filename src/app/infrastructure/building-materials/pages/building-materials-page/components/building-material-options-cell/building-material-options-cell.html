@@ -1,0 +1,21 @@
+<button
+  hlmBtn
+  variant="ghost"
+  [hlmDropdownMenuTrigger]="options"
+  align="center"
+  class="rounded-full"
+>
+  <ng-icon name="lucideEllipsis" />
+  <span class="sr-only">Opciones</span>
+</button>
+
+<ng-template #options>
+  <hlm-dropdown-menu>
+    <hlm-dropdown-menu-group>
+      <button hlmDropdownMenuItem class="group" (click)="openUpdateDialog()">
+        <ng-icon name="lucidePencil" class="group-hover:fill-current" />
+        Editar
+      </button>
+    </hlm-dropdown-menu-group>
+  </hlm-dropdown-menu>
+</ng-template>

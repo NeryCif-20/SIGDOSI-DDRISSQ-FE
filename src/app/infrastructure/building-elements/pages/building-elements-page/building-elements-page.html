@@ -1,0 +1,22 @@
+<sigdosi-building-elements-header />
+<sigdosi-building-elements-filters
+  [searchTerm]="filters().search"
+  [selectedHasBuildingMaterial]="filters().hasBuildingMaterial"
+  (searchTermChange)="onFiltersChange({ search: $event })"
+  (selectedHasBuildingMaterialChange)="onFiltersChange({ hasBuildingMaterial: $event })"
+  (cleanFilters)="onCleanFilters()"
+/>
+<sigdosi-building-elements-table
+  [data]="query.data()!.content"
+  [sortValues]="filters().sort"
+  (sortValuesChange)="onFiltersChange({ sort: $event })"
+/>
+<sigdosi-pagination
+  [totalElements]="query.data()!.page.totalElements"
+  [totalPages]="query.data()!.page.totalPages"
+  [currentPage]="filters().page"
+  [elementsPerPage]="filters().size"
+  [pageSizes]="pageSizes"
+  (currentPageChange)="onFiltersChange({ page: $event })"
+  (elementsPerPageChange)="onFiltersChange({ size: $event })"
+/>

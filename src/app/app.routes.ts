@@ -60,6 +60,18 @@ export const routes: Routes = [
           import('./healthcare-network/health-facility-types/pages/health-facility-types-page/health-facility-types-page'),
       },
       {
+        path: 'building-elements',
+        title: 'Elementos de construcción',
+        loadComponent: () =>
+          import('./infrastructure/building-elements/pages/building-elements-page/building-elements-page'),
+      },
+      {
+        path: 'building-materials',
+        title: 'Materiales de construcción',
+        loadComponent: () =>
+          import('./infrastructure/building-materials/pages/building-materials-page/building-materials-page'),
+      },
+      {
         path: 'health-facilities',
         title: 'Establecimientos de salud',
         loadChildren: () =>

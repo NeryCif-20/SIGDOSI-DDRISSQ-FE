@@ -1,0 +1,39 @@
+<hlm-dialog-header>
+  <h3 hlmDialogTitle>{{ header.title }}</h3>
+  <p hlmDialogDescription>
+    {{ header.description }}
+  </p>
+</hlm-dialog-header>
+<form [formRoot]="buildingElementForm" id="buildingElementForm">
+  <hlm-field-group class="mb-4 gap-4">
+    <hlm-field>
+      <label hlmFieldLabel for="name">Nombre</label>
+      <input hlmInput id="name" placeholder="Muros" [formField]="buildingElementForm.name" />
+      @for (error of buildingElementForm.name().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">
+          {{ error.message }}
+        </hlm-field-error>
+      }
+    </hlm-field>
+    <hlm-field orientation="horizontal">
+      <hlm-checkbox
+        inputId="hasBuildingMaterial"
+        [checked]="buildingElementForm.hasBuildingMaterial().value()"
+        (checkedChange)="buildingElementForm.hasBuildingMaterial().value.set($event)"
+      />
+      <label hlmFieldLabel for="hasBuildingMaterial">Tiene material de construcción</label>
+    </hlm-field>
+  </hlm-field-group>
+</form>
+<hlm-dialog-footer>
+  <button hlmBtn variant="outline" [disabled]="buildingElementForm().submitting()" hlmDialogClose>
+    Cancelar
+  </button>
+  <button hlmBtn form="buildingElementForm" [disabled]="buildingElementForm().submitting()">
+    @if (buildingElementForm().submitting()) {
+      <hlm-spinner />
+    } @else {
+      Guardar
+    }
+  </button>
+</hlm-dialog-footer>

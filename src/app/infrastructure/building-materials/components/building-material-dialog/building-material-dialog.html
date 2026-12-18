@@ -1,0 +1,40 @@
+<hlm-dialog-header>
+  <h3 hlmDialogTitle>{{ header.title }}</h3>
+  <p hlmDialogDescription>
+    {{ header.description }}
+  </p>
+</hlm-dialog-header>
+<form [formRoot]="buildingMaterialForm" id="buildingMaterialForm">
+  <hlm-field-group class="mb-4 gap-4">
+    <hlm-field>
+      <label hlmFieldLabel for="code">Código</label>
+      <input hlmInput id="code" placeholder="CEM-01" [formField]="buildingMaterialForm.code" />
+      @for (error of buildingMaterialForm.code().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">
+          {{ error.message }}
+        </hlm-field-error>
+      }
+    </hlm-field>
+    <hlm-field>
+      <label hlmFieldLabel for="name">Nombre</label>
+      <input hlmInput id="name" placeholder="Cemento" [formField]="buildingMaterialForm.name" />
+      @for (error of buildingMaterialForm.name().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">
+          {{ error.message }}
+        </hlm-field-error>
+      }
+    </hlm-field>
+  </hlm-field-group>
+</form>
+<hlm-dialog-footer>
+  <button hlmBtn variant="outline" [disabled]="buildingMaterialForm().submitting()" hlmDialogClose>
+    Cancelar
+  </button>
+  <button hlmBtn form="buildingMaterialForm" [disabled]="buildingMaterialForm().submitting()">
+    @if (buildingMaterialForm().submitting()) {
+      <hlm-spinner />
+    } @else {
+      Guardar
+    }
+  </button>
+</hlm-dialog-footer>

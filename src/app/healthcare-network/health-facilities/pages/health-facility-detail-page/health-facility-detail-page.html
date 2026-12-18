@@ -35,9 +35,14 @@
     hlmTabsContent="general"
     [healthFacility]="healthFacility()"
   />
-  <sigdosi-health-facility-location-tab
-    hlmTabsContent="location"
-    [healthFacility]="healthFacility()"
-  />
-  <sigdosi-health-facility-images-tab hlmTabsContent="images" [id]="id()" />
+  <div hlmTabsContent="location" class="flex min-h-0 flex-col">
+    <ng-template hlmTabsContentLazy>
+      <sigdosi-health-facility-location-tab [healthFacility]="healthFacility()" />
+    </ng-template>
+  </div>
+  <div hlmTabsContent="images" class="flex min-h-0 flex-col">
+    <ng-template hlmTabsContentLazy>
+      <sigdosi-health-facility-images-tab [id]="id()" />
+    </ng-template>
+  </div>
 </hlm-tabs>

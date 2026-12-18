@@ -15,11 +15,12 @@ export function injectQueryParams<S extends Record<string, unknown>>(
   { normalize = true, removeUnknown = false, refine }: QueryParamsOptions<S> = {},
 ) {
   const router = inject(Router);
+  const keys = Object.keys(schema) as (keyof S & string)[];
   const queryParams = toSignal(router.routerState.root.queryParamMap, { requireSync: true });
   const state = computed(() => {
     const params = queryParams();
     const out = {} as S;
-    for (const key in schema) {
+    for (const key of keys) {
       out[key] = schema[key].parse(params.getAll(key));
     }
     return refine?.(out) ?? out;
@@ -34,7 +35,11 @@ export function injectQueryParams<S extends Record<string, unknown>>(
       flush = Promise.resolve().then(() => {
         const queryParams = pending!;
         pending = null;
-        return router.navigate([], { queryParams, queryParamsHandling: 'merge', replaceUrl });
+        return router.navigate([], {
+          queryParams,
+          queryParamsHandling: 'merge',
+          replaceUrl,
+        });
       });
     }
     Object.assign(pending, params);
@@ -43,7 +48,7 @@ export function injectQueryParams<S extends Record<string, unknown>>(
   };
   const patch = (values: Partial<S>, { replaceUrl = true } = {}) => {
     const params: Params = {};
-    for (const key in values) {
+    for (const key of keys) {
       const value = values[key];
       if (value === undefined) {
         continue;
@@ -60,7 +65,7 @@ export function injectQueryParams<S extends Record<string, unknown>>(
       const params = queryParams();
       const parsed = state();
       const changes: Params = {};
-      for (const key in schema) {
+      for (const key of keys) {
         const serialized = schema[key].serialize(parsed[key]) ?? null;
         if (!areEqual(params.getAll(key), toArray(serialized))) {
           changes[key] = serialized;
@@ -68,7 +73,7 @@ export function injectQueryParams<S extends Record<string, unknown>>(
       }
       if (removeUnknown) {
         for (const key of params.keys) {
-          if (!(key in schema)) {
+          if (!Object.hasOwn(schema, key)) {
             changes[key] = null;
           }
         }

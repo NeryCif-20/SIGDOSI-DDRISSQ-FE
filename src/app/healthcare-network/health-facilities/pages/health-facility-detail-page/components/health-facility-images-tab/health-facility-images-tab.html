@@ -21,7 +21,7 @@
 } @else {
   @let images = query.data() ?? [];
   @if (images.length) {
-    <hlm-carousel #carousel="hlmCarousel" class="w-full max-w-48 sm:max-w-xl">
+    <hlm-carousel #carousel="hlmCarousel" class="w-full max-w-48 sm:max-w-2xl">
       <hlm-carousel-content>
         @for (image of images; track image.id; let index = $index) {
           <hlm-carousel-item>

@@ -2,6 +2,7 @@ import { Pageable } from '../../../shared/types/pagination-types';
 import { Range } from '../../../shared/types/range-types';
 import { Community } from '../../communities/types/community-types';
 import { HealthFacilityType } from '../../health-facility-types/types/health-facility-type-types';
+import { Point } from 'geojson';
 
 export const HEALTH_FACILITY_STATUSES = ['ACTIVE', 'UNDER_MAINTENANCE', 'INACTIVE'] as const;
 
@@ -44,16 +45,11 @@ export const HEADQUARTERS_LABELS: Record<HeadquartersValue, string> = {
   false: 'No',
 };
 
-export const HEALTH_FACILITY_TABS = ['general', 'images'] as const;
+export const HEALTH_FACILITY_TABS = ['general', 'location', 'images'] as const;
 
 export type HealthFacilityTab = (typeof HEALTH_FACILITY_TABS)[number];
 
 export const DEFAULT_HEALTH_FACILITY_TAB: HealthFacilityTab = 'general';
-
-export interface GeoPoint {
-  type: 'Point';
-  coordinates: [longitude: number, latitude: number];
-}
 
 export interface HealthFacilityData {
   community: string;
@@ -66,6 +62,7 @@ export interface HealthFacilityData {
   propertyTenure: PropertyTenure | null;
   propertyStatus: PropertyStatus | null;
   notes: string;
+  location: Point | null;
 }
 
 export interface HealthFacilityPayload {
@@ -79,6 +76,7 @@ export interface HealthFacilityPayload {
   propertyTenure: PropertyTenure;
   propertyStatus: PropertyStatus;
   notes: string | null;
+  location: Point | null;
 }
 
 export interface HealthFacility {
@@ -93,7 +91,7 @@ export interface HealthFacility {
   propertyTenure: PropertyTenure;
   propertyStatus: PropertyStatus;
   notes: string | null;
-  location: GeoPoint | null;
+  location: Point | null;
 }
 
 export interface HealthFacilityQueryParams extends Pageable<HealthFacilitySortValue> {

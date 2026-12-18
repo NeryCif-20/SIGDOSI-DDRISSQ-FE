@@ -7,9 +7,7 @@ import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
 import { firstValueFrom } from 'rxjs';
 import { IdentifyData } from '../../../../types/auth-types';
 import { LoginStore } from '../../store/login-store';
-import { Autofocus } from '../../../../../../shared/directives/autofocus';
 import { injectMutation } from '@tanstack/angular-query';
-
 @Component({
   imports: [
     HlmFieldImports,
@@ -18,7 +16,6 @@ import { injectMutation } from '@tanstack/angular-query';
     HlmSpinnerImports,
     FormRoot,
     FormField,
-    Autofocus,
   ],
   selector: 'sigdosi-auth-identify-step',
   styles: ``,

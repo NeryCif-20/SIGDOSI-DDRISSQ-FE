@@ -16,6 +16,7 @@ export function toHealthFacilityData(healthFacility: HealthFacility): HealthFaci
     propertyTenure: healthFacility.propertyTenure,
     propertyStatus: healthFacility.propertyStatus,
     notes: healthFacility.notes ?? '',
+    location: healthFacility.location,
   };
 }
 
@@ -31,5 +32,6 @@ export function toHealthFacilityPayload(data: HealthFacilityData): HealthFacilit
     propertyTenure: data.propertyTenure!,
     propertyStatus: data.propertyStatus!,
     notes: data.notes.trim() || null,
+    location: data.location,
   };
 }

@@ -1,5 +1,5 @@
 <div
-  class="rich-text-editor bg-input/30 rounded-md border"
+  class="dark:bg-input/30 border-input [&_.tiptap_p.is-editor-empty:first-child::before]:text-muted-foreground rounded-md border bg-transparent [&_.tiptap]:min-h-48 [&_.tiptap]:p-4 [&_.tiptap]:outline-none [&_.tiptap_p.is-editor-empty:first-child::before]:pointer-events-none [&_.tiptap_p.is-editor-empty:first-child::before]:float-start [&_.tiptap_p.is-editor-empty:first-child::before]:h-0 [&_.tiptap_p.is-editor-empty:first-child::before]:content-[attr(data-placeholder)]"
   [class]="invalid() ? 'border-destructive' : 'focus-within:border-ring'"
   [class.opacity-50]="disabled()"
 >

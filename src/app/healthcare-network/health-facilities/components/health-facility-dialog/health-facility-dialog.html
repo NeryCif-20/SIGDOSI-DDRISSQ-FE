@@ -189,10 +189,18 @@
         </hlm-field>
       </div>
       <hlm-field class="sm:col-span-6">
+        <div hlmFieldLabel id="location">Ubicación</div>
+        <sigdosi-map-point-picker
+          [formField]="healthFacilityForm.location"
+          aria-labelledby="location"
+        />
+      </hlm-field>
+      <hlm-field class="sm:col-span-6">
+        <div hlmFieldLabel id="notes">Notas</div>
         <sigdosi-rich-text-editor
-          aria-label="Notas"
           [formField]="healthFacilityForm.notes"
-          placeholder="Agrega notas sobre el establecimiento..."
+          placeholder="Agrega algo sobre el establecimiento..."
+          aria-labelledby="notes"
         />
       </hlm-field>
     </hlm-field-group>

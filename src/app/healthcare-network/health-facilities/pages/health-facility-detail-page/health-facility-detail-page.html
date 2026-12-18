@@ -1,6 +1,7 @@
 <sigdosi-page-header badge="ESTABLECIMIENTOS DE SALUD" title="Datos del establecimiento">
   @switch (activeTab()) {
-    @case ('general') {
+    @case ('general')
+    @case ('location') {
       <button hlmBtn class="group" (click)="openUpdateDialog()">
         <ng-icon name="lucidePencil" class="group-hover:fill-current" />
         Editar
@@ -21,6 +22,9 @@
         @case ('general') {
           <button [hlmTabsTrigger]="tab">Información general</button>
         }
+        @case ('location') {
+          <button [hlmTabsTrigger]="tab">Ubicación</button>
+        }
         @case ('images') {
           <button [hlmTabsTrigger]="tab">Imágenes</button>
         }
@@ -29,6 +33,10 @@
   </hlm-tabs-list>
   <sigdosi-health-facility-general-tab
     hlmTabsContent="general"
+    [healthFacility]="healthFacility()"
+  />
+  <sigdosi-health-facility-location-tab
+    hlmTabsContent="location"
     [healthFacility]="healthFacility()"
   />
   <sigdosi-health-facility-images-tab hlmTabsContent="images" [id]="id()" />

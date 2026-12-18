@@ -1,4 +1,4 @@
-<div class="bg-muted h-64 w-full overflow-hidden rounded-md border sm:h-80">
+<div class="bg-muted h-64 w-full overflow-hidden rounded-md border sm:h-112">
   @if (query.data(); as file) {
     <img class="size-full object-contain" [src]="file.url" [alt]="alt()" />
   } @else if (query.isError()) {

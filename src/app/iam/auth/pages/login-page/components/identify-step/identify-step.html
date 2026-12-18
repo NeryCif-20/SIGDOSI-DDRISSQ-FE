@@ -2,13 +2,7 @@
   <form [formRoot]="identifyForm" id="identifyForm">
     <hlm-field>
       <label hlmFieldLabel for="email">Correo electrónico</label>
-      <input
-        id="email"
-        hlmInput
-        placeholder="nick@example.com"
-        [formField]="identifyForm.email"
-        sigdosiAutofocus
-      />
+      <input id="email" hlmInput placeholder="nick@example.com" [formField]="identifyForm.email" />
       @for (error of identifyForm.email().errors(); track error.kind) {
         <hlm-field-error [validator]="error.kind">
           {{ error.message }}

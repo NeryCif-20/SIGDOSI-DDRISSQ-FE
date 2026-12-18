@@ -71,11 +71,6 @@ export class HealthFacilityGeneralTab {
     return `${community.riss.dms.name} > ${community.riss.name} > ${community.name}`;
   });
 
-  protected readonly coordinates = computed(() => {
-    const location = this.healthFacility().location;
-    return location ? `${location.coordinates[1]}, ${location.coordinates[0]}` : null;
-  });
-
   protected copyToClipboard(value: string) {
     navigator.clipboard.writeText(value);
   }

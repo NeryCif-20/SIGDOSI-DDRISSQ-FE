@@ -10,6 +10,7 @@ import { injectHealthFacilityDetailQueryParams } from '../../query-params/inject
 import { HealthFacilityDialogService } from '../../services/health-facility-dialog-service';
 import { HEALTH_FACILITY_TABS } from '../../types/health-facility-types';
 import { HealthFacilityGeneralTab } from './components/health-facility-general-tab/health-facility-general-tab';
+import { HealthFacilityLocationTab } from './components/health-facility-location-tab/health-facility-location-tab';
 import { HealthFacilityImagesTab } from './components/health-facility-images-tab/health-facility-images-tab';
 import { HlmDialogService } from '@spartan-ng/helm/dialog';
 import { ManageHealthFacilityImagesContext } from '../../types/health-facility-image-types';
@@ -22,6 +23,7 @@ import { HealthFacilityImageDialog } from '../../components/health-facility-imag
     HlmTabsImports,
     NgIcon,
     HealthFacilityGeneralTab,
+    HealthFacilityLocationTab,
     HealthFacilityImagesTab,
   ],
   selector: 'sigdosi-health-facility-detail-page',

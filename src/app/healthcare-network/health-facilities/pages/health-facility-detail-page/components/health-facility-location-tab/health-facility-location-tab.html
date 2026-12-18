@@ -1,0 +1,13 @@
+@if (healthFacility().location; as location) {
+  <sigdosi-map class="h-96 max-w-4xl overflow-hidden rounded-lg sm:h-120" [geometry]="location" />
+} @else {
+  <hlm-empty>
+    <hlm-empty-header>
+      <hlm-empty-media variant="icon">
+        <ng-icon name="lucideMapPinOff" />
+      </hlm-empty-media>
+      <span hlmEmptyTitle>Sin ubicación</span>
+      <span hlmEmptyDescription>Este establecimiento aún no tiene una ubicación registrada.</span>
+    </hlm-empty-header>
+  </hlm-empty>
+}

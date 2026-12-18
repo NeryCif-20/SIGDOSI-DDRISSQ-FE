@@ -22,9 +22,12 @@ import { RichTextEditorToolbar } from '../rich-text-editor-toolbar/rich-text-edi
 @Component({
   imports: [TiptapEditorDirective, RichTextEditorToolbar],
   selector: 'sigdosi-rich-text-editor',
-  styleUrl: './rich-text-editor.css',
+  styles: ``,
   templateUrl: './rich-text-editor.html',
   encapsulation: ViewEncapsulation.None,
+  host: {
+    role: 'group',
+  },
 })
 export class RichTextEditor implements FormValueControl<string>, OnInit {
   public readonly value = model.required<string>();

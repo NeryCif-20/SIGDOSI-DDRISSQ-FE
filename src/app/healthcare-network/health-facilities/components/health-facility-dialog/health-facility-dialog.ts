@@ -34,6 +34,7 @@ import {
 } from '../../types/health-facility-types';
 import { toHealthFacilityData, toHealthFacilityPayload } from '../../utils/health-facility-util';
 import { RichTextEditor } from '../../../../shared/components/rich-text-editor/rich-text-editor';
+import { MapPointPicker } from '../../../../shared/components/map-point-picker/map-point-picker';
 
 const DEFAULT_HEALTH_FACILITY: HealthFacilityData = {
   community: '',
@@ -46,6 +47,7 @@ const DEFAULT_HEALTH_FACILITY: HealthFacilityData = {
   propertyTenure: null,
   propertyStatus: null,
   notes: '',
+  location: null,
 };
 
 @Component({
@@ -63,6 +65,7 @@ const DEFAULT_HEALTH_FACILITY: HealthFacilityData = {
     NumberInput,
     NgScrollbarModule,
     RichTextEditor,
+    MapPointPicker,
   ],
   selector: 'sigdosi-health-facility-dialog',
   styles: ``,

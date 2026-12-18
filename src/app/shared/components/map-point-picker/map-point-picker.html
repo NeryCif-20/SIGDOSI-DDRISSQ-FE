@@ -1,0 +1,51 @@
+<div
+  class="border-input [&.invalid]:border-destructive overflow-hidden rounded-lg border [&.disabled]:opacity-60"
+  [class.invalid]="invalid()"
+  [class.disabled]="disabled()"
+  (focusout)="onFocusOut($event)"
+>
+  <sigdosi-map
+    [geometry]="value()"
+    [selectable]="!disabled()"
+    [autoFit]="false"
+    (pointSelected)="onPointSelected($event)"
+  />
+  <div class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2">
+    <hlm-field>
+      <label hlmFieldLabel for="lat">Latitud</label>
+      <sigdosi-number-input
+        inputId="lat"
+        [step]="0.000001"
+        [value]="coordinates().lat"
+        [disabled]="disabled()"
+        (valueChange)="updateCoordinate('lat', $event)"
+      />
+    </hlm-field>
+    <hlm-field>
+      <label hlmFieldLabel for="lng">Longitud</label>
+      <sigdosi-number-input
+        inputId="lng"
+        [step]="0.000001"
+        [value]="coordinates().lng"
+        [disabled]="disabled()"
+        (valueChange)="updateCoordinate('lng', $event)"
+      />
+    </hlm-field>
+    <button
+      hlmBtn
+      type="button"
+      variant="secondary"
+      [disabled]="!value() || disabled()"
+      (click)="centerOnPoint()"
+    >
+      <ng-icon name="lucideLocateFixed" />
+      Centrar ubicación
+    </button>
+    @if (!disabled()) {
+      <button hlmBtn type="button" variant="secondary" [disabled]="!value()" (click)="clear()">
+        <ng-icon name="lucideLocateOff" />
+        Limpiar
+      </button>
+    }
+  </div>
+</div>

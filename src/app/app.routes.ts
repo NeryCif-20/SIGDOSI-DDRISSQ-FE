@@ -63,13 +63,19 @@ export const routes: Routes = [
         path: 'building-elements',
         title: 'Elementos de construcción',
         loadComponent: () =>
-          import('./infrastructure/building-elements/pages/building-elements-page/building-elements-page'),
+          import('./infrastructure/catalogs/building-elements/pages/building-elements-page/building-elements-page'),
       },
       {
         path: 'building-materials',
         title: 'Materiales de construcción',
         loadComponent: () =>
-          import('./infrastructure/building-materials/pages/building-materials-page/building-materials-page'),
+          import('./infrastructure/catalogs/building-materials/pages/building-materials-page/building-materials-page'),
+      },
+      {
+        path: 'plan-types',
+        title: 'Tipos de plano',
+        loadComponent: () =>
+          import('./infrastructure/technical-documentation/plan-types/pages/plan-types-page/plan-types-page'),
       },
       {
         path: 'health-facilities',

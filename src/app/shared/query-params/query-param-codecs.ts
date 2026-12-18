@@ -195,3 +195,31 @@ export function arrayParam<const T extends readonly string[] = readonly string[]
     options.defaultValue,
   );
 }
+
+export interface BooleanParamOptions {
+  defaultValue?: Reactive<boolean | null>;
+}
+
+export function booleanParam(
+  options: BooleanParamOptions & { defaultValue: Reactive<boolean> },
+): Param<boolean>;
+export function booleanParam(options?: BooleanParamOptions): Param<boolean | null>;
+export function booleanParam(options: BooleanParamOptions = {}): Param<boolean | null> {
+  return createParam<boolean>(
+    {
+      fromRaw: ([raw]) => {
+        switch (raw) {
+          case 'true':
+            return true;
+          case 'false':
+            return false;
+          default:
+            return null;
+        }
+      },
+      isValid: () => true,
+      toRaw: String,
+    },
+    options.defaultValue,
+  );
+}

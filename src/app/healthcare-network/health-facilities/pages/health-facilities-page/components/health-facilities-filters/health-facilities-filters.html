@@ -59,12 +59,12 @@
   </hlm-combobox-multiple>
   <hlm-combobox
     class="sm:col-span-2"
-    [value]="selectedHeadquarters()[0] ?? null"
-    (valueChange)="selectedHeadquarters.set($event ? [$event] : [])"
+    [value]="selectedHeadquarters()"
+    (valueChange)="selectedHeadquarters.set($event ?? null)"
     [itemToString]="getHeadquartersLabel"
     autoHighlight
   >
-    <hlm-combobox-input placeholder="Es sede..." [showClear]="selectedHeadquarters().length > 0" />
+    <hlm-combobox-input placeholder="Es sede..." [showClear]="selectedHeadquarters() !== null" />
     <hlm-combobox-content *hlmComboboxPortal>
       <hlm-combobox-empty>No se encontraron opciones</hlm-combobox-empty>
       <div hlmComboboxList>

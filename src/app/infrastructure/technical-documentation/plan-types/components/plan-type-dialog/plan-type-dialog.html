@@ -1,0 +1,55 @@
+<hlm-dialog-header>
+  <h3 hlmDialogTitle>{{ header.title }}</h3>
+  <p hlmDialogDescription>
+    {{ header.description }}
+  </p>
+</hlm-dialog-header>
+<form [formRoot]="planTypeForm" id="planTypeForm">
+  <hlm-field-group class="mb-4 gap-4">
+    <hlm-field>
+      <label hlmFieldLabel for="code">Código</label>
+      <input hlmInput id="code" placeholder="ARQ" [formField]="planTypeForm.code" />
+      @for (error of planTypeForm.code().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">
+          {{ error.message }}
+        </hlm-field-error>
+      }
+    </hlm-field>
+    <hlm-field>
+      <label hlmFieldLabel for="name">Nombre</label>
+      <input
+        hlmInput
+        id="name"
+        placeholder="Plano arquitectónico"
+        [formField]="planTypeForm.name"
+      />
+      @for (error of planTypeForm.name().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">
+          {{ error.message }}
+        </hlm-field-error>
+      }
+    </hlm-field>
+    <hlm-field>
+      <label hlmFieldLabel for="description">Descripción</label>
+      <textarea
+        hlmTextarea
+        class="max-h-40 overflow-y-auto"
+        id="description"
+        placeholder="Describe el tipo de plano..."
+        [formField]="planTypeForm.description"
+      ></textarea>
+    </hlm-field>
+  </hlm-field-group>
+</form>
+<hlm-dialog-footer>
+  <button hlmBtn variant="outline" [disabled]="planTypeForm().submitting()" hlmDialogClose>
+    Cancelar
+  </button>
+  <button hlmBtn form="planTypeForm" [disabled]="planTypeForm().submitting()">
+    @if (planTypeForm().submitting()) {
+      <hlm-spinner />
+    } @else {
+      Guardar
+    }
+  </button>
+</hlm-dialog-footer>

@@ -2,6 +2,7 @@ import { Signal } from '@angular/core';
 import { injectQueryParams } from '../../../shared/query-params/inject-query-params';
 import {
   arrayParam,
+  booleanParam,
   decimalParam,
   intParam,
 } from '../../../shared/query-params/query-param-codecs';
@@ -13,7 +14,6 @@ import { normalizeCommunities } from '../../communities/utils/community-util';
 import { Riss } from '../../riss/types/riss-types';
 import { normalizeRiss } from '../../riss/utils/riss-util';
 import {
-  HEADQUARTERS_VALUES,
   HEALTH_FACILITY_SORT_VALUES,
   HEALTH_FACILITY_STATUSES,
   PROPERTY_STATUSES,
@@ -53,7 +53,7 @@ export function injectHealthFacilityQueryParams({
         allowedValues: () => communities().map(({ id }) => id),
       }),
       types: arrayParam({ defaultValue: [], allowedValues: types }),
-      isHeadquarters: arrayParam({ defaultValue: [], allowedValues: HEADQUARTERS_VALUES }),
+      isHeadquarters: booleanParam(),
       statuses: arrayParam({ defaultValue: [], allowedValues: HEALTH_FACILITY_STATUSES }),
       propertyTenures: arrayParam({ defaultValue: [], allowedValues: PROPERTY_TENURES }),
       propertyStatuses: arrayParam({ defaultValue: [], allowedValues: PROPERTY_STATUSES }),
@@ -130,7 +130,7 @@ export function injectHealthFacilityQueryParams({
       riss: [],
       communities: [],
       types: [],
-      isHeadquarters: [],
+      isHeadquarters: null,
       statuses: [],
       propertyTenures: [],
       propertyStatuses: [],

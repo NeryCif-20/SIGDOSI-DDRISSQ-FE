@@ -36,15 +36,6 @@ export const PROPERTY_STATUS_LABELS: Record<PropertyStatus, string> = {
   ON_LOAN: 'En préstamo',
 };
 
-export const HEADQUARTERS_VALUES = ['true', 'false'] as const;
-
-export type HeadquartersValue = (typeof HEADQUARTERS_VALUES)[number];
-
-export const HEADQUARTERS_LABELS: Record<HeadquartersValue, string> = {
-  true: 'Sí',
-  false: 'No',
-};
-
 export const HEALTH_FACILITY_TABS = ['general', 'location', 'images'] as const;
 
 export type HealthFacilityTab = (typeof HEALTH_FACILITY_TABS)[number];
@@ -99,7 +90,7 @@ export interface HealthFacilityQueryParams extends Pageable<HealthFacilitySortVa
   riss?: string[];
   communities?: string[];
   types?: string[];
-  isHeadquarters?: HeadquartersValue[];
+  isHeadquarters?: boolean | null;
   statuses?: HealthFacilityStatus[];
   propertyTenures?: PropertyTenure[];
   propertyStatuses?: PropertyStatus[];

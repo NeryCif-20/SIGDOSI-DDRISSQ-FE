@@ -10,12 +10,9 @@ import { CommunitySelector } from '../../../../../communities/components/communi
 import { DmsSelector } from '../../../../../dms/components/dms-selector/dms-selector';
 import { injectHealthFacilityTypeQueries } from '../../../../../health-facility-types/queries/inject-health-facility-type-queries';
 import {
-  HEADQUARTERS_LABELS,
-  HEADQUARTERS_VALUES,
   HEALTH_FACILITY_STATUS_LABELS,
   HEALTH_FACILITY_STATUSES,
   HealthFacilityStatus,
-  HeadquartersValue,
   PROPERTY_STATUS_LABELS,
   PROPERTY_STATUSES,
   PROPERTY_TENURE_LABELS,
@@ -45,7 +42,7 @@ export class HealthFacilitiesFilters {
   public readonly selectedRiss = model.required<string[]>();
   public readonly selectedCommunities = model.required<string[]>();
   public readonly selectedType = model.required<string[]>();
-  public readonly selectedHeadquarters = model.required<HeadquartersValue[]>();
+  public readonly selectedHeadquarters = model.required<boolean | null>();
   public readonly selectedStatus = model.required<HealthFacilityStatus[]>();
   public readonly selectedPropertyTenure = model.required<PropertyTenure[]>();
   public readonly selectedPropertyStatus = model.required<PropertyStatus[]>();
@@ -69,15 +66,14 @@ export class HealthFacilitiesFilters {
     })),
   );
 
-  protected readonly headquartersOptions = HEADQUARTERS_VALUES;
+  protected readonly headquartersOptions = [true, false] as const;
   protected readonly statusOptions = HEALTH_FACILITY_STATUSES;
   protected readonly propertyTenureOptions = PROPERTY_TENURES;
   protected readonly propertyStatusOptions = PROPERTY_STATUSES;
 
   protected readonly getTypeLabel = (value: string) =>
     this.typeOptions().find((type) => type.value === value)?.label ?? value;
-  protected readonly getHeadquartersLabel = (value: HeadquartersValue) =>
-    HEADQUARTERS_LABELS[value];
+  protected readonly getHeadquartersLabel = (value: boolean) => (value ? 'Sí' : 'No');
   protected readonly getStatusLabel = (value: HealthFacilityStatus) =>
     HEALTH_FACILITY_STATUS_LABELS[value];
   protected readonly getPropertyTenureLabel = (value: PropertyTenure) =>

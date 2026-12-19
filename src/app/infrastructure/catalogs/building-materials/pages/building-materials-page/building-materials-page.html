@@ -4,17 +4,41 @@
   (searchTermChange)="onFiltersChange({ search: $event })"
   (cleanFilters)="onCleanFilters()"
 />
-<sigdosi-building-materials-table
-  [data]="query.data()!.content"
-  [sortValues]="filters().sort"
-  (sortValuesChange)="onFiltersChange({ sort: $event })"
-/>
-<sigdosi-pagination
-  [totalElements]="query.data()!.page.totalElements"
-  [totalPages]="query.data()!.page.totalPages"
-  [currentPage]="filters().page"
-  [elementsPerPage]="filters().size"
-  [pageSizes]="pageSizes"
-  (currentPageChange)="onFiltersChange({ page: $event })"
-  (elementsPerPageChange)="onFiltersChange({ size: $event })"
-/>
+@if (query.data(); as page) {
+  <sigdosi-building-materials-table
+    [data]="page.content"
+    [sortValues]="filters().sort"
+    (sortValuesChange)="onFiltersChange({ sort: $event })"
+  />
+  <sigdosi-pagination
+    [totalElements]="page.page.totalElements"
+    [totalPages]="page.page.totalPages"
+    [currentPage]="filters().page"
+    [elementsPerPage]="filters().size"
+    [pageSizes]="pageSizes"
+    (currentPageChange)="onFiltersChange({ page: $event })"
+    (elementsPerPageChange)="onFiltersChange({ size: $event })"
+  />
+} @else if (query.isError()) {
+  <hlm-empty>
+    <hlm-empty-header>
+      <hlm-empty-media variant="icon">
+        <ng-icon name="lucideCircleAlert" />
+      </hlm-empty-media>
+      <span hlmEmptyTitle>No se pudieron cargar los materiales de construcción</span>
+      <span hlmEmptyDescription>Ocurrió un error al consultar los materiales de construcción.</span>
+    </hlm-empty-header>
+    <hlm-empty-content>
+      <button hlmBtn variant="outline" (click)="query.refetch()">
+        <ng-icon name="lucideRefreshCw" />
+        Reintentar
+      </button>
+    </hlm-empty-content>
+  </hlm-empty>
+} @else {
+  <div class="mb-8 flex flex-col gap-2">
+    @for (row of [1, 2, 3, 4, 5]; track row) {
+      <hlm-skeleton class="h-10 w-full" />
+    }
+  </div>
+}

@@ -20,6 +20,13 @@
         <ng-icon name="lucidePencil" class="group-hover:fill-current" />
         Editar
       </button>
+      <a
+        hlmDropdownMenuItem
+        [routerLink]="`/health-facilities/${healthFacility().id}/facility-elements`"
+      >
+        <ng-icon name="lucideBlocks" />
+        Ver elementos
+      </a>
     </hlm-dropdown-menu-group>
   </hlm-dropdown-menu>
 </ng-template>

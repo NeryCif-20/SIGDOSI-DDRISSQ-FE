@@ -1,0 +1,15 @@
+<div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-5">
+  <sigdosi-search-input
+    class="sm:col-span-2"
+    placeholder="Buscar por elemento..."
+    [(value)]="searchTerm"
+  />
+  <sigdosi-building-material-selector
+    class="sm:col-span-2"
+    [(selectedBuildingMaterials)]="selectedBuildingMaterials"
+  />
+  <button hlmBtn variant="secondary" (click)="cleanFilters.emit()">
+    <ng-icon name="lucideFilterX" />
+    Limpiar filtros
+  </button>
+</div>

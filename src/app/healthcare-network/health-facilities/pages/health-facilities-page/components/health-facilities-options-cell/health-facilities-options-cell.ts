@@ -1,7 +1,7 @@
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideEllipsis, lucideEye, lucidePencil } from '@ng-icons/lucide';
+import { lucideBlocks, lucideEllipsis, lucideEye, lucidePencil } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
 import { HealthFacilityDialogService } from '../../../../services/health-facility-dialog-service';
@@ -12,7 +12,7 @@ import { HealthFacility } from '../../../../types/health-facility-types';
   selector: 'sigdosi-health-facilities-options-cell',
   styles: ``,
   templateUrl: './health-facilities-options-cell.html',
-  providers: [provideIcons({ lucideEllipsis, lucideEye, lucidePencil })],
+  providers: [provideIcons({ lucideBlocks, lucideEllipsis, lucideEye, lucidePencil })],
 })
 export class HealthFacilitiesOptionsCell {
   public readonly healthFacility = input.required<HealthFacility>();

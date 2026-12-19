@@ -1,8 +1,14 @@
 <sigdosi-page-header badge="USUARIOS" [title]="title()">
-  <button hlmBtn class="group" (click)="openDialog()">
-    <ng-icon name="lucidePencil" class="group-hover:fill-current" />
-    Editar
-  </button>
+  <div class="flex flex-col gap-2 sm:flex-row">
+    <a hlmBtn variant="outline" routerLink="/users">
+      <ng-icon name="lucideArrowLeft" />
+      Ir al listado
+    </a>
+    <button hlmBtn class="group" (click)="openDialog()">
+      <ng-icon name="lucidePencil" class="group-hover:fill-current" />
+      Editar
+    </button>
+  </div>
 </sigdosi-page-header>
 <hlm-card class="mb-8">
   <div hlmCardContent class="flex flex-col-reverse gap-8 sm:flex-row sm:justify-between">

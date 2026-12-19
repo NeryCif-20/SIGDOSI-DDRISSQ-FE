@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideCircleAlert, lucideRefreshCw } from '@ng-icons/lucide';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmEmptyImports } from '@spartan-ng/helm/empty';
+import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 import { injectQuery } from '@tanstack/angular-query';
-import { createEmptyPage } from '../../../../shared/utils/pagination-util';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { injectHealthFacilityTypeQueries } from '../../queries/inject-health-facility-type-queries';
 import { injectHealthFacilityTypeQueryParams } from '../../query-params/inject-health-facility-type-query-params';
@@ -19,10 +23,15 @@ const DEFAULT_PAGE = 1;
     HealthFacilityTypesFilters,
     HealthFacilityTypesTable,
     Pagination,
+    HlmButtonImports,
+    HlmEmptyImports,
+    HlmSkeletonImports,
+    NgIcon,
   ],
   selector: 'sigdosi-health-facility-types-page',
   styles: ``,
   templateUrl: './health-facility-types-page.html',
+  providers: [provideIcons({ lucideCircleAlert, lucideRefreshCw })],
 })
 export default class HealthFacilityTypesPage {
   protected readonly pageSizes = PAGE_SIZES;
@@ -36,14 +45,9 @@ export default class HealthFacilityTypesPage {
 
   protected readonly filters = this.queryParams.state;
 
-  protected readonly query = injectQuery(() => {
-    const filters = { ...this.filters() };
-    return {
-      ...this.healthFacilityTypeQueries.list(filters),
-      placeholderData: (previousData) =>
-        previousData ?? createEmptyPage(filters.page, filters.size),
-    };
-  });
+  protected readonly query = injectQuery(() =>
+    this.healthFacilityTypeQueries.list({ ...this.filters() }),
+  );
 
   protected onFiltersChange({ page, ...filters }: HealthFacilityTypeQueryParams) {
     this.queryParams.patch({ ...filters, page: page ?? DEFAULT_PAGE });

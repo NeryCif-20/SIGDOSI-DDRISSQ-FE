@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideCircleAlert, lucideRefreshCw } from '@ng-icons/lucide';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmEmptyImports } from '@spartan-ng/helm/empty';
+import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 import { injectQuery } from '@tanstack/angular-query';
-import { createEmptyPage } from '../../../../../shared/utils/pagination-util';
 import { Pagination } from '../../../../../shared/components/pagination/pagination';
 import { injectBuildingElementQueries } from '../../queries/inject-building-element-queries';
 import { injectBuildingElementQueryParams } from '../../query-params/inject-building-element-query-params';
@@ -14,10 +18,20 @@ const PAGE_SIZES = [10, 20, 50, 100] as const;
 const DEFAULT_PAGE = 1;
 
 @Component({
-  imports: [BuildingElementsHeader, BuildingElementsFilters, BuildingElementsTable, Pagination],
+  imports: [
+    BuildingElementsHeader,
+    BuildingElementsFilters,
+    BuildingElementsTable,
+    Pagination,
+    HlmButtonImports,
+    HlmEmptyImports,
+    HlmSkeletonImports,
+    NgIcon,
+  ],
   selector: 'sigdosi-building-elements-page',
   styles: ``,
   templateUrl: './building-elements-page.html',
+  providers: [provideIcons({ lucideCircleAlert, lucideRefreshCw })],
 })
 export default class BuildingElementsPage {
   protected readonly pageSizes = PAGE_SIZES;
@@ -31,14 +45,9 @@ export default class BuildingElementsPage {
 
   protected readonly filters = this.queryParams.state;
 
-  protected readonly query = injectQuery(() => {
-    const filters = { ...this.filters() };
-    return {
-      ...this.buildingElementQueries.list(filters),
-      placeholderData: (previousData) =>
-        previousData ?? createEmptyPage(filters.page, filters.size),
-    };
-  });
+  protected readonly query = injectQuery(() =>
+    this.buildingElementQueries.list({ ...this.filters() }),
+  );
 
   protected onFiltersChange({ page, ...filters }: BuildingElementQueryParams) {
     this.queryParams.patch({ ...filters, page: page ?? DEFAULT_PAGE });

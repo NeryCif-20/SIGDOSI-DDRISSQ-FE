@@ -1,6 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideImagePlus, lucidePencil } from '@ng-icons/lucide';
+import { lucideArrowLeft, lucideBlocks, lucideImagePlus, lucidePencil } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmTabsImports } from '@spartan-ng/helm/tabs';
 import { injectQuery } from '@tanstack/angular-query';
@@ -22,6 +23,7 @@ import { HealthFacilityImageDialog } from '../../components/health-facility-imag
     HlmButtonImports,
     HlmTabsImports,
     NgIcon,
+    RouterLink,
     HealthFacilityGeneralTab,
     HealthFacilityLocationTab,
     HealthFacilityImagesTab,
@@ -29,7 +31,7 @@ import { HealthFacilityImageDialog } from '../../components/health-facility-imag
   selector: 'sigdosi-health-facility-detail-page',
   styles: ``,
   templateUrl: './health-facility-detail-page.html',
-  providers: [provideIcons({ lucidePencil, lucideImagePlus })],
+  providers: [provideIcons({ lucideArrowLeft, lucideBlocks, lucidePencil, lucideImagePlus })],
   host: {
     class: 'flex min-h-0 flex-1 flex-col',
   },

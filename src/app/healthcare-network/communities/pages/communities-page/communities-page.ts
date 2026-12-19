@@ -1,7 +1,11 @@
 import { Component, computed, input } from '@angular/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideCircleAlert, lucideRefreshCw } from '@ng-icons/lucide';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmEmptyImports } from '@spartan-ng/helm/empty';
+import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 import { injectQuery } from '@tanstack/angular-query';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
-import { createEmptyPage } from '../../../../shared/utils/pagination-util';
 import { injectCommunityQueries } from '../../queries/inject-community-queries';
 import { injectCommunityQueryParams } from '../../query-params/inject-community-query-params';
 import { CommunityQueryParams } from '../../types/community-types';
@@ -15,10 +19,20 @@ const PAGE_SIZES = [10, 20, 50, 100] as const;
 const DEFAULT_PAGE = 1;
 
 @Component({
-  imports: [CommunitiesHeader, CommunitiesFilters, CommunitiesTable, Pagination],
+  imports: [
+    CommunitiesHeader,
+    CommunitiesFilters,
+    CommunitiesTable,
+    Pagination,
+    HlmButtonImports,
+    HlmEmptyImports,
+    HlmSkeletonImports,
+    NgIcon,
+  ],
   selector: 'sigdosi-communities-page',
   styles: ``,
   templateUrl: './communities-page.html',
+  providers: [provideIcons({ lucideCircleAlert, lucideRefreshCw })],
 })
 export default class CommunitiesPage {
   public readonly dms = input.required<string[]>();
@@ -47,14 +61,7 @@ export default class CommunitiesPage {
     max: this.filters().maxPopulation,
   }));
 
-  protected readonly query = injectQuery(() => {
-    const filters = { ...this.filters() };
-    return {
-      ...this.communityQueries.list(filters),
-      placeholderData: (previousData) =>
-        previousData ?? createEmptyPage(filters.page, filters.size),
-    };
-  });
+  protected readonly query = injectQuery(() => this.communityQueries.list({ ...this.filters() }));
 
   protected onFiltersChange({ page, ...filters }: CommunityQueryParams) {
     this.queryParams.patch({ ...filters, page: page ?? DEFAULT_PAGE });

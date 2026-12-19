@@ -1,0 +1,37 @@
+@if (facilityElements().length) {
+  <hlm-item-group class="grid grid-cols-1 gap-4 sm:grid-cols-4">
+    @for (facilityElement of facilityElements(); track facilityElement.id) {
+      <hlm-item variant="outline">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideBlocks" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>{{ facilityElement.buildingElement.name }}</hlm-item-title>
+          <hlm-item-description>
+            @if (facilityElement.buildingMaterial; as buildingMaterial) {
+              {{ buildingMaterial.name }}
+            } @else {
+              No requiere material
+            }
+          </hlm-item-description>
+        </hlm-item-content>
+        <hlm-item-actions>
+          <sigdosi-facility-element-options-cell
+            [healthFacilityId]="healthFacilityId()"
+            [facilityElement]="facilityElement"
+          />
+        </hlm-item-actions>
+      </hlm-item>
+    }
+  </hlm-item-group>
+} @else {
+  <hlm-empty>
+    <hlm-empty-header>
+      <hlm-empty-media variant="icon">
+        <ng-icon name="lucideBlocks" />
+      </hlm-empty-media>
+      <span hlmEmptyTitle>Sin elementos</span>
+      <span hlmEmptyDescription>No hay elementos que coincidan con los filtros aplicados.</span>
+    </hlm-empty-header>
+  </hlm-empty>
+}

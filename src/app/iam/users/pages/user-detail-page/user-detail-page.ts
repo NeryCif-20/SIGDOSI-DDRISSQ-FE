@@ -1,8 +1,10 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { PageHeader } from '../../../../shared/components/page-header/page-header';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
+  lucideArrowLeft,
   lucideCircleUser,
   lucideCopy,
   lucideIdCard,
@@ -42,6 +44,7 @@ import { AuthService } from '../../../auth/services/auth-service';
     HlmScrollAreaImports,
     NgScrollbarModule,
     NgIcon,
+    RouterLink,
     UserAvatar,
     FullNamePipe,
     IdBadge,
@@ -55,6 +58,7 @@ import { AuthService } from '../../../auth/services/auth-service';
   templateUrl: './user-detail-page.html',
   providers: [
     provideIcons({
+      lucideArrowLeft,
       lucidePencil,
       lucideCircleUser,
       lucideIdCard,

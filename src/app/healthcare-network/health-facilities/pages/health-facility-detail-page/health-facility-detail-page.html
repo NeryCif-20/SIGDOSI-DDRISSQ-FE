@@ -1,19 +1,29 @@
 <sigdosi-page-header badge="ESTABLECIMIENTOS DE SALUD" title="Datos del establecimiento">
-  @switch (activeTab()) {
-    @case ('general')
-    @case ('location') {
-      <button hlmBtn class="group" (click)="openUpdateDialog()">
-        <ng-icon name="lucidePencil" class="group-hover:fill-current" />
-        Editar
-      </button>
+  <div class="flex flex-col gap-2 sm:flex-row">
+    <a hlmBtn variant="outline" routerLink="/health-facilities">
+      <ng-icon name="lucideArrowLeft" />
+      Ir al listado
+    </a>
+    <a hlmBtn variant="outline" [routerLink]="['/health-facilities', id(), 'facility-elements']">
+      <ng-icon name="lucideBlocks" />
+      Ver elementos
+    </a>
+    @switch (activeTab()) {
+      @case ('general')
+      @case ('location') {
+        <button hlmBtn class="group" (click)="openUpdateDialog()">
+          <ng-icon name="lucidePencil" class="group-hover:fill-current" />
+          Editar
+        </button>
+      }
+      @case ('images') {
+        <button hlmBtn (click)="openUploadDialog()">
+          <ng-icon name="lucideImagePlus" />
+          Agregar imágenes
+        </button>
+      }
     }
-    @case ('images') {
-      <button hlmBtn (click)="openUploadDialog()">
-        <ng-icon name="lucideImagePlus" />
-        Agregar imágenes
-      </button>
-    }
-  }
+  </div>
 </sigdosi-page-header>
 <hlm-tabs [tab]="activeTab()" (tabActivated)="onTabChange($event)" class="min-h-0 flex-1!">
   <hlm-tabs-list class="mb-4" variant="line">

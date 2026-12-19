@@ -1,8 +1,12 @@
 import { Component, computed, input } from '@angular/core';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideCircleAlert, lucideRefreshCw } from '@ng-icons/lucide';
+import { HlmButtonImports } from '@spartan-ng/helm/button';
+import { HlmEmptyImports } from '@spartan-ng/helm/empty';
+import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 import { injectQuery } from '@tanstack/angular-query';
 import { Pagination } from '../../../../shared/components/pagination/pagination';
 import { Paged } from '../../../../shared/types/pagination-types';
-import { createEmptyPage } from '../../../../shared/utils/pagination-util';
 import { Community } from '../../../communities/types/community-types';
 import { Riss } from '../../../riss/types/riss-types';
 import { HealthFacilityType } from '../../../health-facility-types/types/health-facility-type-types';
@@ -18,10 +22,20 @@ const PAGE_SIZES = [10, 20, 50, 100] as const;
 const DEFAULT_PAGE = 1;
 
 @Component({
-  imports: [HealthFacilitiesHeader, HealthFacilitiesFilters, HealthFacilitiesTable, Pagination],
+  imports: [
+    HealthFacilitiesHeader,
+    HealthFacilitiesFilters,
+    HealthFacilitiesTable,
+    Pagination,
+    HlmButtonImports,
+    HlmEmptyImports,
+    HlmSkeletonImports,
+    NgIcon,
+  ],
   selector: 'sigdosi-health-facilities-page',
   styles: ``,
   templateUrl: './health-facilities-page.html',
+  providers: [provideIcons({ lucideCircleAlert, lucideRefreshCw })],
 })
 export default class HealthFacilitiesPage {
   public readonly dms = input.required<string[]>();
@@ -76,14 +90,9 @@ export default class HealthFacilitiesPage {
     max: this.filters().maxAvailableExpansionArea,
   }));
 
-  protected readonly query = injectQuery(() => {
-    const filters = { ...this.filters() };
-    return {
-      ...this.healthFacilityQueries.list(filters),
-      placeholderData: (previousData) =>
-        previousData ?? createEmptyPage(filters.page, filters.size),
-    };
-  });
+  protected readonly query = injectQuery(() =>
+    this.healthFacilityQueries.list({ ...this.filters() }),
+  );
 
   protected onFiltersChange({ page, ...filters }: HealthFacilityQueryParams) {
     this.queryParams.patch({ ...filters, page: page ?? DEFAULT_PAGE });

@@ -1,0 +1,35 @@
+<sigdosi-facility-elements-header [healthFacilityId]="id()" />
+<sigdosi-facility-elements-filters
+  [searchTerm]="filters().search"
+  (searchTermChange)="onFiltersChange({ search: $event })"
+  [selectedBuildingMaterials]="filters().buildingMaterials"
+  (selectedBuildingMaterialsChange)="onFiltersChange({ buildingMaterials: $event })"
+  (cleanFilters)="onCleanFilters()"
+/>
+@if (query.data(); as facilityElements) {
+  <sigdosi-facility-elements-list [healthFacilityId]="id()" [facilityElements]="facilityElements" />
+} @else if (query.isError()) {
+  <hlm-empty>
+    <hlm-empty-header>
+      <hlm-empty-media variant="icon">
+        <ng-icon name="lucideBlocks" />
+      </hlm-empty-media>
+      <span hlmEmptyTitle>No se pudieron cargar los elementos</span>
+      <span hlmEmptyDescription
+        >Ocurrió un error al consultar los elementos del establecimiento.</span
+      >
+    </hlm-empty-header>
+    <hlm-empty-content>
+      <button hlmBtn variant="outline" (click)="query.refetch()">
+        <ng-icon name="lucideRefreshCw" />
+        Reintentar
+      </button>
+    </hlm-empty-content>
+  </hlm-empty>
+} @else {
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-4">
+    @for (placeholder of [1, 2, 3]; track placeholder) {
+      <hlm-skeleton class="h-20 w-full" />
+    }
+  </div>
+}

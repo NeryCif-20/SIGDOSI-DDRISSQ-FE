@@ -24,8 +24,12 @@
         hlmDropdownMenuItem
         [routerLink]="`/health-facilities/${healthFacility().id}/facility-elements`"
       >
-        <ng-icon name="lucideBlocks" />
+        <ng-icon name="lucideBrickWall" />
         Ver elementos
+      </a>
+      <a hlmDropdownMenuItem [routerLink]="`/health-facilities/${healthFacility().id}/plans`">
+        <ng-icon name="lucidePencilRuler" />
+        Ver planos
       </a>
     </hlm-dropdown-menu-group>
   </hlm-dropdown-menu>

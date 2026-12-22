@@ -8,11 +8,7 @@
   <form [formRoot]="imagesForm" id="healthFacilityImagesForm" class="p-8">
     <hlm-field>
       <label hlmFieldLabel for="images">Imágenes</label>
-      <sigdosi-file-input
-        inputId="images"
-        accept=".jpg,.jpeg,.png,.webp"
-        [formField]="imagesForm.images"
-      />
+      <sigdosi-file-input inputId="images" [accept]="fileAccept" [formField]="imagesForm.images" />
       @if (failedCount()) {
         <hlm-field-description class="text-destructive" role="alert">
           {{

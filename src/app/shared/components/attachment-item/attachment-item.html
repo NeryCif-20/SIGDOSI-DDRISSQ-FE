@@ -37,7 +37,7 @@
   <hlm-attachment-actions>
     @if (hasError()) {
       <button hlmAttachmentAction (click)="accessQuery.refetch()">
-        <span class="sr-only">Quitar</span>
+        <span class="sr-only">Reintentar</span>
         <ng-icon name="lucideRefreshCw" />
       </button>
     } @else if (canDownload()) {

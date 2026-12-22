@@ -11,9 +11,16 @@ import { injectMutation, QueryClient } from '@tanstack/angular-query';
 import { NgScrollbarModule } from 'ngx-scrollbar';
 import { catchError, firstValueFrom, from, map, mergeMap, of, toArray } from 'rxjs';
 import { FileInput } from '../../../../shared/components/file-input/file-input';
+import {
+  fileMaxSize,
+  fileNotEmpty,
+  fileTypes,
+} from '../../../../shared/validations/file-validator';
 import { healthFacilityImageKeys } from '../../queries/health-facility-image-keys';
 import { HealthFacilityImageApiService } from '../../services/health-facility-image-api-service';
 import {
+  HEALTH_FACILITY_IMAGE_MAX_SIZE,
+  HEALTH_FACILITY_IMAGE_MIME_TYPES,
   HEALTH_FACILITY_IMAGES_PER_UPLOAD,
   HealthFacilityImagesData,
   HealthFacilityImageUploadResult,
@@ -48,6 +55,8 @@ export class HealthFacilityImageDialog {
   private readonly healthFacilityImageApiService = inject(HealthFacilityImageApiService);
 
   protected readonly failedCount = signal(0);
+
+  protected readonly fileAccept = HEALTH_FACILITY_IMAGE_MIME_TYPES.join(',');
 
   private readonly uploadMutation = injectMutation(() => ({
     mutationFn: (files: File[]) =>
@@ -84,6 +93,9 @@ export class HealthFacilityImageDialog {
       maxLength(path.images, HEALTH_FACILITY_IMAGES_PER_UPLOAD, {
         message: `Solo se permiten ${HEALTH_FACILITY_IMAGES_PER_UPLOAD} imágenes por carga`,
       });
+      fileNotEmpty(path.images);
+      fileTypes(path.images, HEALTH_FACILITY_IMAGE_MIME_TYPES);
+      fileMaxSize(path.images, HEALTH_FACILITY_IMAGE_MAX_SIZE);
     },
     {
       submission: {

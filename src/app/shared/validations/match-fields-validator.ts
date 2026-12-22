@@ -9,7 +9,7 @@ export function matchFields<T>(
     if (value() !== valueOf(otherPath)) {
       return {
         kind: 'fieldsMismatch',
-        message: options?.message || 'Fields do not match',
+        message: options?.message || 'Los campos no coinciden',
       };
     }
     return null;

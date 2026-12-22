@@ -1,0 +1,45 @@
+@if (plans().length) {
+  <div class="grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+    @for (plan of plans(); track plan.id) {
+      <hlm-card size="sm">
+        <hlm-card-header>
+          <h3 hlmCardTitle class="flex items-center gap-4">
+            <span class="truncate">{{ plan.type.name }}</span>
+            <span
+              hlmCardDescription
+              hlmBadge
+              class="bg-purple-50 text-purple-700 dark:bg-purple-950 dark:text-purple-300"
+              >v{{ plan.version }}</span
+            >
+          </h3>
+          <div hlmCardAction>
+            <sigdosi-plan-options-cell [healthFacilityId]="healthFacilityId()" [plan]="plan" />
+          </div>
+        </hlm-card-header>
+        <div hlmCardContent class="flex flex-col gap-4">
+          <sigdosi-attachment-item [source]="plan.path" [removable]="false" />
+          <hlm-accordion type="single">
+            <hlm-accordion-item [disabled]="!plan.notes">
+              <hlm-accordion-trigger triggerClass="py-0">{{
+                !plan.notes ? 'Sin descripción' : 'Descripción'
+              }}</hlm-accordion-trigger>
+              <hlm-accordion-content class="text-muted-foreground">{{
+                plan.notes
+              }}</hlm-accordion-content>
+            </hlm-accordion-item>
+          </hlm-accordion>
+        </div>
+      </hlm-card>
+    }
+  </div>
+} @else {
+  <hlm-empty>
+    <hlm-empty-header>
+      <hlm-empty-media variant="icon">
+        <ng-icon name="lucideFileText" />
+      </hlm-empty-media>
+      <span hlmEmptyTitle>Sin planos</span>
+      <span hlmEmptyDescription>No hay planos que coincidan con los filtros aplicados.</span>
+    </hlm-empty-header>
+  </hlm-empty>
+}

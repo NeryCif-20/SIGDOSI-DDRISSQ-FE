@@ -1,6 +1,11 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { UserAvatar } from '../user-avatar/user-avatar';
-import { User, UserAvatarData } from '../../types/user-types';
+import {
+  User,
+  USER_AVATAR_MAX_SIZE,
+  USER_AVATAR_MIME_TYPES,
+  UserAvatarData,
+} from '../../types/user-types';
 import { FullNamePipe } from '../../pipes/full-name-pipe';
 import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
@@ -16,6 +21,11 @@ import { BrnDialogRef } from '@spartan-ng/brain/dialog';
 import { toast } from '@spartan-ng/brain/sonner';
 import { userKeys } from '../../queries/user-keys';
 import { HlmTypographyImports } from '@spartan-ng/helm/typography';
+import {
+  fileMaxSize,
+  fileNotEmpty,
+  fileTypes,
+} from '../../../../shared/validations/file-validator';
 
 @Component({
   imports: [
@@ -60,6 +70,8 @@ export class UserAvatarForm {
     },
   }));
 
+  protected readonly fileAccept = USER_AVATAR_MIME_TYPES.join(',');
+
   private readonly avatarModel = signal({ files: [] as File[] });
 
   protected readonly isBusy = computed(
@@ -71,6 +83,9 @@ export class UserAvatarForm {
     (path) => {
       minLength(path.files, 1, { message: 'El avatar es obligatorio' });
       maxLength(path.files, 1, { message: 'Solo se permite un avatar' });
+      fileNotEmpty(path.files);
+      fileTypes(path.files, USER_AVATAR_MIME_TYPES);
+      fileMaxSize(path.files, USER_AVATAR_MAX_SIZE);
     },
     {
       submission: {

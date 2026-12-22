@@ -4,6 +4,7 @@ import { dmsResolver } from '../dms/resolvers/dms-resolver';
 import { healthFacilityTypesResolver } from '../health-facility-types/resolvers/health-facility-types-resolver';
 import { rissResolver } from '../riss/resolvers/riss-resolver';
 import { buildingMaterialsResolver } from '../../infrastructure/catalogs/building-materials/resolvers/building-materials-resolver';
+import { planTypesResolver } from '../../infrastructure/technical-documentation/plan-types/resolvers/plan-types-resolver';
 import { healthFacilityFiltersResolver } from './resolvers/health-facility-filters-resolver';
 import { healthFacilityResolver } from './resolvers/health-facility-resolver';
 
@@ -37,6 +38,13 @@ const routes: Routes = [
         resolve: { buildingMaterials: buildingMaterialsResolver },
         loadComponent: () =>
           import('../../infrastructure/technical-documentation/facility-elements/pages/facility-elements-page/facility-elements-page'),
+      },
+      {
+        path: 'plans',
+        title: 'Planos',
+        resolve: { planTypes: planTypesResolver },
+        loadComponent: () =>
+          import('../../infrastructure/technical-documentation/plans/pages/plans-page/plans-page'),
       },
     ],
   },

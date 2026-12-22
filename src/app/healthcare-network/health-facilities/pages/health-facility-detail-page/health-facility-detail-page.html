@@ -5,8 +5,12 @@
       Ir al listado
     </a>
     <a hlmBtn variant="outline" [routerLink]="['/health-facilities', id(), 'facility-elements']">
-      <ng-icon name="lucideBlocks" />
+      <ng-icon name="lucideBrickWall" />
       Ver elementos
+    </a>
+    <a hlmBtn variant="outline" [routerLink]="['/health-facilities', id(), 'plans']">
+      <ng-icon name="lucidePencilRuler" />
+      Ver planos
     </a>
     @switch (activeTab()) {
       @case ('general')

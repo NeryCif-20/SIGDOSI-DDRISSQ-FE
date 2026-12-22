@@ -14,7 +14,13 @@ import { formatFileSize, getFileExtensionLabel, isImage } from '../../utils/file
 import { FileOptions } from '../../types/file-types';
 import { HlmAttachmentImports } from '@spartan-ng/helm/attachment';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideDownload, lucideFile, lucideRefreshCw, lucideX } from '@ng-icons/lucide';
+import {
+  lucideDownload,
+  lucideFile,
+  lucideFileX,
+  lucideRefreshCw,
+  lucideX,
+} from '@ng-icons/lucide';
 import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
 import { HlmSkeletonImports } from '@spartan-ng/helm/skeleton';
 
@@ -34,7 +40,7 @@ const DEFAULT_FILE_OPTIONS: FileOptions = {
   selector: 'sigdosi-attachment-item',
   styles: ``,
   templateUrl: './attachment-item.html',
-  providers: [provideIcons({ lucideFile, lucideDownload, lucideX, lucideRefreshCw })],
+  providers: [provideIcons({ lucideFile, lucideFileX, lucideDownload, lucideX, lucideRefreshCw })],
 })
 export class AttachmentItem {
   public readonly source = input.required<File | string>();
@@ -142,12 +148,5 @@ export class AttachmentItem {
       return;
     }
     this.removed.emit(this.source());
-  }
-
-  protected retry() {
-    if (!this.hasError()) {
-      return;
-    }
-    this.accessQuery.refetch();
   }
 }

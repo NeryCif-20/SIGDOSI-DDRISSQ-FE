@@ -23,10 +23,12 @@
   />
 </hlm-button-group>
 
-<ng-scrollbar hlm orientation="horizontal" class="w-full min-w-0">
-  <div class="flex gap-4 py-4">
-    @for (file of value(); track file) {
-      <sigdosi-attachment-item [source]="file" (removed)="onRemoved($event)" />
-    }
-  </div>
-</ng-scrollbar>
+@if (value().length) {
+  <ng-scrollbar hlm orientation="horizontal" class="w-full min-w-0">
+    <div class="flex gap-4 py-4">
+      @for (file of value(); track file) {
+        <sigdosi-attachment-item [source]="file" (removed)="onRemoved($event)" />
+      }
+    </div>
+  </ng-scrollbar>
+}

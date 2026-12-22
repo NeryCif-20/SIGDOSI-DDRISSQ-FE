@@ -1,0 +1,98 @@
+<hlm-dialog-header>
+  <h3 hlmDialogTitle>{{ header().title }}</h3>
+  <p hlmDialogDescription>
+    {{ header().description }}
+  </p>
+</hlm-dialog-header>
+@if (action !== 'delete') {
+  <ng-scrollbar hlm orientation="vertical" class="max-h-[50vh] w-full min-w-0">
+    <form [formRoot]="planForm" id="planForm" class="p-6">
+      <hlm-field-group class="gap-4">
+        <hlm-field>
+          <label hlmFieldLabel for="type">Tipo de plano</label>
+          <hlm-combobox id="type" [formField]="planForm.type" [itemToString]="getPlanTypeLabel">
+            <hlm-combobox-input
+              placeholder="Buscar por código o nombre de tipo..."
+              [showClear]="planForm.type().value()"
+            />
+            <hlm-combobox-content *hlmComboboxPortal>
+              <hlm-combobox-empty>No se encontraron tipos de plano</hlm-combobox-empty>
+              <div hlmComboboxList class="max-h-60 overflow-y-auto">
+                @for (option of planTypeOptions(); track option.value) {
+                  <hlm-combobox-item [value]="option.value">{{ option.label }}</hlm-combobox-item>
+                }
+              </div>
+            </hlm-combobox-content>
+          </hlm-combobox>
+          @for (error of planForm.type().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">
+              {{ error.message }}
+            </hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="version">Versión</label>
+          <sigdosi-number-input inputId="version" [step]="1" [formField]="planForm.version" />
+          @for (error of planForm.version().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">
+              {{ error.message }}
+            </hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="files">Archivo</label>
+          @if (currentPath(); as path) {
+            <sigdosi-attachment-item [source]="path" [removable]="false" />
+            <hlm-field-description>
+              Selecciona un archivo solo si deseas reemplazar el actual.
+            </hlm-field-description>
+          }
+          <hlm-field-description>JPG, PNG, SVG o PDF de hasta 5 MB.</hlm-field-description>
+          <sigdosi-file-input inputId="files" [accept]="fileAccept" [formField]="planForm.files" />
+          @for (error of planForm.files().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">
+              {{ error.message }}
+            </hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="notes">Notas</label>
+          <textarea
+            hlmTextarea
+            class="max-h-40 overflow-y-auto"
+            id="notes"
+            placeholder="Agrega notas sobre el plano..."
+            [formField]="planForm.notes"
+          ></textarea>
+        </hlm-field>
+      </hlm-field-group>
+    </form>
+  </ng-scrollbar>
+}
+<hlm-dialog-footer>
+  <button hlmBtn variant="outline" [disabled]="isBusy() || planForm().submitting()" hlmDialogClose>
+    Cancelar
+  </button>
+  @if (action === 'delete') {
+    <button
+      hlmBtn
+      variant="destructive"
+      [disabled]="isBusy()"
+      (click)="manageMutation.mutate(null)"
+    >
+      @if (isBusy()) {
+        <hlm-spinner />
+      } @else {
+        Eliminar
+      }
+    </button>
+  } @else {
+    <button hlmBtn form="planForm" [disabled]="planForm().submitting()">
+      @if (planForm().submitting()) {
+        <hlm-spinner />
+      } @else {
+        Guardar
+      }
+    </button>
+  }
+</hlm-dialog-footer>

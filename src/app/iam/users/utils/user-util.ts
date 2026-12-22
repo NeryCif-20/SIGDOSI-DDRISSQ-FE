@@ -35,7 +35,7 @@ export const userDataSchema = schema<UserData>((path) => {
     message: 'El correo electrónico no debe exceder los 100 caracteres',
   });
   required(path.cui, { message: 'El CUI es obligatorio' });
-  cui(path.cui, { message: 'El CUI debe tener un formato válido' });
+  cui(path.cui);
   required(path.firstName, { message: 'Los nombres son obligatorios' });
   maxLength(path.firstName, 50, {
     message: 'Los nombres no deben exceder los 50 caracteres',

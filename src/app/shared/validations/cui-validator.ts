@@ -46,7 +46,7 @@ export function cui(path: SchemaPath<string>, options?: { message?: string }): v
     if (!isValidCui(value())) {
       return {
         kind: 'invalidCUI',
-        message: options?.message || 'The CUI must be in a valid format',
+        message: options?.message || 'El CUI debe tener un formato válido',
       };
     }
     return null;

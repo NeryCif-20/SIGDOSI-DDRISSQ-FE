@@ -1,0 +1,16 @@
+<sigdosi-page-header
+  badge="ESTABLECIMIENTOS DE SALUD"
+  title="Planos del establecimiento"
+  description="Gestiona los planos, sus versiones y archivos."
+>
+  <div class="flex flex-col gap-2 sm:flex-row">
+    <a hlmBtn variant="outline" [routerLink]="['/health-facilities', healthFacilityId()]">
+      <ng-icon name="lucideHospital" />
+      Ir al establecimiento
+    </a>
+    <button hlmBtn (click)="openCreateDialog()">
+      <ng-icon name="lucidePlus" />
+      Agregar plano
+    </button>
+  </div>
+</sigdosi-page-header>

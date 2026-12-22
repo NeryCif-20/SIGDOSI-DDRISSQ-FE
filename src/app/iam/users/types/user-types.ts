@@ -47,6 +47,9 @@ export interface UserStatusOption {
   label: string;
 }
 
+export const USER_AVATAR_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
+export const USER_AVATAR_MAX_SIZE = 3 * 1024 * 1024;
+
 export interface UserAvatarData {
   avatar: File | null;
 }

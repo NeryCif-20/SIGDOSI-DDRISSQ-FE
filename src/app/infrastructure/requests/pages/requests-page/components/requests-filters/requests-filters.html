@@ -1,0 +1,57 @@
+<div class="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+  <sigdosi-search-input
+    placeholder="Buscar por código de referencia o datos del solicitante..."
+    [value]="search()"
+    (valueChange)="search.set($event)"
+  />
+  @if (showTerritory()) {
+    <sigdosi-dms-selector [(value)]="selectedDms" />
+    <sigdosi-riss-selector [(value)]="selectedRiss" [selectedDms]="selectedDms()" />
+    <sigdosi-community-selector
+      [(value)]="selectedCommunities"
+      [selectedDms]="selectedDms()"
+      [selectedRiss]="selectedRiss()"
+    />
+    <sigdosi-health-facility-selector
+      [multiple]="true"
+      [(selectedHealthFacilities)]="selectedHealthFacilities"
+      [selectedDms]="selectedDms()"
+      [selectedRiss]="selectedRiss()"
+      [selectedCommunities]="selectedCommunities()"
+    />
+  }
+  <hlm-date-range-picker
+    #datePicker
+    align="end"
+    captionLayout="dropdown"
+    [date]="selectedDates()"
+    [maxDate]="today"
+    [formatDates]="formatDates"
+    [autoCloseOnEndSelection]="true"
+    (dateChange)="onDatesChange($event)"
+  >
+    <hlm-date-picker-trigger buttonId="requestedDate" class="w-full">
+      {{ datePlaceholder() }}
+    </hlm-date-picker-trigger>
+    <div hlmDatePickerFooter class="flex justify-end border-t p-2">
+      <button hlmBtn variant="ghost" size="sm" type="button" (click)="datePicker.reset()">
+        Limpiar fechas
+      </button>
+    </div>
+  </hlm-date-range-picker>
+  <sigdosi-range-input
+    label="Costo aproximado (Q)"
+    [bounds]="aproximateCostBounds()"
+    [step]="0.01"
+    [(value)]="aproximateCostRange"
+  />
+  <sigdosi-range-input
+    label="Ambientes a ampliar"
+    [bounds]="roomsToExpandBounds()"
+    [(value)]="roomsToExpandRange"
+  />
+  <button hlmBtn variant="secondary" (click)="onClean()">
+    <ng-icon name="lucideFilterX" />
+    Limpiar filtros
+  </button>
+</div>

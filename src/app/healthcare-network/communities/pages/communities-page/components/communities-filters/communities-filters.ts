@@ -3,7 +3,7 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideFilterX } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmInputImports } from '@spartan-ng/helm/input';
-import { NgxMaskDirective } from 'ngx-mask';
+import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { NumberInput } from '../../../../../../shared/components/number-input/number-input';
 import { RangeInput } from '../../../../../../shared/components/range-input/range-input';
 import { SearchInput } from '../../../../../../shared/components/search-input/search-input';
@@ -26,7 +26,7 @@ import { RissSelector } from '../../../../../riss/components/riss-selector/riss-
   selector: 'sigdosi-communities-filters',
   styles: ``,
   templateUrl: './communities-filters.html',
-  providers: [provideIcons({ lucideFilterX })],
+  providers: [provideNgxMask(), provideIcons({ lucideFilterX })],
 })
 export class CommunitiesFilters {
   public readonly searchTerm = model.required<string>();

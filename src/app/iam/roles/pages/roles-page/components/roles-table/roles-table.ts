@@ -45,7 +45,7 @@ const columns = columnHelper.columns([
       flexRenderComponent(PermissionSelector, {
         inputs: {
           readonly: true,
-          selectedIds: info.getValue().map((permission) => permission.id),
+          value: info.getValue().map((permission) => permission.id),
           closeButtonText: 'Cerrar',
         },
       }),

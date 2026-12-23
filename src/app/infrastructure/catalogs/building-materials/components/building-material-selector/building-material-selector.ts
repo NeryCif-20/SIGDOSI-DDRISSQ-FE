@@ -1,4 +1,5 @@
-import { Component, computed, model } from '@angular/core';
+import { Component, computed, model, input, output } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
 import { HlmComboboxImports } from '@spartan-ng/helm/combobox';
 import { injectQuery } from '@tanstack/angular-query';
 import { Paged } from '../../../../../shared/types/pagination-types';
@@ -15,8 +16,11 @@ function mapBuildingMaterialOptions({ content }: Paged<BuildingMaterial>) {
   styles: ``,
   templateUrl: './building-material-selector.html',
 })
-export class BuildingMaterialSelector {
-  public readonly selectedBuildingMaterials = model.required<string[]>();
+export class BuildingMaterialSelector implements FormValueControl<string[]> {
+  public readonly value = model.required<string[]>();
+  public readonly disabled = input(false);
+
+  public readonly touch = output();
 
   private readonly buildingMaterialQueries = injectBuildingMaterialQueries();
 

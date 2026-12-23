@@ -4,6 +4,7 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   lucideArrowLeft,
   lucideBrickWall,
+  lucideClipboardList,
   lucideImagePlus,
   lucidePencil,
   lucidePencilRuler,
@@ -44,6 +45,7 @@ import { HealthFacilityImageDialog } from '../../components/health-facility-imag
       lucideImagePlus,
       lucidePencilRuler,
       lucideBrickWall,
+      lucideClipboardList,
     }),
   ],
   host: {

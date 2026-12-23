@@ -13,7 +13,6 @@ import { refreshTokenInterceptor } from './core/interceptors/refresh-token-inter
 import { provideSpartanHlm } from '@spartan-ng/helm/utils';
 import { keepPreviousData, provideTanStackQuery, QueryClient } from '@tanstack/angular-query';
 import { withDevtools } from '@tanstack/angular-query-devtools';
-import { provideEnvironmentNgxMask } from 'ngx-mask';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -28,7 +27,6 @@ export const appConfig: ApplicationConfig = {
       ]),
     ),
     provideSpartanHlm(),
-    provideEnvironmentNgxMask(),
     provideTanStackQuery(
       () =>
         new QueryClient({

@@ -1,8 +1,9 @@
-<hlm-dialog>
+<hlm-dialog (closed)="touch.emit()">
   <button
     hlmDialogTrigger
     [variant]="readonly() ? 'ghost' : 'default'"
     hlmBtn
+    [disabled]="disabled()"
     [class]="readonly() ? 'rounded-full' : 'w-full'"
     hlmTooltip="Ver permisos"
     [tooltipDisabled]="tooltipDisabled()"

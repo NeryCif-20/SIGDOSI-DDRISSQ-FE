@@ -12,6 +12,10 @@
       <ng-icon name="lucidePencilRuler" />
       Ver planos
     </a>
+    <a hlmBtn variant="outline" [routerLink]="['/health-facilities', id(), 'request']">
+      <ng-icon name="lucideClipboardList" />
+      Ver solicitudes
+    </a>
     @switch (activeTab()) {
       @case ('general')
       @case ('location') {

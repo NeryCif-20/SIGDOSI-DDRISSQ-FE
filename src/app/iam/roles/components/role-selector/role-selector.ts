@@ -1,4 +1,5 @@
-import { Component, computed, model } from '@angular/core';
+import { Component, computed, model, input, output } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
 import { HlmComboboxImports } from '@spartan-ng/helm/combobox';
 import { injectQuery } from '@tanstack/angular-query';
 import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
@@ -16,8 +17,11 @@ function mapRoleOptions({ content }: Paged<Role>) {
   styles: ``,
   templateUrl: './role-selector.html',
 })
-export class RoleSelector {
-  public readonly selectedRoles = model.required<string[]>();
+export class RoleSelector implements FormValueControl<string[]> {
+  public readonly value = model.required<string[]>();
+  public readonly disabled = input(false);
+
+  public readonly touch = output();
 
   private readonly roleQueries = injectRoleQueries();
 

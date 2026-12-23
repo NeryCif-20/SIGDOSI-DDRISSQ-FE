@@ -129,11 +129,4 @@ export class RoleDialog {
         return 'eliminado';
     }
   }
-
-  protected onSelectedIdsChange(permissions: string[]) {
-    this.roleModel.update((value) => ({
-      ...value,
-      permissions,
-    }));
-  }
 }

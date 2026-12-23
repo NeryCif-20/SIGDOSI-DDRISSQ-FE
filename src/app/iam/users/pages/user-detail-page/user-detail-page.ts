@@ -83,6 +83,10 @@ export default class UserDetailPage {
   );
   protected readonly title = computed(() => (this.id() ? 'Datos del usuario' : 'Tus datos'));
 
+  protected readonly permissionIds = computed(() =>
+    this.user().role.permissions.map((permission) => permission.id),
+  );
+
   protected openDialog() {
     this.userDialog.open({
       action: 'update',

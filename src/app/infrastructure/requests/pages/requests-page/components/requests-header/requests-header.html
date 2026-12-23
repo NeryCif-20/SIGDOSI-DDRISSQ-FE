@@ -1,0 +1,18 @@
+<sigdosi-page-header
+  [badge]="healthFacility() ? 'ESTABLECIMIENTOS DE SALUD' : 'SOLICITUDES'"
+  [title]="healthFacility() ? 'Solicitudes del establecimiento' : 'Solicitudes'"
+  [description]="description()"
+>
+  <div class="flex flex-col gap-2 sm:flex-row">
+    @if (healthFacility(); as healthFacility) {
+      <a hlmBtn variant="outline" [routerLink]="['/health-facilities', healthFacility.id]">
+        <ng-icon name="lucideHospital" />
+        Ir al establecimiento
+      </a>
+    }
+    <button hlmBtn (click)="openCreateDialog()">
+      <ng-icon name="lucidePlus" />
+      Agregar solicitud
+    </button>
+  </div>
+</sigdosi-page-header>

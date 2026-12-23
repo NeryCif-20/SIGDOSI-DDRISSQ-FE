@@ -5,6 +5,7 @@ import { healthFacilityTypesResolver } from '../health-facility-types/resolvers/
 import { rissResolver } from '../riss/resolvers/riss-resolver';
 import { buildingMaterialsResolver } from '../../infrastructure/catalogs/building-materials/resolvers/building-materials-resolver';
 import { planTypesResolver } from '../../infrastructure/technical-documentation/plan-types/resolvers/plan-types-resolver';
+import { requestFiltersResolver } from '../../infrastructure/requests/resolvers/request-filters-resolver';
 import { healthFacilityFiltersResolver } from './resolvers/health-facility-filters-resolver';
 import { healthFacilityResolver } from './resolvers/health-facility-resolver';
 
@@ -45,6 +46,14 @@ const routes: Routes = [
         resolve: { planTypes: planTypesResolver },
         loadComponent: () =>
           import('../../infrastructure/technical-documentation/plans/pages/plans-page/plans-page'),
+      },
+      {
+        path: 'requests',
+        title: 'Solicitudes',
+        data: { dms: [], riss: [], communities: [], healthFacilities: [] },
+        resolve: { filters: requestFiltersResolver },
+        loadComponent: () =>
+          import('../../infrastructure/requests/pages/requests-page/requests-page'),
       },
     ],
   },

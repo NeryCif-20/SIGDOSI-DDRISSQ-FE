@@ -190,7 +190,8 @@ export class HealthFacilityDialog {
     {
       submission: {
         action: async (form) => {
-          await this.saveMutation.mutateAsync(toHealthFacilityPayload(form().value()));
+          const payload = toHealthFacilityPayload(form().value(), this.action === 'update');
+          await this.saveMutation.mutateAsync(payload);
         },
       },
     },

@@ -8,6 +8,12 @@ import { healthFacilityKeys } from './health-facility-keys';
 export function injectHealthFacilityQueries() {
   const healthFacilityApi = inject(HealthFacilityApiService);
 
+  const lists = () =>
+    queryOptions({
+      queryKey: healthFacilityKeys.lists(),
+      queryFn: () => firstValueFrom(healthFacilityApi.getAll()),
+    });
+
   const list = (filters: HealthFacilityQueryParams) =>
     queryOptions({
       queryKey: healthFacilityKeys.list(filters),
@@ -27,6 +33,7 @@ export function injectHealthFacilityQueries() {
     });
 
   return {
+    lists,
     list,
     detail,
     filters,

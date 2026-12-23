@@ -32,7 +32,7 @@ import { HlmSpinnerImports } from '@spartan-ng/helm/spinner';
 import { toast } from '@spartan-ng/brain/sonner';
 import { HlmScrollAreaImports } from '@spartan-ng/helm/scroll-area';
 import { NgScrollbarModule } from 'ngx-scrollbar';
-import { NgxMaskDirective } from 'ngx-mask';
+import { NgxMaskDirective, provideNgxMask } from 'ngx-mask';
 import { injectRoleQueries } from '../../../roles/queries/inject-role-queries';
 import { HlmComboboxImports } from '@spartan-ng/helm/combobox';
 
@@ -63,6 +63,7 @@ const DEFAULT_USER: SaveUserData = {
   selector: 'sigdosi-save-user-form',
   styles: ``,
   templateUrl: './save-user-form.html',
+  providers: [provideNgxMask()],
 })
 export class SaveUserForm {
   private readonly dialogRef = inject<BrnDialogRef<void>>(BrnDialogRef);

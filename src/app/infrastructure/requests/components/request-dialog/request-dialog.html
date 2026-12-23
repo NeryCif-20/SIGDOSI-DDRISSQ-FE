@@ -1,0 +1,166 @@
+<hlm-dialog-header>
+  <h3 hlmDialogTitle>{{ header().title }}</h3>
+  <p hlmDialogDescription>{{ header().description }}</p>
+</hlm-dialog-header>
+@if (action !== 'delete') {
+  <ng-scrollbar hlm orientation="vertical" class="max-h-[50vh] w-full min-w-0">
+    <form [formRoot]="requestForm" id="requestForm" class="p-6">
+      <hlm-field-group class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        @if (healthFacilityLabel(); as label) {
+          <hlm-field class="sm:col-span-2">
+            <span hlmFieldLabel>Establecimiento de salud</span>
+            <p hlmFieldDescription>{{ label }}</p>
+          </hlm-field>
+        } @else {
+          <hlm-field class="sm:col-span-2">
+            <label hlmFieldLabel for="healthFacility">Establecimiento de salud</label>
+            <sigdosi-health-facility-selector
+              inputId="healthFacility"
+              [formField]="requestForm.healthFacility"
+            />
+            @for (error of requestForm.healthFacility().errors(); track error.kind) {
+              <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+            }
+          </hlm-field>
+        }
+        <hlm-field>
+          <label hlmFieldLabel for="requesterName">Nombre del solicitante</label>
+          <input hlmInput id="requesterName" [formField]="requestForm.requesterName" />
+          @for (error of requestForm.requesterName().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="requesterEmail">Correo electrónico</label>
+          <input
+            hlmInput
+            id="requesterEmail"
+            type="email"
+            [formField]="requestForm.requesterEmail"
+          />
+          @for (error of requestForm.requesterEmail().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="requesterPhoneNumber">Número de teléfono</label>
+          <input
+            hlmInput
+            id="requesterPhoneNumber"
+            placeholder="XXXX-XXXX"
+            mask="0000-0000"
+            [formField]="requestForm.requesterPhoneNumber"
+          />
+          @for (error of requestForm.requesterPhoneNumber().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="requestDate">Fecha de solicitud</label>
+          <hlm-date-picker
+            captionLayout="dropdown"
+            [formField]="requestForm.requestedDate"
+            [maxDate]="today"
+            [formatDate]="formatDate"
+            [autoCloseOnSelect]="true"
+          >
+            <hlm-date-picker-input
+              inputId="requestDate"
+              class="w-full"
+              placeholder="dd/mm/aaaa"
+              [parseDate]="parseDate"
+              [formatInputDate]="formatDate"
+            />
+          </hlm-date-picker>
+          @for (error of requestForm.requestedDate().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="requesterOfficialPosition">Puesto oficial</label>
+          <input
+            hlmInput
+            id="requesterOfficialPosition"
+            [formField]="requestForm.requesterOfficialPosition"
+          />
+          @for (error of requestForm.requesterOfficialPosition().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="requesterFunctionalPosition">Puesto funcional</label>
+          <input
+            hlmInput
+            id="requesterFunctionalPosition"
+            [formField]="requestForm.requesterFunctionalPosition"
+          />
+          @for (error of requestForm.requesterFunctionalPosition().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="roomsToExpand">Ambientes a ampliar</label>
+          <sigdosi-number-input
+            inputId="roomsToExpand"
+            [step]="1"
+            [formField]="requestForm.roomsToExpand"
+          />
+          @for (error of requestForm.roomsToExpand().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="aproximateCost">Costo aproximado (Q)</label>
+          <sigdosi-number-input
+            inputId="aproximateCost"
+            [step]="1000"
+            [formField]="requestForm.aproximateCost"
+          />
+          @for (error of requestForm.aproximateCost().errors(); track error.kind) {
+            <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field class="sm:col-span-2">
+          <div hlmFieldLabel id="notes">Notas</div>
+          <sigdosi-rich-text-editor
+            [formField]="requestForm.notes"
+            placeholder="Agrega notas sobre la solicitud..."
+            aria-labelledby="notes"
+          />
+        </hlm-field>
+      </hlm-field-group>
+    </form>
+  </ng-scrollbar>
+}
+<hlm-dialog-footer>
+  <button
+    hlmBtn
+    variant="outline"
+    [disabled]="isBusy() || requestForm().submitting()"
+    hlmDialogClose
+  >
+    Cancelar
+  </button>
+  @if (action === 'delete') {
+    <button
+      hlmBtn
+      variant="destructive"
+      [disabled]="isBusy()"
+      (click)="manageMutation.mutate(null)"
+    >
+      @if (isBusy()) {
+        <hlm-spinner />
+      } @else {
+        Eliminar
+      }
+    </button>
+  } @else {
+    <button hlmBtn form="requestForm" [disabled]="requestForm().submitting()">
+      @if (requestForm().submitting()) {
+        <hlm-spinner />
+      } @else {
+        Guardar
+      }
+    </button>
+  }
+</hlm-dialog-footer>

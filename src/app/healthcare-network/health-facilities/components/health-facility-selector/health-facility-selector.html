@@ -1,0 +1,51 @@
+@if (multiple()) {
+  <hlm-combobox-multiple
+    class="w-full"
+    [(value)]="selectedHealthFacilities"
+    [disabled]="disabled()"
+    (closed)="touch.emit()"
+    [itemToString]="getLabel"
+    autoHighlight
+  >
+    <hlm-combobox-chips>
+      <ng-template hlmComboboxValues let-values>
+        @for (value of values; track value) {
+          <hlm-combobox-chip [value]="value">{{ getLabel(value) }}</hlm-combobox-chip>
+        }
+      </ng-template>
+      <input hlmComboboxChipInput placeholder="Buscar por establecimientos..." />
+    </hlm-combobox-chips>
+    <hlm-combobox-content *hlmComboboxPortal>
+      <hlm-combobox-empty>No se encontraron establecimientos</hlm-combobox-empty>
+      <div hlmComboboxList class="max-h-60 overflow-y-auto">
+        @for (item of healthFacilities(); track item.value) {
+          <hlm-combobox-item [value]="item.value">{{ item.label }}</hlm-combobox-item>
+        }
+      </div>
+    </hlm-combobox-content>
+  </hlm-combobox-multiple>
+} @else {
+  <hlm-combobox
+    class="w-full"
+    [value]="value()"
+    (valueChange)="value.set($event ?? '')"
+    [disabled]="disabled()"
+    (closed)="touch.emit()"
+    [itemToString]="getLabel"
+    autoHighlight
+  >
+    <hlm-combobox-input
+      [inputId]="inputId()"
+      placeholder="Buscar establecimiento..."
+      [showClear]="!!value()"
+    />
+    <hlm-combobox-content *hlmComboboxPortal>
+      <hlm-combobox-empty>No se encontraron establecimientos</hlm-combobox-empty>
+      <div hlmComboboxList class="max-h-60 overflow-y-auto">
+        @for (item of healthFacilities(); track item.value) {
+          <hlm-combobox-item [value]="item.value">{{ item.label }}</hlm-combobox-item>
+        }
+      </div>
+    </hlm-combobox-content>
+  </hlm-combobox>
+}

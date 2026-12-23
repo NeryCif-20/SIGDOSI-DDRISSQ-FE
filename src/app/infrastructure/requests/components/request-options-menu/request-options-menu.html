@@ -1,0 +1,55 @@
+<button
+  hlmBtn
+  [variant]="inDetail() ? 'outline' : 'ghost'"
+  [hlmDropdownMenuTrigger]="options"
+  align="center"
+  [class.rounded-full]="!inDetail()"
+>
+  <ng-icon name="lucideEllipsis" />
+  <span class="sr-only">Opciones de la solicitud {{ request().referenceCode }}</span>
+</button>
+
+<ng-template #options>
+  <hlm-dropdown-menu>
+    @if (!inDetail()) {
+      <hlm-dropdown-menu-group>
+        <a hlmDropdownMenuItem [routerLink]="['/requests', request().id]">
+          <ng-icon name="lucideEye" />
+          Ver detalle
+        </a>
+        <button
+          hlmDropdownMenuItem
+          class="group"
+          [disabled]="isPending()"
+          (click)="openUpdateDialog()"
+        >
+          <ng-icon name="lucidePencil" class="group-hover:fill-current" />
+          Editar
+        </button>
+      </hlm-dropdown-menu-group>
+      <hlm-dropdown-menu-separator />
+    }
+    <hlm-dropdown-menu-group>
+      <hlm-dropdown-menu-label>Cambiar estado</hlm-dropdown-menu-label>
+      @for (status of targetStatuses(); track status) {
+        <button hlmDropdownMenuItem [disabled]="isPending()" (click)="changeStatus(status)">
+          <ng-icon [name]="statusIcons[status]" />
+          Mover a {{ statusLabels[status] }}
+        </button>
+      }
+    </hlm-dropdown-menu-group>
+    <hlm-dropdown-menu-separator />
+    <hlm-dropdown-menu-group>
+      <button
+        hlmDropdownMenuItem
+        variant="destructive"
+        class="group"
+        [disabled]="isPending()"
+        (click)="openDeleteDialog()"
+      >
+        <ng-icon name="lucideTrash" class="group-hover:fill-current" />
+        Eliminar
+      </button>
+    </hlm-dropdown-menu-group>
+  </hlm-dropdown-menu>
+</ng-template>

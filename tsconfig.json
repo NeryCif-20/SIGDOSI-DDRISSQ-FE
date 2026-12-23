@@ -50,7 +50,9 @@
       "@spartan-ng/helm/toggle": ["./src/app/shared/ui/components/toggle/src/index.ts"],
       "@spartan-ng/helm/popover": ["./src/app/shared/ui/components/popover/src/index.ts"],
       "@spartan-ng/helm/carousel": ["./src/app/shared/ui/components/carousel/src/index.ts"],
-      "@spartan-ng/helm/accordion": ["./src/app/shared/ui/components/accordion/src/index.ts"]
+      "@spartan-ng/helm/accordion": ["./src/app/shared/ui/components/accordion/src/index.ts"],
+      "@spartan-ng/helm/date-picker": ["./src/app/shared/ui/components/date-picker/src/index.ts"],
+      "@spartan-ng/helm/calendar": ["./src/app/shared/ui/components/calendar/src/index.ts"]
     }
   },
   "angularCompilerOptions": {

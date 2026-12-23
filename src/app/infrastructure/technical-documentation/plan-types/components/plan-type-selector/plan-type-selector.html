@@ -1,6 +1,8 @@
 <hlm-combobox-multiple
   class="w-full"
-  [(value)]="selectedPlanTypes"
+  [(value)]="value"
+  [disabled]="disabled()"
+  (closed)="touch.emit()"
   [itemToString]="getLabel"
   autoHighlight
 >

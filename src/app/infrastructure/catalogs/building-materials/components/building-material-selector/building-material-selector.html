@@ -1,6 +1,8 @@
 <hlm-combobox-multiple
   class="w-full"
-  [(value)]="selectedBuildingMaterials"
+  [(value)]="value"
+  [disabled]="disabled()"
+  (closed)="touch.emit()"
   [itemToString]="getLabel"
   autoHighlight
 >

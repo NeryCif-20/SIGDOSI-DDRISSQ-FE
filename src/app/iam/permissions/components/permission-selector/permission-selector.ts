@@ -1,4 +1,5 @@
-import { Component, computed, input, model, signal } from '@angular/core';
+import { Component, computed, input, model, output, signal } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideEye, lucideSearchX } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
@@ -53,12 +54,15 @@ function mapPermissionGroups({ content }: Paged<Permission>) {
   templateUrl: './permission-selector.html',
   providers: [provideIcons({ lucideEye, lucideSearchX })],
 })
-export class PermissionSelector {
+export class PermissionSelector implements FormValueControl<string[]> {
   public readonly readonly = input<boolean>(false);
   public readonly tooltip = input<boolean>(false);
   public readonly openButtonText = input('Seleccionar...');
   public readonly closeButtonText = input('Cerrar');
-  public readonly selectedIds = model<string[]>([]);
+  public readonly value = model<string[]>([]);
+  public readonly disabled = input(false);
+
+  public readonly touch = output();
 
   private readonly permissionQueries = injectPermissionQueries();
   private readonly permissionsQuery = injectQuery(() => ({
@@ -75,7 +79,7 @@ export class PermissionSelector {
     this.readonly() ? 'Visualiza los seleccionados' : 'Selecciona los que necesites...',
   );
 
-  protected readonly selectedSet = computed(() => new Set(this.selectedIds()));
+  protected readonly selectedSet = computed(() => new Set(this.value()));
   protected readonly filteredGroups = computed(() => {
     const term = normalize(this.searchTerm());
     return term ? this.groups().filter((group) => group.module.includes(term)) : this.groups();
@@ -100,7 +104,7 @@ export class PermissionSelector {
 
   protected toggle(id: string) {
     const exists = this.selectedSet().has(id);
-    this.selectedIds.update((values) =>
+    this.value.update((values) =>
       exists ? values.filter((value) => value !== id) : [...values, id],
     );
   }
@@ -116,6 +120,6 @@ export class PermissionSelector {
         nextSelected.add(id);
       }
     }
-    this.selectedIds.set([...nextSelected]);
+    this.value.set([...nextSelected]);
   }
 }

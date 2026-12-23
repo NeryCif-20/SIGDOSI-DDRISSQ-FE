@@ -1,0 +1,48 @@
+<ng-scrollbar
+  hlm
+  cdkScrollable
+  orientation="horizontal"
+  class="w-full min-w-0 [&_ng-scroll-content]:min-w-full"
+>
+  <div
+    cdkDropListGroup
+    class="grid grid-cols-[repeat(3,minmax(18rem,1fr))] items-stretch gap-4 pb-4"
+  >
+    @for (column of columns(); track column.status) {
+      <section class="bg-muted/50 flex min-w-0 flex-col gap-3 rounded-lg p-3">
+        <h2 class="flex items-center justify-between gap-2 font-medium">
+          {{ column.label }}
+          @if (column.requests) {
+            <span hlmBadge variant="secondary">{{ column.requests.length }}</span>
+          }
+        </h2>
+        <div
+          cdkDropList
+          cdkDropListSortingDisabled
+          class="flex min-h-40 flex-1 flex-col gap-3"
+          [attr.aria-label]="column.label"
+          [cdkDropListData]="column.status"
+          (cdkDropListDropped)="onDrop($event)"
+        >
+          @if (column.requests) {
+            @for (request of column.requests; track request.id) {
+              <sigdosi-request-card
+                cdkDrag
+                [cdkDragData]="request"
+                [cdkDragDisabled]="pendingIds().has(request.id)"
+                [request]="request"
+                [showHealthFacility]="showHealthFacility()"
+                [pending]="pendingIds().has(request.id)"
+              />
+            } @empty {
+              <p class="text-muted-foreground py-6 text-center text-sm">Sin solicitudes</p>
+            }
+          } @else {
+            <hlm-skeleton class="h-32 w-full" />
+            <hlm-skeleton class="h-32 w-full" />
+          }
+        </div>
+      </section>
+    }
+  </div>
+</ng-scrollbar>

@@ -4,7 +4,7 @@
     placeholder="Buscar por nombre..."
     [(value)]="searchTerm"
   />
-  <sigdosi-dms-selector class="sm:col-span-2" [(selectedDms)]="selectedDms" />
+  <sigdosi-dms-selector class="sm:col-span-2" [(value)]="selectedDms" />
   <button hlmBtn variant="secondary" (click)="cleanFilters.emit()">
     <ng-icon name="lucideFilterX" />
     Limpiar filtros

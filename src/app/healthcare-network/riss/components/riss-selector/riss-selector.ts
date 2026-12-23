@@ -1,4 +1,5 @@
-import { Component, computed, input, model } from '@angular/core';
+import { Component, computed, input, model, output } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
 import { HlmComboboxImports } from '@spartan-ng/helm/combobox';
 import { injectQuery } from '@tanstack/angular-query';
 import { injectRissQueries } from '../../queries/inject-riss-queries';
@@ -9,9 +10,12 @@ import { injectRissQueries } from '../../queries/inject-riss-queries';
   styles: ``,
   templateUrl: './riss-selector.html',
 })
-export class RissSelector {
-  public readonly selectedRiss = model.required<string[]>();
+export class RissSelector implements FormValueControl<string[]> {
+  public readonly value = model.required<string[]>();
+  public readonly disabled = input(false);
   public readonly selectedDms = input<string[]>([]);
+
+  public readonly touch = output();
 
   private readonly rissQueries = injectRissQueries();
 

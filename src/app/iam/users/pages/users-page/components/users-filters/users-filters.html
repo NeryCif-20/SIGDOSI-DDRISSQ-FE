@@ -29,7 +29,7 @@
       </div>
     </hlm-combobox-content>
   </hlm-combobox-multiple>
-  <sigdosi-role-selector class="sm:col-span-2" [(selectedRoles)]="selectedRoles" />
+  <sigdosi-role-selector class="sm:col-span-2" [(value)]="selectedRoles" />
   <button hlmBtn variant="secondary" (click)="cleanFilters.emit()">
     <ng-icon name="lucideFilterX" />
     Limpiar filtros

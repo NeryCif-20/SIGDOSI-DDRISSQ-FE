@@ -1,0 +1,51 @@
+<sigdosi-requests-header [healthFacility]="healthFacility()" />
+<sigdosi-requests-filters
+  [showTerritory]="!healthFacility()"
+  [search]="filters().search"
+  (searchChange)="onFiltersChange({ search: $event })"
+  [selectedDms]="filters().dms"
+  (selectedDmsChange)="onFiltersChange({ dms: $event })"
+  [selectedRiss]="filters().riss"
+  (selectedRissChange)="onFiltersChange({ riss: $event })"
+  [selectedCommunities]="filters().communities"
+  (selectedCommunitiesChange)="onFiltersChange({ communities: $event })"
+  [selectedHealthFacilities]="filters().healthFacilities"
+  (selectedHealthFacilitiesChange)="onFiltersChange({ healthFacilities: $event })"
+  [aproximateCostBounds]="aproximateCostBounds()"
+  [aproximateCostRange]="aproximateCostRange()"
+  (aproximateCostRangeChange)="
+    onFiltersChange({ minAproximateCost: $event.min, maxAproximateCost: $event.max })
+  "
+  [roomsToExpandBounds]="roomsToExpandBounds()"
+  [roomsToExpandRange]="roomsToExpandRange()"
+  (roomsToExpandRangeChange)="
+    onFiltersChange({ minRoomsToExpand: $event.min, maxRoomsToExpand: $event.max })
+  "
+  [requestedDateRange]="requestedDateRange()"
+  (requestedDateRangeChange)="
+    onFiltersChange({ minRequestedDate: $event.min, maxRequestedDate: $event.max })
+  "
+  (cleanFilters)="onCleanFilters()"
+/>
+@if (query.data() || !query.isError()) {
+  <sigdosi-requests-board
+    [requests]="query.data()?.content"
+    [showHealthFacility]="!healthFacility()"
+  />
+} @else {
+  <hlm-empty>
+    <hlm-empty-header>
+      <hlm-empty-media variant="icon">
+        <ng-icon name="lucideCircleAlert" />
+      </hlm-empty-media>
+      <span hlmEmptyTitle>No se pudieron cargar las solicitudes</span>
+      <span hlmEmptyDescription>Ocurrió un error al consultar las solicitudes.</span>
+    </hlm-empty-header>
+    <hlm-empty-content>
+      <button hlmBtn variant="outline" (click)="query.refetch()">
+        <ng-icon name="lucideRefreshCw" />
+        Reintentar
+      </button>
+    </hlm-empty-content>
+  </hlm-empty>
+}

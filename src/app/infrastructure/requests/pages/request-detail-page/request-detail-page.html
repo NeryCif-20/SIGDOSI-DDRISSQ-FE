@@ -1,0 +1,223 @@
+<sigdosi-page-header badge="SOLICITUDES" title="Datos de la solicitud">
+  <div class="flex flex-col gap-2 sm:flex-row">
+    <a hlmBtn variant="outline" routerLink="/requests">
+      <ng-icon name="lucideArrowLeft" />
+      Ir al listado
+    </a>
+    <a hlmBtn variant="outline" [routerLink]="['/health-facilities', request().healthFacility.id]">
+      <ng-icon name="lucideHospital" />
+      Ver establecimiento
+    </a>
+    <sigdosi-request-options-menu [request]="request()" [inDetail]="true" />
+    <button hlmBtn class="group" [disabled]="isPending()" (click)="openUpdateDialog()">
+      <ng-icon name="lucidePencil" class="group-hover:fill-current" />
+      Editar
+    </button>
+  </div>
+</sigdosi-page-header>
+<hlm-card class="mb-8">
+  <div hlmCardContent class="flex flex-col-reverse justify-center gap-8 sm:flex-row">
+    <div class="flex flex-col items-center justify-center gap-4">
+      <span hlmCode class="text-2xl">ID</span>
+      <sigdosi-id-badge [id]="request().id" />
+    </div>
+  </div>
+</hlm-card>
+<div class="grid grid-cols-1 items-start gap-8 sm:grid-cols-2">
+  <hlm-card>
+    <hlm-card-header>
+      <h3 hlmCardTitle>Información general</h3>
+      <p hlmCardDescription>Estado, fecha y alcance de la solicitud.</p>
+    </hlm-card-header>
+    <div hlmCardContent class="flex flex-col">
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideNumbers" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Codigo de referencia</hlm-item-title>
+          <hlm-item-description>{{ request().referenceCode }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideActivity" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Estado</hlm-item-title>
+        </hlm-item-content>
+        <hlm-item-actions>
+          <sigdosi-request-status-badge [status]="request().status" />
+        </hlm-item-actions>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideCalendar" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Fecha de solicitud</hlm-item-title>
+          <hlm-item-description>{{
+            request().requestedDate | date: 'dd/MM/yyyy'
+          }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideBrickWall" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Ambientes a ampliar</hlm-item-title>
+          <hlm-item-description>{{ request().roomsToExpand }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0 pb-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideBanknote" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Costo aproximado</hlm-item-title>
+          <hlm-item-description>{{
+            request().aproximateCost | currency: 'GTQ' : 'Q '
+          }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+    </div>
+  </hlm-card>
+  <hlm-card>
+    <hlm-card-header>
+      <h3 hlmCardTitle>Solicitante</h3>
+      <p hlmCardDescription>Datos de contacto y puesto.</p>
+    </hlm-card-header>
+    <div hlmCardContent class="flex flex-col">
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideUser" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Nombre</hlm-item-title>
+          <hlm-item-description>{{ request().requesterName }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideMail" size="20" />
+        </div>
+        <hlm-item-content class="min-w-0">
+          <hlm-item-title>Correo electrónico</hlm-item-title>
+          <ng-scrollbar hlm orientation="horizontal">
+            <p hlmItemDescription>{{ request().requesterEmail }}</p>
+          </ng-scrollbar>
+        </hlm-item-content>
+        <hlm-item-actions>
+          <button hlmBtn variant="ghost" (click)="copyToClipboard(request().requesterEmail)">
+            <ng-icon name="lucideCopy" />
+            <span class="sr-only">Copiar correo electrónico</span>
+          </button>
+        </hlm-item-actions>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucidePhone" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Número de teléfono</hlm-item-title>
+          <hlm-item-description>{{
+            request().requesterPhoneNumber | phoneNumber
+          }}</hlm-item-description>
+        </hlm-item-content>
+        <hlm-item-actions>
+          <button hlmBtn variant="ghost" (click)="copyToClipboard(request().requesterPhoneNumber)">
+            <ng-icon name="lucideCopy" />
+            <span class="sr-only">Copiar número de teléfono</span>
+          </button>
+        </hlm-item-actions>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideIdCard" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Puesto oficial</hlm-item-title>
+          <hlm-item-description>{{ request().requesterOfficialPosition }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0 pb-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideBriefcase" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Puesto funcional</hlm-item-title>
+          <hlm-item-description>{{ request().requesterFunctionalPosition }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+    </div>
+  </hlm-card>
+  <hlm-card>
+    <hlm-card-header>
+      <h3 hlmCardTitle>Establecimiento de salud</h3>
+      <p hlmCardDescription>Tipo y ubicación del establecimiento.</p>
+    </hlm-card-header>
+    <div hlmCardContent class="flex flex-col">
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideHospital" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Tipo</hlm-item-title>
+          <hlm-item-description>{{ request().healthFacility.type.name }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideUserGroup" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>Comunidad</hlm-item-title>
+          <hlm-item-description>{{ request().healthFacility.community.name }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideNetwork" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>RISS</hlm-item-title>
+          <hlm-item-description>{{
+            request().healthFacility.community.riss.name
+          }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+      <hlm-separator />
+      <hlm-item class="px-0 pb-0">
+        <div class="bg-muted/50 flex size-12 items-center justify-center rounded-lg">
+          <ng-icon name="lucideLocate" size="20" />
+        </div>
+        <hlm-item-content>
+          <hlm-item-title>DMS</hlm-item-title>
+          <hlm-item-description>{{
+            request().healthFacility.community.riss.dms.name
+          }}</hlm-item-description>
+        </hlm-item-content>
+      </hlm-item>
+    </div>
+  </hlm-card>
+</div>
+@if (request().notes; as notes) {
+  <hlm-card class="mt-8">
+    <hlm-card-header>
+      <h3 hlmCardTitle>Notas</h3>
+      <p hlmCardDescription>Observaciones sobre la solicitud.</p>
+    </hlm-card-header>
+    <sigdosi-rich-text-viewer hlmCardContent [content]="notes" />
+  </hlm-card>
+}

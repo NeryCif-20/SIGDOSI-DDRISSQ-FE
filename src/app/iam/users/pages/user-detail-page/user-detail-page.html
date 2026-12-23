@@ -112,7 +112,11 @@
           </ng-scrollbar>
         </hlm-item-content>
         <hlm-item-actions>
-          <sigdosi-permission-selector [readonly]="true" [tooltip]="true" />
+          <sigdosi-permission-selector
+            [readonly]="true"
+            [tooltip]="true"
+            [value]="permissionIds()"
+          />
         </hlm-item-actions>
       </hlm-item>
     </div>

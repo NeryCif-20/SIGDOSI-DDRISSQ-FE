@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   lucideBrickWall,
+  lucideClipboardList,
   lucideEllipsis,
   lucideEye,
   lucidePencil,
@@ -25,6 +26,7 @@ import { HealthFacility } from '../../../../types/health-facility-types';
       lucidePencil,
       lucidePencilRuler,
       lucideBrickWall,
+      lucideClipboardList,
     }),
   ],
 })

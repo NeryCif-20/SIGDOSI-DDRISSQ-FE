@@ -1,4 +1,5 @@
-import { Component, computed, input, model } from '@angular/core';
+import { Component, computed, input, model, output } from '@angular/core';
+import { FormValueControl } from '@angular/forms/signals';
 import { HlmComboboxImports } from '@spartan-ng/helm/combobox';
 import { injectQuery } from '@tanstack/angular-query';
 import { injectCommunityQueries } from '../../queries/inject-community-queries';
@@ -9,10 +10,13 @@ import { injectCommunityQueries } from '../../queries/inject-community-queries';
   styles: ``,
   templateUrl: './community-selector.html',
 })
-export class CommunitySelector {
-  public readonly selectedCommunities = model.required<string[]>();
+export class CommunitySelector implements FormValueControl<string[]> {
+  public readonly value = model.required<string[]>();
+  public readonly disabled = input(false);
   public readonly selectedDms = input<string[]>([]);
   public readonly selectedRiss = input<string[]>([]);
+
+  public readonly touch = output();
 
   private readonly communityQueries = injectCommunityQueries();
 

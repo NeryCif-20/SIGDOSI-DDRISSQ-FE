@@ -84,6 +84,11 @@ export const routes: Routes = [
           import('./healthcare-network/health-facilities/health-facilities.routes'),
       },
       {
+        path: 'requests',
+        title: 'Solicitudes',
+        loadChildren: () => import('./infrastructure/requests/requests.routes'),
+      },
+      {
         path: 'riss',
         title: 'RISS',
         resolve: {

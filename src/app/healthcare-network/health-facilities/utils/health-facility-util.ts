@@ -20,7 +20,11 @@ export function toHealthFacilityData(healthFacility: HealthFacility): HealthFaci
   };
 }
 
-export function toHealthFacilityPayload(data: HealthFacilityData): HealthFacilityPayload {
+export function toHealthFacilityPayload(
+  data: HealthFacilityData,
+  isUpdate: boolean,
+): HealthFacilityPayload {
+  const notes = data.notes.trim();
   return {
     community: data.community!,
     type: data.type!,
@@ -31,7 +35,45 @@ export function toHealthFacilityPayload(data: HealthFacilityData): HealthFacilit
     availableExpansionArea: data.availableExpansionArea!,
     propertyTenure: data.propertyTenure!,
     propertyStatus: data.propertyStatus!,
-    notes: data.notes.trim() || null,
+    notes: isUpdate ? notes : notes || null,
     location: data.location,
   };
+}
+
+export function toHealthFacilityLabel({ type, community, isHeadquarters }: HealthFacility) {
+  const headquarters = isHeadquarters ? ' · Sede' : '';
+  return `${type.name} (${community.name}, ${community.riss.name}, ${community.riss.dms.name})${headquarters}`;
+}
+
+export function filterHealthFacilities(
+  healthFacilities: HealthFacility[],
+  selectedDms: string[],
+  selectedRiss: string[],
+  selectedCommunities: string[],
+) {
+  return healthFacilities.filter(
+    ({ community }) =>
+      (!selectedDms.length || selectedDms.includes(community.riss.dms.id)) &&
+      (!selectedRiss.length || selectedRiss.includes(community.riss.id)) &&
+      (!selectedCommunities.length || selectedCommunities.includes(community.id)),
+  );
+}
+
+export function normalizeHealthFacilities(
+  selectedHealthFacilities: string[],
+  healthFacilities: HealthFacility[],
+  selectedDms: string[],
+  selectedRiss: string[],
+  selectedCommunities: string[],
+) {
+  const isRestricted = selectedDms.length || selectedRiss.length || selectedCommunities.length;
+  if (!isRestricted || !selectedHealthFacilities.length) {
+    return selectedHealthFacilities;
+  }
+  const allowed = new Set(
+    filterHealthFacilities(healthFacilities, selectedDms, selectedRiss, selectedCommunities).map(
+      ({ id }) => id,
+    ),
+  );
+  return selectedHealthFacilities.filter((id) => allowed.has(id));
 }
